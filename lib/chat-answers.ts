@@ -5,6 +5,8 @@ export type Answer = {
   text: string;
   link?: { label: string; href: string };
   suggestions?: string[];
+  visual?: "badge" | number;
+  comparison?: number[];
 };
 
 export type Topic = Answer & { examples: string[] };
@@ -16,6 +18,10 @@ const toolkit = { label: "Explore his toolkit", href: "#toolkit" };
 const contact = { label: "Get in touch", href: "#contact" };
 const degree = `Ronan is pursuing a ${profile.degree} at the ${profile.university}.`;
 const school = `He attended ${profile.seniorHigh} for senior high school, where he took the ${profile.strand} with an ${profile.major} and earned ${profile.honors}.`;
+const badge = profile.credential;
+const verification = { label: "Verify on Oracle", href: badge.href };
+export const badgeQuestion = "Show me his Oracle badge";
+export const tourQuestion = "Give me a 30-second tour";
 
 export const starters = ["What has Ronan built?", "Where did he study?", "Why AI and automation?"];
 export const unknown: Answer = {
@@ -33,15 +39,47 @@ export const projectTopics: Topic[] = projects.map((project, index) => ({
   examples: [project.name, ...(projectExamples[project.name] ?? [])],
   text: `${project.name} is ${project.description[0].toLowerCase()}${project.description.slice(1)}`,
   link: { label: `View ${project.name}`, href: `#project-${index}-title` },
+  visual: index,
   suggestions: ["What was his role?", "What tools did he use?", "Where’s the code?"],
 }));
 
 export const topics = {
+  tour: {
+    examples: [tourQuestion, "quick tour", "overview", "highlights", "quick rundown", "pitch", "summary", "why hire him"],
+    text: "Ronan builds web and mobile apps in Cebu. He built a password manager on his own and helped design a mobile app for aid recipients. Now he’s studying IT at the University of Cebu and working toward a career in AI and automation. He’s also earned an Oracle certification in agentic AI.",
+    link: work,
+    suggestions: ["Compare his projects", badgeQuestion, "Is he open to internships?"],
+  },
+  badge: {
+    examples: [badgeQuestion, badge.title, "Oracle", "badges", "certified", "certifications", "credential", "certificates", "agentic AI", "what AI qualification does he have"],
+    text: `Ronan earned Oracle’s ${badge.title} certification on ${badge.issued}. It’s valid through ${badge.expires}.`,
+    link: verification,
+    visual: "badge",
+    suggestions: ["What did he learn?", "When does it expire?", "How does Alon work?"],
+  },
+  badgeSkills: {
+    examples: ["what does the certification cover", "agent skills", "LangChain", "OpenAI Agents SDK", "Model Context Protocol", "MCP"],
+    text: "The Oracle certification covers building AI agents with LangChain and the OpenAI Agents SDK. It also covers connecting agents to tools through the Model Context Protocol (MCP) and using Oracle’s cloud and database services.",
+    link: verification,
+    suggestions: ["When does it expire?", badgeQuestion, "Why AI and automation?"],
+  },
+  badgeDates: {
+    examples: ["expiration", "credential dates", "validity", "when was the badge issued"],
+    text: `Oracle issued the badge on ${badge.issued}. It’s valid through ${badge.expires}. You can check the current status on Oracle’s site.`,
+    link: verification,
+    suggestions: ["What did he learn?", badgeQuestion],
+  },
+  assistant: {
+    examples: ["How does Alon work?", "chatbot", "who are you", "who is Alon", "what can you do", "how does the bot work", "how do you use Python"],
+    text: "I’m Alon, Ronan’s portfolio assistant. I use Python and a small AI model in your browser to match your questions to his portfolio. I can compare projects, explain his Oracle badge or point you to his résumé.",
+    link: { label: "Explore the code", href: "https://github.com/NnaroTaruo/Portfolio/blob/main/public/chat/alon.py" },
+    suggestions: [tourQuestion, "Compare his projects", badgeQuestion],
+  },
   intro: {
     examples: ["Who is Ronan?", "tell me about yourself", "introduce yourself", "what does he do", "bio", "background", "who are you", "his story", "developer", "about him", "name", "job", "profession", "full name"],
     text: "Ronan Antoque is a developer from Cebu, Philippines, and an aspiring AI and automation engineer. He builds secure web and mobile apps and is open to internships.",
     link: about,
-    suggestions: starters,
+    suggestions: [starters[0], badgeQuestion, starters[1]],
   },
   location: {
     examples: ["where is he from", "where does he live", "where does he reside", "where is he based", "hometown", "location", "city", "Cebu", "country", "Philippines"],
@@ -52,7 +90,7 @@ export const topics = {
     examples: [starters[2], "AI", "automation", "career goals", "dream job", "what does he aspire to be", "future plans", "artificial intelligence", "aspirations", "aspiring engineer", "automate tasks", "ambition"],
     text: "Ronan wants to become an AI and automation engineer. He’s exploring how to use AI in web and mobile apps to take repetitive tasks off people’s hands.",
     link: about,
-    suggestions: ["What is he learning?", starters[0]],
+    suggestions: [badgeQuestion, "What is he learning?", starters[0]],
   },
   projects: {
     examples: [starters[0], "work", "what has he built", "apps", "built", "build", "project", "projects", "experience", "what has he worked on", "software projects", "what has he made", "project list", "examples of his work"],
@@ -64,7 +102,7 @@ export const topics = {
     examples: [starters[1], "education", "educational background", "academic background", "qualifications", "credentials", "studies", "school", "what schools did he attend", "where did he go to school", "educational history", "schooling"],
     text: `${degree} ${school}`,
     link: studies,
-    suggestions: ["Which project was his capstone?", "What are his skills?"],
+    suggestions: ["Which project was his capstone?", badgeQuestion],
   },
   college: {
     examples: ["university", "college", "degree", "course", "student", "what is he studying", "what program is he enrolled in", "BSIT", "university of cebu", "UC", "information technology", "currently studying", "what is his major in college", "go to university", "go to college"],
@@ -115,8 +153,8 @@ export const topics = {
     link: { label: "Download résumé", href: profile.resume },
   },
   portfolio: {
-    examples: ["portfolio website", "how was this site built", "what powers this website", "portfolio stack", "Next.js", "Vercel", "this site", "how does this chatbot work", "chatbot", "neural garden", "Three.js"],
-    text: "Ronan’s portfolio uses Next.js, React, TypeScript and plain CSS on Vercel. Three.js powers the neural garden. This chat uses an AI model in your browser to match questions to answers from the portfolio.",
+    examples: ["portfolio website", "how was this site built", "what powers this website", "portfolio stack", "Next.js", "Vercel", "this site", "neural garden", "Three.js"],
+    text: "Ronan’s portfolio uses Next.js, React, TypeScript and plain CSS on Vercel. Three.js powers the neural garden, and Python runs this assistant in a browser worker.",
     link: { label: "View portfolio code", href: "https://github.com/NnaroTaruo/Portfolio" },
   },
 } satisfies Record<string, Topic>;

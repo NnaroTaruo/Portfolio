@@ -12,15 +12,17 @@ npm run dev
 
 Production: `npm run build` then `npm start`. Edit sections in `components/Portfolio.tsx`, the interactive toolkit and its tool descriptions in `components/Toolkit.tsx`, projects in `lib/projects.ts`, and styles in `app/globals.css`. Original images, fonts, and résumé are in `public/`; no Framer runtime is required.
 
-## Ask AI
+## Ask AI with Alon
 
-The header opens a chat about Ronan. Edit the intro and education in `lib/profile.ts`, project information in `lib/projects.ts`, and approved answers, example questions and suggestions in `lib/chat-answers.ts`.
+Select **Ask AI** in the header to meet Alon. Try “Show me his Oracle badge” followed by “What did he learn?” or “Compare SecureVault and CampusMart”. Edit the intro, education and Oracle credential in `lib/profile.ts`, project information in `lib/projects.ts`, and written answers, examples and suggestions in `lib/chat-answers.ts`.
 
-The browser loads a 1.56 MB copy of [MinishLab’s Potion Base 2M](https://huggingface.co/minishlab/potion-base-2M) when chat opens. `lib/ask-ronan.ts` compares English question embeddings and word overlap with example questions, then selects a written answer. Project follow-ups can ask about roles, tools or code. Low-confidence matches get a redirect to portfolio topics. Unusual wording can still select the wrong answer. If the model fails to load, word matching and suggested questions still work.
+Opening the chat starts `public/chat/worker.mjs`, which runs `public/chat/alon.py` with MicroPython compiled to WebAssembly. The `predev` and `prebuild` scripts copy the pinned runtime into `public/chat/runtime/`. No separate Python installation or API key is needed.
 
-Chat needs no API key. Questions stay in memory in the current tab, with a limit of 20 exchanges. Clear chat or reload to remove them. Only the separate contact form sends messages to Ronan.
+Python uses a local 1.56 MB copy of [MinishLab’s Potion Base 2M](https://huggingface.co/minishlab/potion-base-2M) to match English questions to portfolio answers by meaning and word overlap. It tracks follow-ups, assembles comparisons and redirects uncertain matches. Unusual phrasing can still give a wrong match. If the model is unavailable, Python uses word matching. If the browser blocks the worker or WebAssembly, the starter questions still work.
 
-The MIT license accompanies the model in `public/chat/`. The quantized English word vectors are checked in. To reproduce them from the pinned upstream files, run `node scripts/prepare-chat-model.mjs`. Normal builds require no model download.
+Questions stay in memory in the current tab, with a limit of 20 exchanges. Clear chat or reload to remove them. Only the separate contact form sends messages to Ronan.
+
+The model and MicroPython licenses are in `public/chat/`. The quantized English word vectors are checked in. To reproduce them from the pinned upstream files, run `node scripts/prepare-chat-model.mjs`. Normal builds require no model download.
 
 ## Formspree → Gmail → Vercel
 
@@ -58,6 +60,6 @@ The button at the right edge of the shoreline pauses and resumes the waves, surf
 
 The interactive “My kit. Still growing.” toolkit preserves the eight used tools and five learning topics. Select a tool to update its animated cream field card, description, and relevant link. Native buttons support keyboard selection, announce the updated card, and retain full functionality with reduced motion. The card lands once on entering view; no continuous animation runs.
 
-Portfolio stack: Next.js App Router, React, TypeScript, plain CSS, Three.js/WebGL (garden and UC emblem), Canvas 2D (surfing chicken), Formspree (contact), Spotify embed (music), and Vercel (hosting). Playwright checks responsive layouts, keyboard interactions, motion preferences, links, and intercepted contact form states.
+The portfolio uses Next.js App Router, React, TypeScript, plain CSS, MicroPython and WebAssembly (Alon), Three.js/WebGL (garden and UC emblem), Canvas 2D (surfing chicken), Formspree (contact), Spotify embed (music), and Vercel (hosting). Playwright checks responsive layouts, chat follow-ups and fallback behavior, keyboard interactions, motion preferences, links, and intercepted contact form states.
 
 The garden supports drag, arrow keys, and Home to reset. Reduced motion stops automatic illustration motion. “Counterfeit Love” by Rebelution uses Spotify’s official player, loaded after **Play**; no audio file is copied or hosted. Playback depends on Spotify availability. Closing the panel removes the player. Font licenses are in `public/fonts/licenses/`.

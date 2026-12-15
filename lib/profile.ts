@@ -7,6 +7,14 @@ export const profile = {
   strand: "TVL strand",
   major: "ICT major",
   honors: "Top 3 honors",
+  credential: {
+    title: "Agentic AI Certified Foundations Associate",
+    issuer: "Oracle",
+    issued: "November 18, 2026",
+    expires: "November 18, 2028",
+    image: "/images/oracle-agentic-ai.png",
+    href: "https://catalog-education.oracle.com/ords/certview/sharebadge?id=E8517926AD84F99C62B573BFC8D2548E9515D0CA20EC57F8ACFDFBD2E24E2353",
+  },
   email: "ronanantoque0@gmail.com",
   resume: "/ronan-antoque-resume.pdf",
 };

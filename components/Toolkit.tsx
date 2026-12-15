@@ -5,7 +5,7 @@ import { useState } from "react";
 const tools = [
   { name: "PHP", icon: "php", description: "Server-side code for SecureVault, from account actions to the web application behind the interface.", href: "#project-0-title", link: "See SecureVault" },
   { name: "JavaScript", icon: "javascript", description: "Browser interactions and encryption with the Web Crypto API in SecureVault.", href: "#project-0-title", link: "See SecureVault" },
-  { name: "Python", icon: "python", description: "A language in my toolkit as I explore scripting and AI ideas." },
+  { name: "Python", icon: "python", description: "I used Python to build Alon, the assistant on this site. It understands follow-up questions and finds answers from my portfolio right in your browser.", href: "#certification", link: "See my AI certification" },
   { name: "Tailwind CSS", mark: "CSS", description: "Utility classes for styling interfaces in SecureVault and CampusMart.", href: "#work", link: "Explore the projects" },
   { name: "MySQL", mark: "SQL", description: "The database behind SecureVault, working alongside its PHP application.", href: "#project-0-title", link: "See SecureVault" },
   { name: "Figma", icon: "figma", description: "Planning layouts and turning interface ideas into designs before building." },

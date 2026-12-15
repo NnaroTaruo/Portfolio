@@ -3,6 +3,8 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
+    "predev": "node scripts/prepare-python.mjs",
+    "prebuild": "node scripts/prepare-python.mjs",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
@@ -10,6 +12,7 @@
     "test:browser": "node tests/browser.mjs"
   },
   "dependencies": {
+    "@micropython/micropython-webassembly-pyscript": "1.29.0-6",
     "next": "^16.5.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

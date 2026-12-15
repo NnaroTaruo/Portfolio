@@ -40,6 +40,7 @@ export function Work() {
 }
 
 export function About() {
+  const badge = profile.credential;
   return (
     <section id="about" className="about" aria-labelledby="about-title">
       <div className="beach beach-top" data-ambient=""><Tides /></div>
@@ -69,6 +70,20 @@ export function About() {
             <div><h3>{profile.seniorHigh}</h3><p>Senior High School</p><p>{profile.strand} · {profile.major}</p><small>{profile.honors}</small></div>
           </div>
         </div>
+        <article id="certification" className="credential" aria-labelledby="credential-title" data-scroll-reveal="copy">
+          <div className="credential-art">
+            <Image src={badge.image} alt="" width={552} height={276} unoptimized />
+          </div>
+          <div>
+            <p className="credential-issuer">{badge.issuer} certification</p>
+            <h3 id="credential-title">{badge.title}</h3>
+            <p className="credential-dates">
+              <span>Issued <time dateTime="2026-11-18">{badge.issued}</time></span>
+              <span>Valid through <time dateTime="2028-11-18">{badge.expires}</time></span>
+            </p>
+          </div>
+          <a href={badge.href} target="_blank" rel="noopener noreferrer">Verify on Oracle <span aria-hidden="true">↗</span></a>
+        </article>
       </div>
       <div className="beach beach-bottom" data-ambient=""><Tides /></div>
     </section>

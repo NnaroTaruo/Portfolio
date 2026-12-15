@@ -1,6 +1,7 @@
 export const projects = [
   {
     name: "SecureVault",
+    purpose: "Password manager",
     image: "/images/securevault.jpg",
     width: 1500, height: 686,
     alt: "SecureVault landing page with a password vault illustration and account actions",
@@ -16,6 +17,7 @@ export const projects = [
   },
   {
     name: "GarantiyAid",
+    purpose: "Mobile aid app",
     image: "/images/garantiyaid.png",
     width: 1672, height: 941,
     alt: "GarantiyAid application overview",
@@ -27,6 +29,7 @@ export const projects = [
   },
   {
     name: "CampusMart",
+    purpose: "Campus marketplace",
     image: "/images/campusmart.png",
     width: 1440, height: 864,
     alt: "CampusMart homepage showing the campus marketplace and store navigation",

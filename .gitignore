@@ -11,3 +11,4 @@ next-env.d.ts
 !.impeccable/design.json
 .taste-skill/
 .qa/
+public/chat/runtime/

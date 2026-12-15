@@ -106,6 +106,27 @@ nav a:hover::after,nav a:focus-visible::after,.text-action:hover::after,.text-ac
 .education img{width:100px;height:100px;margin:10px;object-fit:cover;border-radius:50%;flex:none}
 .education p{font-size:16px;line-height:1.55}
 .education small{display:block;margin-top:4px;font-size:15px;font-weight:700}
+.credential{display:flex;align-items:center;gap:24px;grid-column:1/-1;border-top:1px solid #102f3240;padding-top:40px;scroll-margin-top:36px}
+.credential-art{width:120px;flex:none}
+.credential-art img{width:200%;max-width:none;margin-inline:-50%}
+.credential-issuer{font-size:15px;font-weight:700}
+.credential h3{font-size:30px;margin-block:6px 10px;text-wrap:balance}
+.credential-dates{display:flex;flex-wrap:wrap;gap:2px 20px;font-size:15px}
+.credential a{display:inline-flex;align-items:center;gap:10px;min-height:44px;white-space:nowrap;font-weight:700;margin-left:auto}
+.credential a span{font-size:20px;transition:translate .25s}
+.credential a:hover span{translate:2px -2px}
+.credential a:focus-visible{outline-color:var(--ground)}
+@media(max-width:1199px){
+  .credential{margin-top:36px;padding-top:32px;gap:20px}
+  .credential-art{width:94px}
+  .credential h3{font-size:25px}
+}
+@media(max-width:767px){
+  .credential{display:grid;justify-items:start;gap:12px;margin-top:28px;padding-top:28px}
+  .credential-art{width:110px;overflow:hidden}
+  .credential a{margin-left:0}
+  .credential-dates{display:grid}
+}
 .about-copy p{font-size:20px;line-height:1.6}
 .about-copy p+p{margin-top:24px}
 .about-copy a{display:inline-block;margin-top:24px;font-weight:600}

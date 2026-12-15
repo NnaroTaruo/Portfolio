@@ -1,5 +1,6 @@
 .reference/
 .qa/
+public/chat/runtime/
 .taste-skill/
 .impeccable/
 node_modules/

@@ -187,7 +187,9 @@ The wordmark uses Bricolage; section links use semibold Manrope. Links gain cora
 
 The header’s coral Ask AI button uses a sprout inside a speech bubble. It sits beside navigation on desktop and beside the wordmark on phones. The keyboard-accessible dialog pairs a cream transcript with a dark teal heading and composer. Suggested questions are full-width buttons. Answers can link to sections and projects. The visitor’s question stays visible above the answer on small screens.
 
-The cream About section places the two schools beneath a fine divider. The University of Cebu keeps its interactive emblem. An illustrated ICT medal marks the senior high school honors. The entries stack on phones.
+Alon wears coral headphones and floats above a wave. The assistant greets visitors with “Kumusta!” and offers a tour, the Oracle badge, projects and education. Project comparisons have selectable previews. Badge answers link directly to Oracle.
+
+The cream About section places the two schools beneath a fine divider. The University of Cebu keeps its interactive emblem. An illustrated ICT medal marks the senior high school honors. The Oracle certificate follows the schools with the official badge, issue and expiration dates and verification link. The entries stack on phones.
 
 ### Garden, surf, and music
 
