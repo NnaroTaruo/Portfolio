@@ -1,0 +1,224 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-05T13:43:30.445Z",
+  "title": "Design System: Ronan Antoque portfolio",
+  "extensions": {
+    "colorMeta": {
+      "ground": {
+        "role": "neutral",
+        "displayName": "Deep Teal",
+        "canonical": "#102f32"
+      },
+      "cream": {
+        "role": "neutral",
+        "displayName": "Warm Cream",
+        "canonical": "#f4e3bc"
+      },
+      "coral": {
+        "role": "primary",
+        "displayName": "Warm Coral",
+        "canonical": "#ef927e"
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Soft Green",
+        "canonical": "#bed0c8"
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Raised Teal",
+        "canonical": "#1c4143"
+      },
+      "foliage": {
+        "role": "neutral",
+        "displayName": "Foliage Green",
+        "canonical": "#6f8c83"
+      },
+      "preview": {
+        "role": "neutral",
+        "displayName": "Preview Teal",
+        "canonical": "#284e4e"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "AI engineer. hero heading; 72px on tablet and 50px on phone."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings; 34px on phone."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Project headings, with the source's project-specific responsive sizes."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Default paragraphs, secondary copy, and footer details."
+      },
+      "feature-body": {
+        "displayName": "Feature body",
+        "purpose": "Larger hero, project, About, and Contact copy."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Form labels and related semibold interface text."
+      }
+    },
+    "motion": [
+      {
+        "name": "tool-card-land",
+        "value": ".75s cubic-bezier(.16,1,.3,1)",
+        "purpose": "The toolkit field card lands once on entering view, settling at 2 degrees on desktop/tablet and 1 degree on phone. Reduced motion removes the entrance."
+      },
+      {
+        "name": "tool-change",
+        "value": ".35s cubic-bezier(.16,1,.3,1)",
+        "purpose": "Changing the selected tool introduces its updated description and logo while keeping keyboard focus on the chosen button. Reduced motion preserves the update without movement."
+      },
+      {
+        "name": "card-settle",
+        "value": ".8s .12s cubic-bezier(.16,1,.3,1)",
+        "purpose": "The illustrated developer card settles into its resting tilt from a 6-degree rotation and 24px translation; reduced motion disables it."
+      },
+      {
+        "name": "preview-unfold",
+        "value": ".7s cubic-bezier(.16,1,.3,1)",
+        "purpose": "Project screenshots unfold once inside their frames on entering view. Default content is visible, and reduced motion removes the effect."
+      },
+      {
+        "name": "arrival",
+        "value": ".65s cubic-bezier(.22,1,.36,1)",
+        "purpose": "Opening elements fade from .55 opacity and translate upward from 16px; delays are .06s, .12s, and .18s."
+      },
+      {
+        "name": "button-transition",
+        "value": "transform .2s, background-color .2s",
+        "purpose": "Hover rises 3px; active scales to .98."
+      },
+      {
+        "name": "project-image-transition",
+        "value": "transform .25s",
+        "purpose": "Project screenshot frame rises 4px on hover."
+      },
+      {
+        "name": "developer-card-transition",
+        "value": "transform .35s",
+        "purpose": "Desktop resting rotation of -2deg straightens on hover."
+      },
+      {
+        "name": "music-chevron-transition",
+        "value": "transform .2s",
+        "purpose": "Expanded-state chevron rotates 180deg."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "narrow-phone",
+        "value": "(max-width: 359px)"
+      },
+      {
+        "name": "phone",
+        "value": "(max-width: 767px)"
+      },
+      {
+        "name": "tablet",
+        "value": "(min-width: 768px) and (max-width: 1199px)"
+      },
+      {
+        "name": "desktop",
+        "value": "(min-width: 1200px)"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Coral action with dark text; Send Message uses the same style at full width and 56px minimum height.",
+      "html": "<button class=\"ds-primary\" type=\"button\">View selected work</button>",
+      "css": ".ds-primary{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:12px 24px;border:0;border-radius:0;text-decoration:none;font:600 16px/1.4 Manrope,sans-serif;cursor:pointer;transition:transform .2s,background-color .2s;background:var(--coral,#ef927e);color:var(--ground,#102f32)}.ds-primary:hover{background:#f5a38d}.ds-primary:hover,.ds-resume:hover{transform:translateY(-3px);text-decoration:none}.ds-primary:active,.ds-resume:active{transform:scale(.98)}.ds-primary:focus-visible{outline:3px solid var(--coral,#ef927e);outline-offset:5px}.ds-resume:focus-visible{outline:3px solid var(--coral,#ef927e);outline-offset:5px}@media(prefers-reduced-motion:reduce){.ds-primary,.ds-resume{transition:none}.ds-primary:hover,.ds-primary:active,.ds-resume:hover,.ds-resume:active{transform:none}}"
+    },
+    {
+      "name": "Résumé action",
+      "kind": "button",
+      "refersTo": "button-resume",
+      "description": "Outlined secondary action with inline download icon.",
+      "html": "<a class=\"ds-resume\" href=\"/ronan-antoque-resume.pdf\" download><svg aria-hidden=\"true\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4\"/></svg>Download résumé</a>",
+      "css": ".ds-resume{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:12px 24px;border:0;border-radius:0;text-decoration:none;font:600 16px/1.4 Manrope,sans-serif;cursor:pointer;transition:transform .2s,background-color .2s;padding-inline:18px;border:1px solid var(--foliage,#6f8c83);color:var(--cream,#f4e3bc);white-space:nowrap}.ds-resume:hover{background:var(--preview,#284e4e)}.ds-primary:hover,.ds-resume:hover{transform:translateY(-3px);text-decoration:none}.ds-primary:active,.ds-resume:active{transform:scale(.98)}.ds-primary:focus-visible{outline:3px solid var(--coral,#ef927e);outline-offset:5px}.ds-resume:focus-visible{outline:3px solid var(--coral,#ef927e);outline-offset:5px}@media(prefers-reduced-motion:reduce){.ds-primary,.ds-resume{transition:none}.ds-primary:hover,.ds-primary:active,.ds-resume:hover,.ds-resume:active{transform:none}}"
+    },
+    {
+      "name": "Text action",
+      "kind": "button",
+      "refersTo": "text-action",
+      "description": "Unboxed bold contact action.",
+      "html": "<a class=\"ds-text-action\" href=\"#contact\">Get in touch</a>",
+      "css": ".ds-text-action{color:var(--cream,#f4e3bc);font:700 16px/1.6 Manrope,sans-serif;text-decoration:none;white-space:nowrap}.ds-text-action:hover{color:var(--coral,#ef927e)}.ds-text-action:focus-visible{outline:3px solid var(--coral,#ef927e);outline-offset:5px}"
+    },
+    {
+      "name": "Contact field",
+      "kind": "input",
+      "refersTo": "contact-input",
+      "description": "Labeled square field with invalid border and disabled-fieldset treatment.",
+      "html": "<fieldset class=\"ds-field\"><label for=\"ds-contact-name\">Your name</label><input id=\"ds-contact-name\" name=\"name\" placeholder=\"Your name\" autocomplete=\"name\" required></fieldset>",
+      "css": ".ds-field{padding:0;margin:0;min-width:0;border:0;display:flex;flex-direction:column;color:var(--cream,#f4e3bc);font-family:Manrope,sans-serif}.ds-field label{font-size:16px;font-weight:600;line-height:1.5;margin-bottom:8px}.ds-field input{box-sizing:border-box;width:100%;min-width:0;height:50px;color:var(--cream,#f4e3bc);background:var(--ground,#102f32);border:1px solid var(--foliage,#6f8c83);border-radius:0;padding:14px 16px;font:400 16px/1.5 Manrope,sans-serif;caret-color:var(--coral,#ef927e)}.ds-field input::placeholder{color:var(--muted,#bed0c8);opacity:1}.ds-field input[aria-invalid=true]{border-color:var(--coral,#ef927e)}.ds-field:disabled{opacity:.7}.ds-field input:focus-visible{outline:3px solid var(--coral,#ef927e);outline-offset:5px}"
+    },
+    {
+      "name": "Main navigation",
+      "kind": "nav",
+      "refersTo": "main-navigation",
+      "description": "Semibold section links; phone gap narrows and links wrap.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Main navigation\"><a href=\"#work\">Work</a><a href=\"#about\">About</a><a href=\"#toolkit\">Toolkit</a><a href=\"#contact\">Contact</a></nav>",
+      "css": ".ds-nav{display:flex;align-items:center;gap:28px;color:var(--cream,#f4e3bc);font:600 16px/1.6 Manrope,sans-serif}.ds-nav a{color:inherit;text-decoration:none}.ds-nav a:hover{color:var(--coral,#ef927e)}.ds-nav a:focus-visible{outline:3px solid var(--coral,#ef927e);outline-offset:5px}@media(max-width:767px){.ds-nav{gap:24px;flex-wrap:wrap}}@media(max-width:359px){.ds-nav{gap:20px}}"
+    },
+    {
+      "name": "Developer card frame",
+      "kind": "card",
+      "refersTo": "developer-card",
+      "description": "Cream frame and original caption. The standalone specimen omits the local illustration.",
+      "html": "<figure class=\"ds-developer-card\"><figcaption>Curious by nature. Builder by choice.</figcaption></figure>",
+      "css": ".ds-developer-card{width:370px;max-width:100%;margin:0;background:var(--cream,#f4e3bc);padding:12px;transform:rotate(-2deg);color:var(--ground,#102f32);transition:transform .35s}.ds-developer-card:hover{transform:rotate(0)}.ds-developer-card figcaption{font:500 16px/1.6 Manrope,sans-serif;margin-top:8px;letter-spacing:-.02em;white-space:nowrap}@media(min-width:768px) and (max-width:1199px){.ds-developer-card{transform:none}}@media(max-width:767px){.ds-developer-card{width:320px;transform:none}.ds-developer-card:hover{transform:none}}@media(max-width:359px){.ds-developer-card figcaption{font-size:14px}}@media(prefers-reduced-motion:reduce){.ds-developer-card{transition:none}.ds-developer-card:hover{transform:rotate(-2deg)}}"
+    },
+    {
+      "name": "Music toggle",
+      "kind": "button",
+      "description": "Closed-state music control specimen; the application opens a separate, user-initiated Spotify panel.",
+      "html": "<button class=\"ds-music-toggle\" type=\"button\" aria-expanded=\"false\"><svg aria-hidden=\"true\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 18V5l12-2v13M9 9l12-2\"/><ellipse cx=\"6\" cy=\"18\" rx=\"3\" ry=\"3\"/><ellipse cx=\"18\" cy=\"16\" rx=\"3\" ry=\"3\"/></svg><span>Music <span class=\"ds-music-muted\">/ Counterfeit Love</span></span><svg aria-hidden=\"true\" width=\"12\" height=\"12\" viewBox=\"0 0 16 16\" class=\"ds-chevron\"><path d=\"m3 10 5-5 5 5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/></svg></button>",
+      "css": ".ds-music-toggle{width:304px;max-width:100%;height:48px;display:flex;align-items:center;gap:10px;padding:0 12px;background:#20474a;color:var(--cream,#f4e3bc);border:1px solid var(--foliage,#6f8c83);font:600 14px/1.6 Manrope,sans-serif;white-space:nowrap;text-align:left;cursor:pointer}.ds-music-toggle>svg:first-child{width:18px;flex:none}.ds-music-muted{color:var(--muted,#bed0c8)}.ds-chevron{margin-left:auto;transition:transform .2s}.ds-music-toggle[aria-expanded=true] .ds-chevron{transform:rotate(180deg)}.ds-music-toggle:focus-visible{outline:3px solid var(--coral,#ef927e);outline-offset:5px}@media(prefers-reduced-motion:reduce){.ds-chevron{transition:none}}"
+    },
+    {
+      "name": "Garden fallback",
+      "kind": "custom",
+      "description": "Actual static fallback illustration used before the interactive neural garden is ready.",
+      "html": "<svg class=\"ds-garden-fallback\" viewBox=\"0 0 500 300\" role=\"img\" aria-label=\"A plant formed from connected ideas\"><path d=\"M250 250V125M250 196L171 140M250 170L329 105M250 140L215 80M250 125L273 52\" fill=\"none\" stroke=\"#f4e3bc\" stroke-width=\"7\" stroke-linecap=\"round\"/><ellipse cx=\"171\" cy=\"140\" rx=\"30\" ry=\"17\" fill=\"#6f8c83\"/><ellipse cx=\"329\" cy=\"105\" rx=\"30\" ry=\"17\" fill=\"#ef927e\"/><ellipse cx=\"215\" cy=\"80\" rx=\"30\" ry=\"17\" fill=\"#6f8c83\"/><ellipse cx=\"273\" cy=\"52\" rx=\"30\" ry=\"17\" fill=\"#ef927e\"/><ellipse cx=\"250\" cy=\"257\" rx=\"100\" ry=\"18\" fill=\"#f4e3bc\"/></svg>",
+      "css": ".ds-garden-fallback{display:block;width:100%;height:100%}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Curious by nature. Builder by choice.",
+    "overview": "The owner's original Framer portfolio is the visual authority. This document records the implemented identity: a dark teal ground, warm cream typography and panels, coral actions, illustrated developer portrait, connected plant forms, surfing chicken, and wave close. Preserve its warm, curious, nature-led character.\n\nLarge headings and generous section spacing sit beside direct project descriptions. The cream About section changes the page's tone without introducing a second visual language. The local illustrations, original project screenshots, and wave assets carry the personality.",
+    "keyCharacteristics": [
+      "Warm cream on dark teal with coral emphasis.",
+      "Bricolage Grotesque headings paired with Manrope body text.",
+      "Flat, square surfaces with a tilted illustrated developer card.",
+      "Spacious desktop columns that become readable stacked layouts.",
+      "Authored garden and surf motion with reduced-motion support."
+    ],
+    "rules": [],
+    "dos": [
+      "Do use the original Framer portfolio and implemented source as the authority for visual changes.",
+      "Do preserve local identity assets, actual project screenshots, and the cream About section.",
+      "Do preserve the authored desktop, tablet, phone, and narrow-phone behavior.",
+      "Do keep visible keyboard focus, garden keyboard controls, accessible form feedback, and reduced-motion behavior."
+    ],
+    "donts": [
+      "Don't introduce a new visual direction, substitute stock artwork, or fabricate shipped work.",
+      "Don't add shadows or rounded card treatments to the existing flat, square surfaces.",
+      "Don't autoplay music or copy commercial audio into the repository.",
+      "Don't turn extracted component-specific values into an invented global scale."
+    ]
+  }
+}
+

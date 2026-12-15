@@ -1,0 +1,51 @@
+# Ronan Antoque portfolio
+
+Next.js App Router, TypeScript, editable React components, and plain CSS. Requires Node.js 20.9+.
+
+Live portfolio: [ronan-antoque-portfolio.vercel.app](https://ronan-antoque-portfolio.vercel.app).
+
+```sh
+npm ci
+cp .env.example .env.local
+npm run dev
+```
+
+Production: `npm run build` then `npm start`. Edit sections in `components/Portfolio.tsx`, the interactive toolkit and its tool descriptions in `components/Toolkit.tsx`, projects in `lib/projects.ts`, and styles in `app/globals.css`. Original images, fonts, and résumé are in `public/`; no Framer runtime is required.
+
+## Formspree → Gmail → Vercel
+
+Production uses the [Ronan portfolio form](https://formspree.io/forms/xyejyyrr/workflow), ID `xyejyyrr`, with verified notification recipient `ronanantoque0@gmail.com`. The ID is configured in Vercel Production and the ignored local `.env.local` file.
+
+1. Sign in at [Formspree](https://formspree.io/). Under **Account → Linked Emails**, add `ronanantoque0@gmail.com`. Open its verification email in Gmail and finish verification.
+2. Create a “Ronan portfolio” form. In **Workflow**, add/edit the **Email** action, select the verified `ronanantoque0@gmail.com` as recipient, and save. Older dashboards use **Settings → Target Email**. [Recipient setup guide](https://help.formspree.io/articles/form-and-project-settings/changing-a-form-email-address).
+3. Copy the endpoint from **Integration**, e.g. `https://formspree.io/f/abcdwxyz`. Set only the ID in `.env.local`: `NEXT_PUBLIC_FORMSPREE_FORM_ID=abcdwxyz`.
+4. In **Vercel → Project → Settings → Environment Variables**, add `NEXT_PUBLIC_FORMSPREE_FORM_ID`, select **Production**, and redeploy. Public environment values are embedded at build time. This is a public form ID, not an API key.
+5. If Formspree restricts domains, allow your deployed domain. Leave interactive reCAPTCHA off unless you add its challenge integration.
+
+The field named `email` supplies Formspree’s [Reply-To address](https://help.formspree.io/articles/building-your-form/email-reply-to-address), so Gmail Reply targets the visitor. The recipient must be configured in Formspree; the ID alone does not set it.
+
+The form stays on this page, validates required fields, prevents duplicate sends, and announces progress/results. It clears only after an accepted response. Missing configuration, rejection, timeouts, and network errors preserve fields and show the direct Gmail link.
+
+## Deploy and test
+
+Import this repository/folder into Vercel, select **Next.js**, set the Production variable above, and deploy using defaults. Or use a signed-in CLI: `npx vercel --prod`.
+
+Against `npm start` with a configured form ID, run `npm run test:browser -- --configured`. Tests use installed Chrome/Edge/Brave, or `BROWSER_PATH`. For simulated pending/success/error checks on a separate server:
+
+```sh
+npm run test:browser -- --url http://localhost:3101 --configured
+```
+
+All regular test-suite Formspree requests are intercepted; no email is sent. On December 5, 2026, a separate authorized live test submitted exactly one **[TEST] Portfolio contact form** message from the deployed page. Formspree accepted it with HTTP 200 and `ok: true`; the page showed success, cleared its fields, and stayed on the portfolio. The local receipt is `.qa/formspree-live-test.json`. Confirm receipt in `ronanantoque0@gmail.com` (including Spam) and verify Gmail Reply addresses the visitor. Provider acceptance alone does not prove delivery.
+
+## Preserved assets and interactions
+
+Assets, links, garden geometry, and chicken canvas paths come from the owner’s [Framer portfolio](https://ronanantoque.framer.website/), inspected on desktop/mobile December 5, 2026. No original visual asset is missing. On December 7, the owner requested a shorter hero introduction, a mobile developer role for GarantiyAid, removal of Dragon Grove, and additional motion.
+
+Motion uses native CSS and IntersectionObserver: the illustrated card settles into place, screenshots unfold once as they enter view, navigation underlines respond to hover/focus, and the music panel opens smoothly. All motion respects reduced-motion preferences; content remains visible without JavaScript.
+
+The interactive “My kit. Still growing.” toolkit preserves the eight used tools and five learning topics. Select a tool to update its animated cream field card, description, and relevant link. Native buttons support keyboard selection, announce the updated card, and retain full functionality with reduced motion. The card lands once on entering view; no continuous animation runs.
+
+Portfolio stack: Next.js App Router, React, TypeScript, plain CSS, Three.js/WebGL (garden and UC emblem), Canvas 2D (surfing chicken), Formspree (contact), Spotify embed (music), and Vercel (hosting). Playwright checks responsive layouts, keyboard interactions, motion preferences, links, and intercepted contact form states.
+
+The garden supports drag, arrow keys, and Home to reset. Reduced motion stops automatic illustration motion. “Counterfeit Love” by Rebelution uses Spotify’s official player, loaded after **Play**; no audio file is copied or hosted. Playback depends on Spotify availability. Closing the panel removes the player. Font licenses are in `public/fonts/licenses/`.

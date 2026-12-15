@@ -1,0 +1,212 @@
+import assert from "node:assert/strict";
+import { existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { chromium } from "@playwright/test";
+
+const args = process.argv.slice(2);
+const base = args.includes("--url") ? args[args.indexOf("--url") + 1] : "http://localhost:3000";
+const configured = args.includes("--configured");
+const candidates = [process.env.BROWSER_PATH, join(process.env.PROGRAMFILES || "C:/Program Files", "Google/Chrome/Application/chrome.exe"), "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe", "C:/Program Files/Microsoft/Edge/Application/msedge.exe", "C:/Program Files/BraveSoftware/Brave-Browser/Application/brave.exe"].filter(Boolean);
+const executablePath = candidates.find(path => existsSync(path));
+const browser = await chromium.launch({ executablePath, headless: true, args: ["--enable-unsafe-swiftshader"] });
+mkdirSync(".qa", { recursive: true });
+const screenshotDirectory = configured ? ".qa/configured" : ".qa";
+mkdirSync(screenshotDirectory, { recursive: true });
+const checks = [];
+const check = (name, value = true) => { assert.ok(value, name); checks.push(name); console.log(`PASS ${name}`); };
+
+try {
+  for (const width of [1440, 768, 390, 320]) {
+    const page = await browser.newPage({ viewport: { width, height: 900 } });
+    const failures = [];
+    page.on("pageerror", error => failures.push(error.message));
+    await page.goto(base, { waitUntil: "networkidle" });
+    await page.evaluate(() => document.fonts.ready);
+    await page.waitForTimeout(900);
+    check(`${width}px: no horizontal overflow`, await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    check(`${width}px: opening screen clears automatically`, await page.locator(".portfolio-intro").isHidden());
+    check(`${width}px: one hero heading`, await page.locator("h1").count() === 1);
+    check(`${width}px: concise hero introduction`, await page.locator(".hero-intro").textContent() === "I’m Ronan Antoque, a developer from Cebu. I build secure web and mobile apps and explore how AI can make them more useful.");
+    check(`${width}px: three real projects`, await page.locator(".project h3").allTextContents().then(names => names.join(",") === "SecureVault,GarantiyAid,CampusMart"));
+    check(`${width}px: GarantiyAid includes mobile developer role`, await page.locator(".project").filter({ has: page.getByRole("heading", { name: "GarantiyAid", exact: true }) }).locator(".project-role").textContent().then(role => role.includes("mobile developer")));
+    const toolkit = page.locator("#toolkit");
+    check(`${width}px: all eight tools and five learning topics remain visible`, await toolkit.locator(".tool-picks button").count() === 8 && await toolkit.locator(".toolkit-learning li").count() === 5);
+    await toolkit.getByRole("button", { name: "PHP", exact: true }).click();
+    check(`${width}px: selecting a tool updates its field card`, await toolkit.locator("#tool-note-title").textContent() === "PHP" && await toolkit.locator('button[aria-pressed="true"]').count() === 1 && await toolkit.getByRole("link", { name: "See SecureVault", exact: true }).getAttribute("href") === "#project-0-title");
+    await toolkit.getByRole("button", { name: "JavaScript", exact: true }).click();
+    for (const label of ["Work", "About", "Toolkit", "Contact"]) {
+      const href = `#${label.toLowerCase()}`;
+      await page.getByRole("navigation").getByRole("link", { name: label, exact: true }).click();
+      await page.waitForFunction(hash => location.hash === hash, href);
+      check(`${width}px: ${label} navigation`, await page.locator(href).count() === 1);
+    }
+    check(`${width}px: Dragon Grove removed`, await page.getByText(/Dragon Grove|Planned concept/).count() === 0);
+    check(`${width}px: no broken local images`, await page.locator("img").evaluateAll(images => images.every(image => image.complete && image.naturalWidth > 0)));
+    check(`${width}px: no JavaScript errors`, failures.length === 0);
+    if (width === 1440 || width === 390) {
+      await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
+      await page.screenshot({ path: `${screenshotDirectory}/${width === 1440 ? "desktop" : "mobile"}.png`, fullPage: true, animations: "disabled" });
+    }
+    await page.close();
+  }
+
+  const page = await browser.newPage();
+  await page.goto(base, { waitUntil: "networkidle" });
+  await page.keyboard.press("Tab");
+  check("Skip link receives first keyboard focus", await page.getByRole("link", { name: "Skip to content" }).evaluate(element => element === document.activeElement));
+  const resume = await page.getByRole("link", { name: "Download résumé" }).getAttribute("href");
+  const pdf = await page.request.get(new URL(resume, base).href);
+  check("Résumé link serves original PDF", pdf.ok() && (await pdf.body()).subarray(0, 4).toString() === "%PDF");
+  check("Résumé has download filename", !!await page.getByRole("link", { name: "Download résumé" }).getAttribute("download"));
+  for (const href of ["https://github.com/NnaroTaruo/SecureVault", "https://github.com/NnaroTaruo/Garantiy-Aid", "https://github.com/NnaroTaruo/CampusMart", "https://securevault.great-site.net/login.php"]) {
+    check(`Original project link: ${href}`, await page.locator(`a[href="${href}"]`).count() === 1);
+  }
+  const icon = await page.locator('link[rel="icon"]').first().getAttribute("href");
+  const iconResponse = icon ? await page.request.get(new URL(icon, base).href) : null;
+  check("Favicon link serves valid SVG", !!iconResponse && iconResponse.ok() && (await iconResponse.text()).includes("<svg"));
+  const preview = page.locator(".project-image img").first();
+  await preview.scrollIntoViewIfNeeded();
+  await page.waitForFunction(() => document.querySelector(".project-image img")?.classList.contains("scroll-arrival"));
+  check("Project preview unfolds when it enters view", await preview.evaluate(element => getComputedStyle(element).animationName === "preview-unfold"));
+  const aboutTitle = page.locator("#about-title");
+  await aboutTitle.scrollIntoViewIfNeeded();
+  await page.waitForFunction(() => document.querySelector("#about-title")?.classList.contains("scroll-arrival"));
+  check("About heading animates as it enters view", await aboutTitle.evaluate(element => getComputedStyle(element).animationName === "scroll-copy"));
+  if (await page.evaluate(() => CSS.supports("animation-timeline: scroll()"))) {
+    for (const progress of [0.5, 1]) {
+      await page.evaluate(fraction => {
+        const root = document.scrollingElement;
+        window.scrollTo({ top: (root.scrollHeight - root.clientHeight) * fraction, behavior: "instant" });
+      }, progress);
+      await page.waitForFunction(fraction => {
+        const bar = document.querySelector(".scroll-progress");
+        return bar && Math.abs(bar.getBoundingClientRect().width - bar.offsetWidth * fraction) < 2;
+      }, progress);
+    }
+    check("Scroll progress follows the page from halfway to the bottom");
+  }
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  check("Changing motion preference cancels preview animation", await preview.evaluate(element => getComputedStyle(element).animationName === "none"));
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  const toolkit = page.locator("#toolkit");
+  await toolkit.getByRole("button", { name: "Figma", exact: true }).focus();
+  await page.keyboard.press("Enter");
+  check("Toolkit supports keyboard selection and announces updated content", await toolkit.locator("#tool-note-title").textContent() === "Figma" && await toolkit.locator("#tool-note").getAttribute("aria-live") === "polite" && await toolkit.getByRole("button", { name: "Figma", exact: true }).evaluate(element => element === document.activeElement));
+  for (const name of ["PHP", "JavaScript", "Python", "Tailwind CSS", "MySQL", "Figma", "Framer", "GitHub"]) {
+    await toolkit.getByRole("button", { name, exact: true }).click();
+    check(`Toolkit field card: ${name}`, await toolkit.locator("#tool-note-title").textContent() === name && (await toolkit.locator(".tool-note p").textContent()).length > 20);
+  }
+  check("Toolkit preserves original Framer and GitHub destinations", await toolkit.getByRole("link", { name: "Browse my code", exact: true }).getAttribute("href") === "https://github.com/NnaroTaruo");
+  await toolkit.getByRole("button", { name: "Framer", exact: true }).click();
+  check("Toolkit links to the original portfolio", await toolkit.getByRole("link", { name: "Visit the original portfolio", exact: true }).getAttribute("href") === "https://ronanantoque.framer.website/");
+  const garden = page.getByRole("group", { name: "Interactive neural garden", exact: true });
+  await garden.locator("canvas").waitFor();
+  await garden.scrollIntoViewIfNeeded();
+  await garden.focus(); await page.keyboard.press("Home");
+  const before = await garden.locator("canvas").screenshot();
+  await page.keyboard.press("ArrowRight");
+  const after = await garden.locator("canvas").screenshot();
+  check("Garden responds to keyboard rotation", !before.equals(after));
+  await page.keyboard.press("Home");
+  check("Garden Home resets orientation", before.equals(await garden.locator("canvas").screenshot()));
+  await page.getByRole("button", { name: "Music / Counterfeit Love", exact: true }).click();
+  check("Music has no player before Play", await page.locator("iframe").count() === 0);
+  await page.getByRole("button", { name: "Play · Counterfeit Love", exact: true }).click();
+  check("Play loads the original official Spotify track", (await page.locator("iframe").getAttribute("src")).includes("4SKsXuBZQXNH870Zp6TvYI") && !(await page.locator("iframe").getAttribute("allow")).includes("autoplay"));
+  await page.getByRole("button", { name: "Music / Counterfeit Love", exact: true }).click();
+  check("Closing music removes player", await page.locator("iframe").count() === 0);
+  await page.getByRole("button", { name: "Music / Counterfeit Love", exact: true }).click();
+  check("Reopening music requires Play before reloading player", await page.locator("iframe").count() === 0 && await page.getByRole("button", { name: "Play · Counterfeit Love", exact: true }).isVisible());
+  await page.getByRole("button", { name: "Music / Counterfeit Love", exact: true }).click();
+
+  const uc = page.getByRole("group", { name: "Interactive 3D University of Cebu logo", exact: true });
+  await uc.locator("canvas").waitFor();
+  await uc.scrollIntoViewIfNeeded();
+  await uc.focus(); await page.keyboard.press("Home");
+  await page.waitForTimeout(250);
+  const ucBefore = await uc.locator("canvas").screenshot();
+  await page.keyboard.press("ArrowRight");
+  await page.waitForTimeout(450);
+  check("3D UC logo responds to keyboard rotation", !ucBefore.equals(await uc.locator("canvas").screenshot()));
+  await page.keyboard.press("Home");
+
+  let requests = 0;
+  let release;
+  let behavior = "success";
+  let submitted = "";
+  await page.route("https://formspree.io/**", async route => {
+    requests++; submitted = route.request().postData() || "";
+    if (behavior === "pending") await new Promise(resolve => { release = resolve; });
+    if (behavior === "offline") return route.abort("failed");
+    return route.fulfill({ status: behavior === "error" ? 422 : 200, contentType: "application/json", body: behavior === "error" ? '{"errors":[{"message":"Rejected test"}]}' : '{"ok":true}' });
+  });
+  const form = page.getByRole("form", { name: "Contact Ronan" });
+  await form.getByRole("button", { name: "Send Message", exact: true }).click();
+  check("Empty fields show accessible validation", await page.locator("[aria-invalid=true]").count() === 3);
+  check("Validation focuses first invalid field", await page.locator("#contact-name").evaluate(element => element === document.activeElement));
+  await page.getByLabel("Your name", { exact: true }).fill("Portfolio QA");
+  await page.getByLabel("Email address", { exact: true }).fill("invalid-email");
+  await page.getByLabel("Message", { exact: true }).fill("This is an intercepted local test; do not send email.");
+  await form.getByRole("button", { name: "Send Message", exact: true }).click();
+  check("Invalid email is identified", await page.locator("#contact-email").getAttribute("aria-invalid") === "true");
+  await page.getByLabel("Email address", { exact: true }).fill("portfolio-qa@example.com");
+  await page.getByLabel("Subject (optional)", { exact: true }).fill("[TEST] Intercepted portfolio browser check");
+
+  if (!configured) {
+    await form.getByRole("button", { name: "Send Message", exact: true }).click();
+    await page.getByRole("status").getByText("The contact form isn’t connected yet. Please email me directly.").waitFor();
+    check("Missing form ID makes no network request", requests === 0);
+    check("Missing ID preserves fields", await page.getByLabel("Your name", { exact: true }).inputValue() === "Portfolio QA");
+    check("Missing ID provides direct Gmail fallback", await form.getByRole("link", { name: "ronanantoque0@gmail.com" }).count() === 1);
+  } else {
+    behavior = "pending";
+    await form.getByRole("button", { name: "Send Message", exact: true }).click();
+    await page.waitForFunction(() => document.querySelector("form fieldset").getAttribute("aria-busy") === "true");
+    check("Loading feedback and disabled submit", await page.getByRole("button", { name: "Sending…", exact: true }).isDisabled());
+    check("Loading feedback is outside the busy subtree", await page.getByRole("status").evaluate(element => !element.closest('[aria-busy="true"]')));
+    await form.evaluate(form => { form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true })); form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true })); });
+    await page.waitForTimeout(100);
+    check("Double submissions are blocked", requests === 1);
+    check("Fields are retained while pending", await page.getByLabel("Your name", { exact: true }).inputValue() === "Portfolio QA");
+    release();
+    await page.getByRole("status").getByText("Thanks! Your message was sent. I’ll get back to you soon.").waitFor();
+    check("Successful response clears fields", await page.getByLabel("Your name", { exact: true }).inputValue() === "" && await page.getByLabel("Message", { exact: true }).inputValue() === "");
+    check("Submitted visitor field is named email", submitted.includes('name="email"') && submitted.includes("portfolio-qa@example.com"));
+    check("Successful submission stays on portfolio", page.url().startsWith(base));
+    for (const failure of ["error", "offline"]) {
+      await page.getByLabel("Your name", { exact: true }).fill("Preserve this name");
+      await page.getByLabel("Email address", { exact: true }).fill("portfolio-qa@example.com");
+      await page.getByLabel("Message", { exact: true }).fill("Preserve this message");
+      behavior = failure;
+      await form.getByRole("button", { name: "Send Message", exact: true }).click();
+      await page.getByRole("status").getByText(/Your message couldn’t be sent/).waitFor();
+      check(`${failure}: fields retained`, await page.getByLabel("Message", { exact: true }).inputValue() === "Preserve this message");
+      check(`${failure}: email fallback and submit re-enabled`, await form.getByRole("link", { name: "ronanantoque0@gmail.com" }).count() === 1 && await form.getByRole("button", { name: "Send Message", exact: true }).isEnabled());
+    }
+  }
+  const reduced = await browser.newPage({ reducedMotion: "reduce", viewport: { width: 390, height: 844 } });
+  await reduced.goto(base, { waitUntil: "networkidle" });
+  check("Reduced motion skips the intro and scroll progress", await reduced.locator(".portfolio-intro").isHidden() && await reduced.locator(".scroll-progress").isHidden());
+  check("Reduced motion disables CSS animation", await reduced.locator("h1").evaluate(element => getComputedStyle(element).animationName === "none"));
+  check("Reduced motion disables developer card movement", await reduced.locator(".developer-card").evaluate(element => getComputedStyle(element).animationName === "none"));
+  await reduced.locator(".project-image").first().scrollIntoViewIfNeeded();
+  check("Reduced motion keeps project previews visible", await reduced.locator(".project-image img").first().evaluate(element => getComputedStyle(element).animationName === "none" && getComputedStyle(element).clipPath === "none"));
+  await reduced.locator("#toolkit").getByRole("button", { name: "MySQL", exact: true }).click();
+  check("Reduced motion keeps toolkit selection functional without movement", await reduced.locator("#tool-note-title").textContent() === "MySQL" && await reduced.locator(".tool-note-sheet").evaluate(element => getComputedStyle(element).animationName === "none") && await reduced.locator(".tool-note").evaluate(element => getComputedStyle(element).animationName === "none"));
+  const surf = reduced.locator(".surf-scene canvas");
+  const still = await surf.evaluate(canvas => canvas.toDataURL());
+  await reduced.waitForTimeout(150);
+  check("Reduced motion keeps surfing scene still", still === await surf.evaluate(canvas => canvas.toDataURL()));
+  const ucReduced = reduced.getByRole("group", { name: "Interactive 3D University of Cebu logo", exact: true });
+  await ucReduced.scrollIntoViewIfNeeded();
+  await ucReduced.locator("canvas").waitFor();
+  await reduced.waitForTimeout(150);
+  const ucStill = await ucReduced.locator("canvas").screenshot();
+  await reduced.waitForTimeout(200);
+  check("Reduced motion keeps 3D UC logo still", ucStill.equals(await ucReduced.locator("canvas").screenshot()));
+  await reduced.locator(".developer-card").scrollIntoViewIfNeeded();
+  await reduced.locator(".developer-card").hover();
+  check("Reduced motion mobile keeps developer card flat on hover", await reduced.locator(".developer-card").evaluate(element => getComputedStyle(element).transform === "none"));
+  console.log(`\n${checks.length} checks passed. Formspree requests were intercepted; no email was sent.`);
+  writeFileSync(`.qa/${configured ? "configured" : "production"}-checks.json`, JSON.stringify({ base, configured, checks }, null, 2));
+} finally { await browser.close(); }

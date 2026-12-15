@@ -1,0 +1,10 @@
+.reference/
+.qa/
+.taste-skill/
+.impeccable/
+node_modules/
+.next/
+*.tsbuildinfo
+.git/
+.env*
+!.env.example

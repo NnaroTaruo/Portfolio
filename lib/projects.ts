@@ -1,0 +1,38 @@
+export const projects = [
+  {
+    name: "SecureVault",
+    image: "/images/securevault.jpg",
+    width: 1500, height: 686,
+    alt: "SecureVault landing page with a password vault illustration and account actions",
+    description: "A personal password manager built to explore secure web development and useful everyday tools.",
+    role: "Independent developer",
+    detail: "Designed and developed independently, from the interface to the underlying web application.",
+    tools: "PHP · MySQL · JavaScript · Tailwind CSS · Web Crypto API",
+    links: [
+      { label: "Live demo", href: "https://securevault.great-site.net/login.php" },
+      { label: "Sign-in screenshot", href: "/images/securevault-sign-in.jpg" },
+      { label: "Source code", href: "https://github.com/NnaroTaruo/SecureVault" },
+    ],
+  },
+  {
+    name: "GarantiyAid",
+    image: "/images/garantiyaid.png",
+    width: 1672, height: 941,
+    alt: "GarantiyAid application overview",
+    description: "A capstone mobile app where beneficiaries can check assistance schedules, submit documents, and show a QR pass when claiming aid.",
+    role: "UI/UX designer, frontend & mobile developer",
+    detail: "Contributed interface design, frontend implementation, and mobile development for the app.",
+    tools: "React Native · Expo · TypeScript · Express · Prisma · PostgreSQL",
+    links: [{ label: "Source code", href: "https://github.com/NnaroTaruo/Garantiy-Aid" }],
+  },
+  {
+    name: "CampusMart",
+    image: "/images/campusmart.png",
+    width: 1440, height: 864,
+    alt: "CampusMart homepage showing the campus marketplace and store navigation",
+    description: "A campus marketplace for students and faculty to browse stalls, order products, and arrange campus pickup.",
+    detail: "Students can submit listings for approval. Administrators manage stalls, inventory, and listings.",
+    tools: "ASP.NET Core MVC · .NET 10 · EF Core · SQL Server · Tailwind CSS",
+    links: [{ label: "Source code", href: "https://github.com/NnaroTaruo/CampusMart" }],
+  },
+];
