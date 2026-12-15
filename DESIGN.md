@@ -179,6 +179,12 @@ Labels sit above dark, square fields. Textareas resize vertically and have a min
 
 The wordmark uses Bricolage; section links use semibold Manrope. Links gain coral on hover. The desktop header places navigation opposite the wordmark; phones place it underneath and allow wrapping.
 
+### Portfolio assistant and education
+
+The header’s coral Ask AI button uses a sprout inside a speech bubble. It sits beside navigation on desktop and beside the wordmark on phones. The keyboard-accessible dialog pairs a cream transcript with a dark teal heading and composer. Suggested questions are full-width buttons. Answers can link to sections and projects. The visitor’s question stays visible above the answer on small screens.
+
+The cream About section places the two schools beneath a fine divider. The University of Cebu keeps its interactive emblem. An illustrated ICT medal marks the senior high school honors. The entries stack on phones.
+
 ### Garden, surf, and music
 
 Preserve the authored low-poly neural garden and original chicken surfing scene. The garden supports drag, arrow keys, and Home reset, with an accessible label and instructions. Its illustration fallback remains available before the interactive scene is ready. Music uses the official Spotify embed only after the visitor opens the control and presses Play.

@@ -27,7 +27,8 @@ h3{font-size:36px;font-weight:600;line-height:1.15;letter-spacing:-.025em}
 section[id]{scroll-margin-top:32px}
 .wrap{width:100%;max-width:1200px;margin-inline:auto;padding-inline:40px}
 .muted{color:var(--muted)}
-.site-header{display:flex;align-items:center;justify-content:space-between;padding-block:24px}
+.site-header{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:32px;padding-block:18px}
+.site-header .wordmark{justify-self:start}
 .wordmark{font-size:25px;line-height:1.1;font-weight:700;text-decoration:none}
 nav{display:flex;align-items:center;gap:28px}
 nav a{font-weight:600;text-decoration:none}
@@ -91,17 +92,20 @@ nav a:hover::after,nav a:focus-visible::after,.text-action:hover::after,.text-ac
 .project-tools{margin-top:16px}
 .project-links{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:16px;font-weight:600}
 .about{background:var(--cream);color:var(--ground);padding-block:104px;color-scheme:light}
-.about-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:80px}
+.about-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:48px 80px}
 .about-tagline{font-size:20px;margin-top:32px}
-.education{display:flex;align-items:center;gap:16px;margin-top:32px}
+.education{grid-column:1/-1;display:grid;grid-template-columns:1fr 1.2fr;gap:80px;padding-top:40px;border-top:1px solid #102f3240;scroll-margin-top:32px}
+.school{display:flex;align-items:center;gap:16px}
+.school h3{font-size:23px;line-height:1.2;margin-bottom:6px}
+.honors-medal{width:120px;height:120px;padding:10px;flex:none;transform:rotate(6deg)}
+.honors-medal text{font:700 24px 'Bricolage Grotesque',sans-serif}
 .uc-logo-3d{position:relative;width:120px;height:120px;border-radius:50%;flex:none;touch-action:pan-y;cursor:grab}
 .uc-logo-3d:active{cursor:grabbing}
 .uc-logo-canvas{position:absolute;inset:0}
 .uc-logo-canvas canvas{display:block;width:100%;height:100%;pointer-events:none}
 .education img{width:100px;height:100px;margin:10px;object-fit:cover;border-radius:50%;flex:none}
 .education p{font-size:16px;line-height:1.55}
-.education p:first-child{font-size:18px}
-.education small{display:block;margin-top:4px;font-size:14px}
+.education small{display:block;margin-top:4px;font-size:15px;font-weight:700}
 .about-copy p{font-size:20px;line-height:1.6}
 .about-copy p+p{margin-top:24px}
 .about-copy a{display:inline-block;margin-top:24px;font-weight:600}
@@ -241,6 +245,10 @@ fieldset:disabled{opacity:.7}
   .about-grid{display:block}
   .about h2{font-size:48px}
   .about-copy{margin-top:40px}
+  .education{margin-top:40px;gap:24px}
+  .school{gap:10px}
+  .honors-medal,.uc-logo-3d{width:94px;height:94px}
+  .education img{width:78px;height:78px;margin:8px}
   .section-intro{display:block}
   .section-intro p{margin-top:32px;max-width:440px}
   .contact-grid{display:block}
@@ -256,9 +264,9 @@ fieldset:disabled{opacity:.7}
 }
 @media(max-width:767px){
   .wrap{padding-inline:24px}
-  .site-header{display:flex;flex-direction:column;align-items:flex-start;gap:20px;padding-block:24px}
+  .site-header{grid-template-columns:1fr auto;gap:16px 8px;padding-block:18px}
   .wordmark{font-size:25px}
-  nav{gap:24px;flex-wrap:wrap}
+  nav{grid-column:1/-1;grid-row:2;gap:24px;flex-wrap:wrap}
   nav a{font-size:16px}
   h1{font-size:50px;line-height:1.02}
   h2{font-size:34px;line-height:1.08;letter-spacing:-.025em}
@@ -297,12 +305,12 @@ fieldset:disabled{opacity:.7}
   .about{padding-block:64px}
   .about-grid{display:block}
   .about-tagline{font-size:20px;margin-top:32px}
-  .education{margin-top:32px;gap:16px}
-  .uc-logo-3d{width:98px;height:98px}
+  .education{margin-top:32px;grid-template-columns:1fr;padding-top:28px;gap:28px}
+  .school{gap:12px}
+  .school h3{font-size:21px}
+  .uc-logo-3d,.honors-medal{width:98px;height:98px}
+  .honors-medal{padding:8px}
   .education img{width:82px;height:82px;margin:8px}
-  .education p:first-child{font-size:18px}
-  .education p{font-size:16px}
-  .education small{font-size:14px}
   .about-copy{margin-top:32px}
   .about-copy p{font-size:20px;line-height:1.6}
   .about-copy p+p{margin-top:24px}
@@ -334,6 +342,12 @@ fieldset:disabled{opacity:.7}
   .footer-bottom{align-items:start;flex-direction:column;gap:20px;margin-top:32px}
 }
 @media(max-width:359px){.hero-actions .primary{margin-right:40px}.developer-card figcaption{font-size:14px}.hero-actions{gap:16px}.resume{font-size:14px}nav{gap:20px}.toolkit .tool-picks{column-gap:16px}.tool-picks button{font-size:20px}.tool-note-sheet{padding:20px}.tool-stamp{width:40px;height:40px}.tool-note h3{font-size:28px}}
+@media(max-width:380px){
+  .wordmark{font-size:22px}
+  .uc-logo-3d,.honors-medal{width:72px;height:72px}
+  .education img{width:60px;height:60px;margin:6px}
+  .honors-medal{padding:5px}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.button:hover,.button:active,.project-image:hover{transform:none}}
 @media(prefers-reduced-motion:reduce) and (min-width:1200px){.developer-card:hover{transform:rotate(-2deg)}}
 @media(prefers-reduced-motion:reduce) and (max-width:1199px){.developer-card:hover{transform:none}}

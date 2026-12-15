@@ -12,6 +12,16 @@ npm run dev
 
 Production: `npm run build` then `npm start`. Edit sections in `components/Portfolio.tsx`, the interactive toolkit and its tool descriptions in `components/Toolkit.tsx`, projects in `lib/projects.ts`, and styles in `app/globals.css`. Original images, fonts, and résumé are in `public/`; no Framer runtime is required.
 
+## Ask AI
+
+The header opens a chat about Ronan. Edit the intro and education in `lib/profile.ts`, project information in `lib/projects.ts`, and approved answers, example questions and suggestions in `lib/chat-answers.ts`.
+
+The browser loads a 1.56 MB copy of [MinishLab’s Potion Base 2M](https://huggingface.co/minishlab/potion-base-2M) when chat opens. `lib/ask-ronan.ts` compares English question embeddings and word overlap with example questions, then selects a written answer. Project follow-ups can ask about roles, tools or code. Low-confidence matches get a redirect to portfolio topics. Unusual wording can still select the wrong answer. If the model fails to load, word matching and suggested questions still work.
+
+Chat needs no API key. Questions stay in memory in the current tab, with a limit of 20 exchanges. Clear chat or reload to remove them. Only the separate contact form sends messages to Ronan.
+
+The MIT license accompanies the model in `public/chat/`. The quantized English word vectors are checked in. To reproduce them from the pinned upstream files, run `node scripts/prepare-chat-model.mjs`. Normal builds require no model download.
+
 ## Formspree → Gmail → Vercel
 
 Production uses the [Ronan portfolio form](https://formspree.io/forms/xyejyyrr/workflow), ID `xyejyyrr`, with verified notification recipient `ronanantoque0@gmail.com`. The ID is configured in Vercel Production and the ignored local `.env.local` file.

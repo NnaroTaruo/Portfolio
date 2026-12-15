@@ -1,6 +1,8 @@
 import Image from "next/image";
+import { profile } from "@/lib/profile";
 import { projects } from "@/lib/projects";
 import { ContactForm } from "./ContactForm";
+import { PortfolioChat } from "./PortfolioChat";
 import { Icon } from "./Icon";
 import { MusicControl } from "./MusicControl";
 import { NeuralGarden } from "./NeuralGarden";
@@ -8,13 +10,17 @@ import { SurfScene } from "./SurfScene";
 import { UcLogo3D } from "./UcLogo3D";
 
 export function Header() {
-  return <header id="top" className="site-header wrap"><a className="wordmark" href="#top">Ronan Antoque</a><nav aria-label="Main navigation">{["Work", "About", "Toolkit", "Contact"].map(label => <a key={label} href={`#${label.toLowerCase()}`}>{label}</a>)}</nav></header>;
+  return <header id="top" className="site-header wrap">
+    <a className="wordmark" href="#top">Ronan Antoque</a>
+    <nav aria-label="Main navigation">{["Work", "About", "Toolkit", "Contact"].map(label => <a key={label} href={`#${label.toLowerCase()}`}>{label}</a>)}</nav>
+    <PortfolioChat />
+  </header>;
 }
 
 export function Hero() {
   return <section className="hero wrap" aria-labelledby="hero-title">
-    <div className="hero-copy"><h1 id="hero-title">AI engineer.</h1><p className="hero-intro">I’m Ronan Antoque, a developer from Cebu. I build secure web and mobile apps and explore how AI can make them more useful.</p>
-      <div className="hero-actions"><a className="button primary" href="#work">View selected work</a><a className="button resume" href="/ronan-antoque-resume.pdf" download="Ronan_Antoque_Resume.pdf"><Icon name="download" />Download résumé</a><a className="text-action" href="#contact">Get in touch</a></div>
+    <div className="hero-copy"><h1 id="hero-title">AI engineer.</h1><p className="hero-intro">{profile.intro}</p>
+      <div className="hero-actions"><a className="button primary" href="#work">View selected work</a><a className="button resume" href={profile.resume} download="Ronan_Antoque_Resume.pdf"><Icon name="download" />Download résumé</a><a className="text-action" href="#contact">Get in touch</a></div>
       <p className="location muted">Cebu, Philippines · Open to internships</p>
     </div>
     <figure className="developer-card"><Image src="/images/developer.png" width={1024} height={1024} alt="Illustrated developer working at a laptop" preload sizes="(max-width: 767px) 296px, 346px" /><figcaption>Curious by nature. Builder by choice.</figcaption></figure>
@@ -33,7 +39,37 @@ export function Work() {
 }
 
 export function About() {
-  return <section id="about" className="about" aria-labelledby="about-title"><div className="wrap about-grid"><div><h2 id="about-title" data-scroll-reveal="copy">A curious mind. A<br className="desktop-break" /> human approach.</h2><p className="about-tagline">Vintage soul. Ocean heart. Curious mind.</p><div className="education"><UcLogo3D /><div><p>University of Cebu</p><p>BS in Information Technology</p><small>In progress</small></div></div></div><div className="about-copy" data-scroll-reveal="copy"><p>My path started with web development and grew through interface design and a team capstone. Now, I’m learning how to bring AI into useful software.</p><p>I enjoy figuring out how things work, designing interfaces people can understand, and learning by building. Away from the screen, I’m drawn to nature, the sea, Afrobeats, and reggae.</p><a href="#contact">Let’s make something useful</a></div></div></section>;
+  return (
+    <section id="about" className="about" aria-labelledby="about-title">
+      <div className="wrap about-grid">
+        <div>
+          <h2 id="about-title" data-scroll-reveal="copy">A curious mind. A<br className="desktop-break" /> human approach.</h2>
+          <p className="about-tagline">Vintage soul. Ocean heart. Curious mind.</p>
+        </div>
+        <div className="about-copy" data-scroll-reveal="copy">
+          <p>I started with web development, then took on design and mobile development for my team’s capstone. Now I’m exploring how AI can automate repetitive tasks in everyday apps.</p>
+          <p>I learn by building. When I’m away from the screen, I’m drawn to nature, the sea, Afrobeats, and reggae.</p>
+          <a href="#contact">Let’s make something useful</a>
+        </div>
+        <div className="education" id="education" role="group" aria-label="Education">
+          <div className="school">
+            <UcLogo3D />
+            <div><h3>{profile.university}</h3><p>{profile.degree}</p><small>In progress</small></div>
+          </div>
+          <div className="school" data-scroll-reveal="copy">
+            <svg className="honors-medal" aria-hidden="true" viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round">
+              <path fill="var(--coral)" d="m34 54-13 35 15-5 8 11 8-35m14-6 13 35-15-5-8 11-8-35" />
+              <circle cx="50" cy="40" r="34" fill="currentColor" />
+              <circle cx="50" cy="40" r="28" stroke="var(--cream)" strokeWidth="1.5" />
+              <path fill="var(--coral)" stroke="none" d="m50 17 2 4 4 .5-3 3 .7 4-3.7-2-3.7 2 .7-4-3-3 4-.5Z" />
+              <text x="50" y="51" textAnchor="middle" stroke="none" fill="var(--cream)">ICT</text>
+            </svg>
+            <div><h3>{profile.seniorHigh}</h3><p>Senior High School</p><p>{profile.strand} · {profile.major}</p><small>{profile.honors}</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 }
 
 export function Contact() {

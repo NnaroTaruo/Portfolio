@@ -1,0 +1,113 @@
+.trigger {
+  display: inline-flex;
+  grid-row: 1;
+  grid-column: -2 / -1;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 6px 15px;
+  font-weight: 700;
+  color: var(--coral);
+  background: none;
+  border: 1px solid currentColor;
+  transition: background .2s, color .2s;
+}
+.trigger svg { width: 25px; height: 25px; transition: transform .3s; }
+.trigger:is(:hover, :focus-visible) { background: var(--coral); color: var(--ground); }
+.trigger:is(:hover, :focus-visible) svg { transform: rotate(-9deg); }
+
+.dialog {
+  background: var(--cream);
+  color: var(--ground);
+  color-scheme: light;
+  width: min(490px, 100vw - 32px);
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: none;
+}
+.dialog[open] { animation: openChat .3s cubic-bezier(.16,1,.3,1); }
+.dialog::backdrop { background: rgb(5 26 28 / 78%); }
+:global(html):has(.dialog[open]) { overflow: hidden; }
+.dialog button { display: grid; place-items: center; padding: 0; color: inherit; background: none; border: none; }
+.dialog button:disabled { opacity: .6; }
+.panel {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: min(610px, 100dvh - 40px);
+  --pad: 28px;
+}
+.heading {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 18px var(--pad);
+  background: var(--surface);
+  color: var(--cream);
+}
+.heading > svg { color: var(--coral); flex: none; }
+.heading h2 { font-size: 28px; }
+.heading button { margin-left: auto; margin-right: -10px; width: 44px; height: 44px; }
+.heading button:hover { color: var(--coral); }
+.conversation {
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  scrollbar-color: var(--foliage) var(--cream);
+  overscroll-behavior: contain;
+  padding: var(--pad);
+}
+.conversation :focus-visible { outline-color: var(--ground); outline-offset: 2px; }
+.welcome { display: flex; gap: 18px; align-items: center; font-size: 18px; line-height: 1.55; font-weight: 500; }
+.welcome img { width: 26%; flex: none; transform: rotate(-4deg); }
+.turn { margin-top: 24px; }
+.question { margin: 0 0 16px auto; background: var(--surface); color: var(--cream); width: fit-content; max-width: 90%; padding: 10px 16px; }
+.answer { animation: openChat .24s ease-out; }
+.answer a { display: inline-block; margin-top: 8px; font-weight: 700; }
+.suggestions { margin-top: 24px; }
+.suggestions button {
+  width: 100%;
+  grid-template-columns: 1fr auto;
+  justify-items: start;
+  gap: 12px;
+  min-height: 48px;
+  padding-block: 8px;
+  text-align: left;
+  font-weight: 600;
+  border-top: 1px solid #102f3240;
+}
+.suggestions button:last-child { border-bottom: 1px solid #102f3240; }
+.suggestions span { font-size: 22px; line-height: 1; transition: translate .2s; }
+.suggestions button:is(:hover, :focus-visible) span { translate: 4px 0; }
+.composer { padding: 20px var(--pad) 12px; background: var(--surface); color: var(--cream); }
+.composer > div { display: flex; align-items: center; justify-content: space-between; }
+.composer input:focus-visible { outline-offset: -3px; }
+.composer button[type=submit] { background: var(--coral); color: var(--ground); width: 50px; height: 50px; flex: none; }
+.composer button[type=submit]:hover { background: #f5a38d; }
+.note { margin-top: 6px; min-height: 32px; font-size: 13px; color: var(--muted); }
+.note button { text-decoration: underline; text-underline-offset: 3px; min-height: 32px; }
+@keyframes openChat {
+  from { opacity: .5; translate: 0 12px; }
+  to { opacity: 1; translate: 0; }
+}
+@media (max-width: 540px) {
+  .trigger { padding-inline: 10px; gap: 6px; font-size: 15px; }
+  .dialog { width: calc(100vw - 24px); }
+  .panel { --pad: 18px; height: min(620px, 100dvh - 24px); }
+  .heading { padding-block: 10px; gap: 8px; }
+  .heading h2 { font-size: 23px; }
+  .welcome { font-size: 16px; gap: 12px; }
+  .composer { padding-block: 14px 8px; }
+}
+@media (max-height: 480px) {
+  .panel { height: 100dvh; --pad: 12px; }
+  .heading { padding-block: 2px; }
+  .composer { padding-block: 8px 2px; }
+}
+@media (max-width: 359px) {
+  .heading h2 { font-size: 20px; }
+  .heading > svg { width: 25px; }
+  .panel { --pad: 14px; }
+  .suggestions button { font-size: 15px; }
+}
