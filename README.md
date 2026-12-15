@@ -52,7 +52,9 @@ All regular test-suite Formspree requests are intercepted; no email is sent. On 
 
 Assets, links, garden geometry, and chicken canvas paths come from the owner’s [Framer portfolio](https://ronanantoque.framer.website/), inspected on desktop/mobile December 5, 2026. No original visual asset is missing. On December 7, the owner requested a shorter hero introduction, a mobile developer role for GarantiyAid, removal of Dragon Grove, and additional motion.
 
-Motion uses native CSS and IntersectionObserver: the illustrated card settles into place, screenshots unfold once as they enter view, navigation underlines respond to hover/focus, and the music panel opens smoothly. All motion respects reduced-motion preferences; content remains visible without JavaScript.
+The coastal illustrations live in `components/Island.tsx` and `app/island.css`. Four independently paced waves frame the sunset, About section and footer. The vinyl, floating notes and bars follow a reggae-inspired rhythm. These are decorative animations and do not measure Spotify audio. The player loads only after a visitor presses Play.
+
+The button at the right edge of the shoreline pauses and resumes the waves, surfing scene and musical decorations together. Offscreen scenes pause automatically. Reduced motion skips the intro, scrolling effects and decorative motion. Content remains visible without JavaScript.
 
 The interactive “My kit. Still growing.” toolkit preserves the eight used tools and five learning topics. Select a tool to update its animated cream field card, description, and relevant link. Native buttons support keyboard selection, announce the updated card, and retain full functionality with reduced motion. The card lands once on entering view; no continuous animation runs.
 

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { profile } from "@/lib/profile";
 import "./globals.css";
+import "./island.css";
 
 export const viewport: Viewport = { interactiveWidget: "resizes-content" };
 

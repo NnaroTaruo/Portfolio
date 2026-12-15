@@ -153,9 +153,13 @@ Garden heights are desktop/tablet (380px) and phone (330px). The surfing scene u
 
 There are no box shadows. Depth comes from contrasting flat surfaces, illustration, wave assets, the developer card's resting tilt (−2 degrees), and small hover translations. Buttons rise (3px), project image frames rise (4px), and the developer card straightens on hover.
 
-The opening screen displays the cream wordmark and original footer waves and lifts away in (0.95s). It runs in CSS without waiting for assets or JavaScript. Keyboard focus, direct section links, and reduced motion bypass the screen. The hero text arrives over (0.65s) with small staggered delays, and the illustrated card settles with a 6-degree rotation and 24px translation over (0.8s).
+The opening screen displays the cream wordmark, a vinyl record and moving waves, and lifts away in 0.95s. It runs in CSS without waiting for assets or JavaScript. Keyboard focus, direct section links, and reduced motion bypass the screen. The hero text arrives over 0.65s with small staggered delays. The illustrated card settles with a 6-degree rotation and 24px translation over 0.8s.
 
-The coral line at the top tracks page scroll where CSS scroll timelines are available. Section introductions arrive once over (0.55s) and project screenshots unfold in their frames over (0.7s), using IntersectionObserver to start the animation without hiding default content. Navigation underlines animate on hover and keyboard focus (0.22s), the résumé icon nudges on interaction (0.35s), the music panel opens (0.25s), and form feedback fades in (0.2s). Reduced motion disables the progress line, CSS animations, transitions, smooth scrolling, and button/project hover movement. The garden, UC emblem, and surfing scene also honor that preference.
+The green, gold and coral line at the top tracks page scroll where CSS scroll timelines are available. Section introductions arrive once over 0.55s and project screenshots unfold in their frames over 0.7s, using IntersectionObserver to start the animation without hiding default content. Navigation underlines ripple on hover and keyboard focus. Reduced motion disables the progress line, CSS animations, transitions, smooth scrolling, and button and project hover movement. The garden, UC emblem, and surfing scene also honor that preference.
+
+### Island motion
+
+The sunset combines four seamless SVG waves, a striped sun, drifting gulls, shimmering reflections and swaying palm crowns. Moving water follows the edges of About and closes the footer. The vinyl label, hand-drawn underline and musical notes use coral, gold (#f6bd5a) and green (#66bc87). The visual accents follow a 0.8-second beat with emphasis between beats. Visitors can pause the water, surfing illustration, notes, vinyl and meter together. The music control expands inline and leaves audio under the visitor’s control.
 
 ## Shapes
 

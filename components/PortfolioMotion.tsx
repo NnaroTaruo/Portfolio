@@ -7,6 +7,13 @@ export function PortfolioMotion() {
     if (!("IntersectionObserver" in window)) return;
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
     const targets = document.querySelectorAll("[data-scroll-reveal]");
+    const scenery = document.querySelectorAll("[data-ambient]");
+    const ambient = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        entry.target.toggleAttribute("data-outside", !entry.isIntersecting);
+      }
+    }, { rootMargin: "64px" });
+    scenery.forEach(element => ambient.observe(element));
     const observer = new IntersectionObserver(entries => {
       if (preference.matches) return;
       for (const entry of entries) {
@@ -27,6 +34,8 @@ export function PortfolioMotion() {
     sync();
     preference.addEventListener("change", sync);
     return () => {
+      ambient.disconnect();
+      scenery.forEach(element => element.removeAttribute("data-outside"));
       observer.disconnect();
       preference.removeEventListener("change", sync);
       targets.forEach(target => target.classList.remove("scroll-arrival"));

@@ -40,6 +40,7 @@
   --pad: 28px;
 }
 .heading {
+  position: relative;
   display: flex;
   gap: 12px;
   align-items: center;
@@ -47,6 +48,17 @@
   background: var(--surface);
   color: var(--cream);
 }
+.heading::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  inset-inline: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--leaf) 0 33%, var(--gold) 33% 66%, var(--coral) 66%);
+  transform-origin: left;
+  animation: sweep .6s ease-out;
+}
+@keyframes sweep { from { transform: scaleX(0); } }
 .heading > svg { color: var(--coral); flex: none; }
 .heading h2 { font-size: 28px; }
 .heading button { margin-left: auto; margin-right: -10px; width: 44px; height: 44px; }

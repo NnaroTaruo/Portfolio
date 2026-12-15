@@ -1,0 +1,193 @@
+:root {
+  --gold: #f6bd5a;
+  --leaf: #66bc87;
+}
+
+/* A short offbeat accent for the opening, headline and record player. */
+.intro-mark { display: grid; justify-items: center; gap: 12px; }
+.intro-mark .vinyl { width: 84px; height: 84px; animation: spin-record 2s linear infinite; }
+.rhythm { display: block; pointer-events: none; }
+.rhythm path { stroke-dasharray: 1; animation: trace-rhythm .48s ease-out backwards; }
+.rhythm path:nth-child(2) { animation-delay: .08s; }
+.rhythm path:nth-child(3) { animation-delay: .16s; }
+@keyframes trace-rhythm { from { stroke-dashoffset: 1; } }
+.hero { padding-bottom: 0; }
+.hero h1 { position: relative; width: fit-content; }
+.hero h1 .rhythm { position: absolute; right: 1%; bottom: -.23em; width: 40%; height: auto; }
+.hero h1 .rhythm path { animation-delay: .85s; }
+.hero h1 .rhythm path:nth-child(2) { animation-delay: .97s; }
+.hero h1 .rhythm path:nth-child(3) { animation-delay: 1.09s; }
+.developer-card { position: relative; }
+nav a::after, .text-action::after {
+  bottom: -8px;
+  height: 6px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='6'%3E%3Cpath d='M0 3 Q5 -1 10 3 T20 3' fill='none' stroke='%23ef927e' stroke-width='2'/%3E%3C/svg%3E") repeat-x;
+}
+:is(nav a, .text-action):is(:hover, :focus-visible)::after { animation: ripple .8s linear 2; }
+@keyframes ripple { to { background-position-x: 20px; } }
+
+/* Browsers without curved CSS shapes use the straight reveal in globals.css. */
+@supports (clip-path: shape(from 0 0, line to 100% 0, line to 0 100%, close)) {
+  @keyframes preview-unfold {
+    from { clip-path: shape(from 0 0, line to 100% 0, line to 100% -12%, curve to 50% -12% with 78% -36% / 72% 12%, curve to 0 -12% with 30% -36% / 22% 12%, close); }
+    to { clip-path: shape(from 0 0, line to 100% 0, line to 100% 112%, curve to 50% 112% with 78% 88% / 72% 136%, curve to 0 112% with 30% 88% / 22% 136%, close); }
+  }
+}
+.notes { position: absolute; top: 8%; right: 3%; width: 21%; pointer-events: none; }
+.notes path {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: lilt 3.2s -.6s ease-in-out infinite;
+}
+.notes path:nth-child(2) { animation-delay: -1.4s; }
+.notes path:nth-child(3) { animation-delay: -2.2s; }
+@keyframes lilt {
+  0%, 100% { transform: translateY(6px) rotate(-10deg); }
+  45% { transform: translateY(-6px) rotate(12deg); }
+  62% { transform: translateY(-2px) rotate(7deg); }
+}
+
+/* The sunset and palms sit between the independently moving water layers. */
+.coast {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin-top: 28px;
+  height: clamp(208px, 17vw, 320px);
+  --sun-x: 36%;
+}
+.sky, .tides { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.sunset, .island, .sun-path { position: absolute; display: block; width: auto; pointer-events: none; }
+.sunset { height: 100%; left: var(--sun-x); transform: translateX(-50%); }
+.sun { animation: sun-rise 1.8s .45s cubic-bezier(.22,1,.36,1) backwards; }
+@keyframes sun-rise { from { transform: translateY(88px); } }
+.gulls { animation: glide 12.8s ease-in-out infinite alternate; }
+@keyframes glide { from { transform: translate(-10px, 4px); } to { transform: translate(28px, -12px); } }
+.island { height: 76%; bottom: 24%; right: -1px; color: #27645c; z-index: 2; }
+.palm-crown { animation: breeze 6.4s ease-in-out infinite alternate; }
+.island > g:nth-of-type(2) .palm-crown { animation-delay: -3s; }
+@keyframes breeze { from { transform: rotate(-3deg); } to { transform: rotate(4deg); } }
+.sun-path { left: var(--sun-x); transform: translateX(-50%); height: 21%; top: 61%; z-index: 3; }
+.sun-path path { animation: glint 3.2s ease-in-out infinite alternate; }
+.sun-path path + path { animation-delay: -2s; }
+@keyframes glint {
+  from { transform: translateX(-6px); opacity: .42; }
+  to { transform: translateX(6px); opacity: .95; }
+}
+.wave-control {
+  position: absolute;
+  bottom: 6px;
+  right: max(16px, (100% - 1120px) / 2);
+  padding: 7px;
+  z-index: 6;
+  display: grid;
+  color: var(--muted);
+  background: none;
+  border: 0;
+}
+.wave-control:hover, .wave-control:focus-visible { color: var(--gold); }
+.swell {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 200%;
+  height: 100%;
+  animation: tide 25.6s linear infinite;
+}
+.coast .tides { top: 46%; }
+.swell.far { z-index: 1; color: #43958c; --crest: #76be9d; }
+.swell.mid { z-index: 3; color: #2a7574; --crest: #81c6ad; animation-duration: 19.2s; animation-delay: -6s; animation-direction: reverse; }
+.swell.near { z-index: 4; color: #1c5053; --crest: #44928b; animation-duration: 16s; animation-delay: -4s; }
+.swell.shore { z-index: 5; color: var(--ground); animation-duration: 12.8s; animation-direction: reverse; }
+@keyframes tide { to { transform: translateX(-50%); } }
+.portfolio-intro .tides { top: auto; height: min(26vh, 256px); }
+.portfolio-intro .swell { animation-duration: 5s; }
+@supports (animation-timeline: view()) {
+  .coast { view-timeline-name: --coast; }
+  .sky {
+    animation: sunset-scroll linear both;
+    animation-timeline: --coast;
+    animation-range: cover 30% cover 100%;
+  }
+  @keyframes sunset-scroll { to { transform: translateY(8%); } }
+}
+
+/* The cream paper in About meets a wave at each edge. */
+.about, .footer { position: relative; }
+.beach {
+  position: absolute;
+  inset-inline: 0;
+  height: clamp(48px, 5vw, 90px);
+  pointer-events: none;
+  isolation: isolate;
+}
+.beach-top { bottom: calc(100% - 1px); }
+.beach-bottom { top: calc(100% - 1px); transform: rotate(180deg); }
+.beach .far { --crest: none; color: #204e50; }
+.beach .mid { --crest: none; color: #337672; }
+.beach .near { --crest: none; color: #66aa91; }
+.beach .shore { color: var(--cream); }
+.beach-bottom .swell { animation-delay: -7s; }
+.work { padding-bottom: clamp(136px, 11vw, 176px); }
+.toolkit { padding-top: clamp(136px, 11vw, 176px); }
+.footer { padding-bottom: 118px; }
+.footer .tides { inset: auto 0 0; height: 106px; }
+.footer .swell { --crest: none; }
+.footer .far { color: #2e6865; }
+.footer .mid { color: #235355; }
+.footer .near { color: #193f43; }
+
+.vinyl { flex: none; }
+.music-toggle .vinyl { width: 54px; height: 54px; animation: spin-record 6.4s linear infinite; }
+@keyframes spin-record { to { transform: rotate(360deg); } }
+.music-toggle:is(:hover, :focus-visible, [aria-expanded=true]) { border-color: var(--gold); }
+.offbeat { display: flex; gap: 3px; align-items: center; margin-left: auto; height: 32px; }
+.offbeat i {
+  width: 3px;
+  height: 12px;
+  background: var(--leaf);
+  animation: offbeat-meter 1.6s ease-in-out infinite;
+}
+.offbeat i:nth-child(n+5) { background: var(--gold); }
+.offbeat i:nth-child(n+10) { background: var(--coral); }
+.offbeat i:nth-child(2n) { height: 20px; animation-delay: -.2s; }
+.offbeat i:nth-child(3n) { height: 29px; animation-delay: -.6s; }
+.offbeat i:nth-child(4n) { height: 17px; animation-delay: -1s; }
+.offbeat i:nth-child(5n) { animation-delay: -1.4s; }
+@keyframes offbeat-meter {
+  0%, 45%, 100% { transform: scaleY(.35); }
+  22%, 72% { transform: scaleY(1); }
+  32%, 82% { transform: scaleY(.62); }
+}
+
+@media (max-width: 1199px) {
+  .coast { --sun-x: 30%; margin-top: 36px; }
+  .island { height: 66%; }
+}
+@media (max-width: 767px) {
+  .coast { height: clamp(145px, 32vw, 200px); }
+  .sunset { height: 91%; }
+  .island { height: min(63%, 24vw); }
+  .flock { transform: translate(80px, 2px) scale(.6); stroke-width: 4; }
+  .swell { width: 310%; }
+  .wave-control { right: 8px; bottom: 1px; }
+  .wave-control svg { width: 25px; height: 25px; }
+  .work { padding-bottom: 108px; }
+  .toolkit { padding-top: 108px; }
+  .footer { padding-bottom: 92px; }
+  .footer .tides { height: 80px; }
+  .music-toggle { gap: 10px; padding-inline: 12px; }
+  .music-toggle .vinyl { width: 46px; height: 46px; }
+}
+@media (max-width: 389px) {
+  .flock { transform: translate(104px, -2px) scale(.49); }
+  .offbeat { gap: 2px; }
+  .offbeat i { width: 2px; }
+  .music-toggle { gap: 7px; padding-inline: 9px; font-size: 15px; }
+}
+:is([data-outside], body:has(.wave-control[data-paused="true"]) [data-ambient]) :is(.swell, .notes path, .palm-crown, .sun-path path, .gulls, .vinyl, .offbeat i, .sky, .sun) {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .wave-control { display: none; }
+}

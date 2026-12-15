@@ -25,6 +25,9 @@ try {
     await page.waitForTimeout(900);
     check(`${width}px: no horizontal overflow`, await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     check(`${width}px: opening screen clears automatically`, await page.locator(".portfolio-intro").isHidden());
+    check(`${width}px: shoreline, both About edges and footer have four wave layers each`,
+      await page.locator(".coast, .beach, .footer").evaluateAll(areas => areas.length === 4 && areas.every(area => area.querySelectorAll(".swell").length === 4)));
+    check(`${width}px: music control fits its container`, await page.locator(".music-toggle").evaluate(el => el.scrollWidth <= el.clientWidth));
     check(`${width}px: one hero heading`, await page.locator("h1").count() === 1);
     check(`${width}px: AI and automation goal`, (await page.locator(".hero-intro").textContent()).includes("aspiring AI and automation engineer") && (await page.title()).includes("Aspiring AI and Automation Engineer"));
     const education = await page.locator("#education").innerText();
@@ -99,6 +102,31 @@ try {
   await page.goto(base, { waitUntil: "networkidle" });
   await page.keyboard.press("Tab");
   check("Skip link receives first keyboard focus", await page.getByRole("link", { name: "Skip to content" }).evaluate(element => element === document.activeElement));
+  const waves = page.locator(".coast .swell");
+  const tide = () => waves.evaluateAll(layers => layers.map(el => getComputedStyle(el).transform).join("|"));
+  await page.locator(".coast").scrollIntoViewIfNeeded();
+  const initialTide = await tide();
+  await page.waitForTimeout(250);
+  check("Shoreline moves with independent wave speeds", initialTide !== await tide() &&
+    await waves.evaluateAll(layers => new Set(layers.map(el => getComputedStyle(el).animationDuration)).size === 4));
+  const pause = page.getByRole("button", { name: "Pause wave animations" });
+  await pause.focus();
+  await page.keyboard.press("Enter");
+  await page.getByRole("button", { name: "Resume wave animations" }).waitFor();
+  await page.waitForTimeout(100);
+  const frozen = await tide();
+  await page.waitForTimeout(250);
+  check("Keyboard pause freezes all wave layers", frozen === await tide());
+  const surfer = page.locator(".surf-scene canvas");
+  await surfer.scrollIntoViewIfNeeded();
+  const surfFrame = () => surfer.evaluate(canvas => canvas.toDataURL());
+  const pausedSurf = await surfFrame();
+  await page.waitForTimeout(200);
+  check("Pause also freezes the surf illustration and music decorations", pausedSurf === await surfFrame() &&
+    await page.locator(".music-toggle .vinyl, .offbeat i").evaluateAll(items => items.length > 1 && items.every(el => getComputedStyle(el).animationPlayState === "paused")));
+  await page.getByRole("button", { name: "Resume wave animations" }).click();
+  await page.waitForTimeout(250);
+  check("Waves resume without loading Spotify", frozen !== await tide() && !await page.locator("iframe").count());
   const resume = await page.getByRole("link", { name: "Download résumé" }).getAttribute("href");
   const pdf = await page.request.get(new URL(resume, base).href);
   check("Résumé link serves original PDF", pdf.ok() && (await pdf.body()).subarray(0, 4).toString() === "%PDF");
@@ -232,6 +260,8 @@ try {
   const reduced = await browser.newPage({ reducedMotion: "reduce", viewport: { width: 390, height: 844 } });
   await reduced.goto(base, { waitUntil: "networkidle" });
   check("Reduced motion skips the intro and scroll progress", await reduced.locator(".portfolio-intro").isHidden() && await reduced.locator(".scroll-progress").isHidden());
+  check("Reduced motion keeps the island, waves, notes, vinyl and meters still", await reduced.locator(".wave-control").isHidden() &&
+    await reduced.locator(".swell, .sky, .sun, .palm-crown, .gulls, .sun-path path, .notes path, .vinyl, .offbeat i").evaluateAll(items => items.every(el => getComputedStyle(el).animationName === "none")));
   await reduced.getByRole("button", { name: "Ask AI" }).click();
   check("Reduced motion disables chat animation", await reduced.getByRole("dialog").evaluate(el => getComputedStyle(el).animationName === "none"));
   await reduced.keyboard.press("Escape");

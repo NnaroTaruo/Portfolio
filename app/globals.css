@@ -65,12 +65,12 @@ nav a:hover::after,nav a:focus-visible::after,.text-action:hover::after,.text-ac
 .garden-canvas canvas{pointer-events:none}
 .surf-scene{height:330px;background:#173b40;overflow:hidden}
 .surf-scene canvas{display:block;width:100%;height:100%}
-.music-control{position:relative;width:304px;max-width:100%;margin-top:16px;z-index:1}
-.music-toggle{width:100%;height:48px;display:flex;align-items:center;gap:10px;padding:0 12px;background:#20474a;color:var(--cream);border:1px solid var(--foliage);font-size:14px;font-weight:600;white-space:nowrap;text-align:left}
-.music-toggle>svg:first-child{width:18px;flex:none}
+.music-control{width:360px;max-width:100%;margin-top:16px}
+.music-toggle{width:100%;min-height:78px;display:flex;align-items:center;gap:14px;padding:10px 16px;background:#20474a;color:var(--cream);border:1px solid var(--foliage);font-weight:600;white-space:nowrap;text-align:left}
+.music-toggle small{display:block;font-size:14px;font-weight:500;color:var(--muted)}
 .chevron{margin-left:auto;transition:transform .2s}
 .chevron.open{transform:rotate(180deg)}
-.music-panel{position:absolute;top:calc(100% + 8px);left:0;width:360px;max-width:calc(100vw - 48px);background:var(--ground);border:1px solid var(--foliage);padding:12px;display:grid;gap:12px}
+.music-panel{margin-top:8px;background:var(--ground);border:1px solid var(--foliage);padding:12px;display:grid;gap:12px}
 .music-panel iframe{width:100%;height:152px;border:0;border-radius:8px}
 .music-panel>a{font-size:14px}
 .music-panel .button{width:100%;font-size:14px}
@@ -197,7 +197,7 @@ fieldset:disabled{opacity:.7}
       inset:0 0 auto;
       z-index:11;
       height:3px;
-      background:var(--coral);
+      background:linear-gradient(90deg,var(--leaf) 0 33%,var(--gold) 33% 66%,var(--coral) 66%);
       pointer-events:none;
       transform-origin:left;
       animation:scroll-progress linear both;

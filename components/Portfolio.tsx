@@ -4,6 +4,7 @@ import { projects } from "@/lib/projects";
 import { ContactForm } from "./ContactForm";
 import { PortfolioChat } from "./PortfolioChat";
 import { Icon } from "./Icon";
+import { Notes, Rhythm, Tides } from "./Island";
 import { MusicControl } from "./MusicControl";
 import { NeuralGarden } from "./NeuralGarden";
 import { SurfScene } from "./SurfScene";
@@ -18,12 +19,12 @@ export function Header() {
 }
 
 export function Hero() {
-  return <section className="hero wrap" aria-labelledby="hero-title">
-    <div className="hero-copy"><h1 id="hero-title">AI engineer.</h1><p className="hero-intro">{profile.intro}</p>
+  return <section className="hero wrap" aria-labelledby="hero-title" data-ambient="">
+    <div className="hero-copy"><h1 id="hero-title">AI engineer.<Rhythm /></h1><p className="hero-intro">{profile.intro}</p>
       <div className="hero-actions"><a className="button primary" href="#work">View selected work</a><a className="button resume" href={profile.resume} download="Ronan_Antoque_Resume.pdf"><Icon name="download" />Download résumé</a><a className="text-action" href="#contact">Get in touch</a></div>
       <p className="location muted">Cebu, Philippines · Open to internships</p>
     </div>
-    <figure className="developer-card"><Image src="/images/developer.png" width={1024} height={1024} alt="Illustrated developer working at a laptop" preload sizes="(max-width: 767px) 296px, 346px" /><figcaption>Curious by nature. Builder by choice.</figcaption></figure>
+    <figure className="developer-card"><Image src="/images/developer.png" width={1024} height={1024} alt="Illustrated developer working at a laptop" preload sizes="(max-width: 767px) 296px, 346px" /><Notes /><figcaption>Curious by nature. Builder by choice.</figcaption></figure>
   </section>;
 }
 
@@ -41,6 +42,7 @@ export function Work() {
 export function About() {
   return (
     <section id="about" className="about" aria-labelledby="about-title">
+      <div className="beach beach-top" data-ambient=""><Tides /></div>
       <div className="wrap about-grid">
         <div>
           <h2 id="about-title" data-scroll-reveal="copy">A curious mind. A<br className="desktop-break" /> human approach.</h2>
@@ -68,6 +70,7 @@ export function About() {
           </div>
         </div>
       </div>
+      <div className="beach beach-bottom" data-ambient=""><Tides /></div>
     </section>
   );
 }
@@ -77,5 +80,5 @@ export function Contact() {
 }
 
 export function Footer() {
-  return <footer className="footer"><div className="wrap"><p className="footer-name" data-scroll-reveal="copy">Ronan Antoque</p><div className="footer-bottom"><p className="muted">Made with curiosity, purpose, and a little island rhythm.<br />Design and Developed by Ronan Antoque<br />© 2024 - 2026 Ronan Antoque. All rights reserved.</p><a href="#top">Back to top</a></div></div></footer>;
+  return <footer className="footer" data-ambient=""><Tides /><div className="wrap"><p className="footer-name" data-scroll-reveal="copy">Ronan Antoque</p><div className="footer-bottom"><p className="muted">Made with curiosity, purpose, and a little island rhythm.<br />Design and Developed by Ronan Antoque<br />© 2024 - 2026 Ronan Antoque. All rights reserved.</p><a href="#top">Back to top</a></div></div></footer>;
 }
