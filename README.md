@@ -14,7 +14,7 @@ Production: `npm run build` then `npm start`. Edit sections in `components/Portf
 
 ## Ask AI with Alon
 
-Select **Ask AI** in the header to meet Alon. Try “Show me his Oracle badge” followed by “What did he learn?” or “Compare SecureVault and CampusMart”. Edit the intro, education and Oracle credential in `lib/profile.ts`, project information in `lib/projects.ts`, and written answers, examples and suggestions in `lib/chat-answers.ts`.
+Select **Ask AI** at the bottom right of any section to meet Alon. Use the down arrow, Escape or a click outside the chat to minimize it. Reopening restores the conversation and any unsent draft. Try “Show me his Oracle badge” followed by “What did he learn?” or “Compare SecureVault and CampusMart”. Edit the intro, education and Oracle credential in `lib/profile.ts`, project information in `lib/projects.ts`, and written answers, examples and suggestions in `lib/chat-answers.ts`.
 
 Opening the chat starts `public/chat/worker.mjs`, which runs `public/chat/alon.py` with MicroPython compiled to WebAssembly. The `predev` and `prebuild` scripts copy the pinned runtime into `public/chat/runtime/`. No separate Python installation or API key is needed.
 
@@ -56,9 +56,9 @@ Assets, links, garden geometry, and chicken canvas paths come from the owner’s
 
 The coastal illustrations live in `components/Island.tsx` and `app/island.css`. Four independently paced waves frame the sunset, About section and footer. The vinyl, floating notes and bars follow a reggae-inspired rhythm. These are decorative animations and do not measure Spotify audio. The player loads only after a visitor presses Play.
 
-The button at the right edge of the shoreline pauses and resumes the waves, surfing scene and musical decorations together. Offscreen scenes pause automatically. Reduced motion skips the intro, scrolling effects and decorative motion. Content remains visible without JavaScript.
+The shoreline, surfing scene, toolkit and musical decorations animate automatically while visible. Reduced motion skips the intro, scrolling effects and decorative motion. Content remains visible without JavaScript.
 
-The interactive “My kit. Still growing.” toolkit preserves the eight used tools and five learning topics. Select a tool to update its animated cream field card, description, and relevant link. Native buttons support keyboard selection, announce the updated card, and retain full functionality with reduced motion. The card lands once on entering view; no continuous animation runs.
+In “My kit. Still growing.” the eight tool logos ride surfboards above the tool picker. The buttons stay still for easy selection by keyboard, mouse or touch. Choosing one updates the cream card, description and relevant link. Screen readers announce the updated card. All eight tools and five learning topics remain available with reduced motion.
 
 The portfolio uses Next.js App Router, React, TypeScript, plain CSS, MicroPython and WebAssembly (Alon), Three.js/WebGL (garden and UC emblem), Canvas 2D (surfing chicken), Formspree (contact), Spotify embed (music), and Vercel (hosting). Playwright checks responsive layouts, chat follow-ups and fallback behavior, keyboard interactions, motion preferences, links, and intercepted contact form states.
 

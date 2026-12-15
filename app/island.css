@@ -18,7 +18,7 @@
 .hero h1 .rhythm path:nth-child(2) { animation-delay: .97s; }
 .hero h1 .rhythm path:nth-child(3) { animation-delay: 1.09s; }
 .developer-card { position: relative; }
-nav a::after, .text-action::after {
+nav a::after, .text-action::after, .tool-picks button[aria-pressed=true] span::after {
   bottom: -8px;
   height: 6px;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='6'%3E%3Cpath d='M0 3 Q5 -1 10 3 T20 3' fill='none' stroke='%23ef927e' stroke-width='2'/%3E%3C/svg%3E") repeat-x;
@@ -74,18 +74,6 @@ nav a::after, .text-action::after {
   from { transform: translateX(-6px); opacity: .42; }
   to { transform: translateX(6px); opacity: .95; }
 }
-.wave-control {
-  position: absolute;
-  bottom: 6px;
-  right: max(16px, (100% - 1120px) / 2);
-  padding: 7px;
-  z-index: 6;
-  display: grid;
-  color: var(--muted);
-  background: none;
-  border: 0;
-}
-.wave-control:hover, .wave-control:focus-visible { color: var(--gold); }
 .swell {
   position: absolute;
   left: 0;
@@ -130,6 +118,85 @@ nav a::after, .text-action::after {
 .beach-bottom .swell { animation-delay: -7s; }
 .work { padding-bottom: clamp(136px, 11vw, 176px); }
 .toolkit { padding-top: clamp(136px, 11vw, 176px); }
+
+/* Surfboards drift past the stationary tool picker. */
+.tool-surf {
+  display: flex;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: 126px;
+  margin-top: 32px;
+  pointer-events: none;
+  mask-image: linear-gradient(90deg, transparent, black 5%, black 95%, transparent);
+}
+.tool-surf .tides { top: auto; height: 36px; }
+.tool-surf .swell { width: 200%; }
+.tool-lineup {
+  flex: 0 0 max(100%, 880px);
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  position: relative;
+  z-index: 2;
+  animation: drift-by 32s linear infinite;
+}
+@keyframes drift-by { to { transform: translateX(-100%); } }
+.tool-rider {
+  color: var(--leaf);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: end;
+  padding-bottom: 13px;
+  transform-origin: center 80%;
+  animation: ride-swell 3.2s ease-in-out infinite;
+}
+.tool-rider:nth-child(3n + 2) { color: var(--gold); }
+.tool-rider:nth-child(3n) { color: var(--coral); }
+.tool-rider svg { width: 96px; margin-top: -7px; }
+.tool-rider :is(.tool-stamp, .tool-lettermark) {
+  width: 50px;
+  height: 50px;
+  line-height: 50px;
+  font-size: 31px;
+  color: var(--cream);
+  transform: translateX(-4px) rotate(-6deg);
+  animation: none;
+}
+.tool-rider .tool-stamp { background: var(--cream); }
+.tool-rider .tool-lettermark { width: auto; }
+@keyframes ride-swell {
+  0%, 100% { transform: translateY(4px) rotate(-5deg); }
+  48% { transform: translateY(-5px) rotate(5deg); }
+  70% { transform: translateY(-1px) rotate(1deg); }
+}
+.tool-note { position: relative; isolation: isolate; }
+.accent-tides { top: auto; height: 18px; }
+.accent-tides .swell { --crest: none; width: 200%; animation-duration: 9.6s; }
+.accent-tides .far { color: var(--leaf); }
+.accent-tides .mid { color: var(--gold); animation-duration: 8s; }
+.accent-tides .near { color: var(--coral); animation-duration: 6.4s; }
+.accent-tides .shore { color: var(--cream); animation-duration: 4.8s; }
+.tool-note .tides { height: 25px; }
+.tool-note .shore { color: var(--surface); }
+.tool-note .tool-note-sheet { padding-bottom: 44px; }
+.tool-mark { display: grid; flex: none; animation: ride-swell 4.8s infinite ease-in-out; }
+.tool-picks button span { position: relative; }
+.tool-picks button[aria-pressed=true] span::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -7px;
+  animation: ripple 1.6s linear infinite;
+}
+@media (max-width: 767px) {
+  .tool-surf { height: 106px; margin-top: 20px; }
+  .tool-rider :is(.tool-stamp, .tool-lettermark) { height: 40px; line-height: 40px; }
+  .tool-rider .tool-stamp { width: 40px; }
+  .toolkit .toolkit-workbench { margin-top: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tool-surf { display: none; }
+}
 .footer { padding-bottom: 118px; }
 .footer .tides { inset: auto 0 0; height: 106px; }
 .footer .swell { --crest: none; }
@@ -170,8 +237,6 @@ nav a::after, .text-action::after {
   .island { height: min(63%, 24vw); }
   .flock { transform: translate(80px, 2px) scale(.6); stroke-width: 4; }
   .swell { width: 310%; }
-  .wave-control { right: 8px; bottom: 1px; }
-  .wave-control svg { width: 25px; height: 25px; }
   .work { padding-bottom: 108px; }
   .toolkit { padding-top: 108px; }
   .footer { padding-bottom: 92px; }
@@ -185,9 +250,7 @@ nav a::after, .text-action::after {
   .offbeat i { width: 2px; }
   .music-toggle { gap: 7px; padding-inline: 9px; font-size: 15px; }
 }
-:is([data-outside], body:has(.wave-control[data-paused="true"]) [data-ambient]) :is(.swell, .notes path, .palm-crown, .sun-path path, .gulls, .vinyl, .offbeat i, .sky, .sun) {
+[data-outside] .tool-picks button[aria-pressed=true] span::after,
+[data-outside] :is(.swell, .notes path, .palm-crown, .sun-path path, .gulls, .vinyl, .offbeat i, .sky, .sun, .tool-lineup, .tool-rider, .tool-mark) {
   animation-play-state: paused;
-}
-@media (prefers-reduced-motion: reduce), (scripting: none) {
-  .wave-control { display: none; }
 }

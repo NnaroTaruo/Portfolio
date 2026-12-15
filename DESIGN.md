@@ -159,7 +159,7 @@ The green, gold and coral line at the top tracks page scroll where CSS scroll ti
 
 ### Island motion
 
-The sunset combines four seamless SVG waves, a striped sun, drifting gulls, shimmering reflections and swaying palm crowns. Moving water follows the edges of About and closes the footer. The vinyl label, hand-drawn underline and musical notes use coral, gold (#f6bd5a) and green (#66bc87). The visual accents follow a 0.8-second beat with emphasis between beats. Visitors can pause the water, surfing illustration, notes, vinyl and meter together. The music control expands inline and leaves audio under the visitor’s control.
+The sunset combines four seamless SVG waves, a striped sun, drifting gulls, shimmering reflections and swaying palm crowns. Moving water follows the edges of About and closes the footer. The vinyl label, hand-drawn underline and musical notes use coral, gold (#f6bd5a) and green (#66bc87). The visual accents follow a 0.8-second beat with emphasis between beats. Motion runs automatically while visible and respects the visitor’s reduced motion preference. The music control expands inline and leaves audio under the visitor’s control.
 
 ## Shapes
 
@@ -185,7 +185,7 @@ The wordmark uses Bricolage; section links use semibold Manrope. Links gain cora
 
 ### Portfolio assistant and education
 
-The header’s coral Ask AI button uses a sprout inside a speech bubble. It sits beside navigation on desktop and beside the wordmark on phones. The keyboard-accessible dialog pairs a cream transcript with a dark teal heading and composer. Suggested questions are full-width buttons. Answers can link to sections and projects. The visitor’s question stays visible above the answer on small screens.
+The coral Ask AI button floats at the bottom right and features Alon. It opens a keyboard-accessible chat above the button, leaving the portfolio visible. A moving wave separates the dark teal header from the cream transcript. Suggested questions are full-width buttons. Answers can link to sections and projects. Visitors can minimize the chat and return to their draft.
 
 Alon wears coral headphones and floats above a wave. The assistant greets visitors with “Kumusta!” and offers a tour, the Oracle badge, projects and education. Project comparisons have selectable previews. Badge answers link directly to Oracle.
 
@@ -197,7 +197,7 @@ Preserve the authored low-poly neural garden and original chicken surfing scene.
 
 ### Interactive toolkit
 
-“My kit. Still growing.” replaces the original static toolkit list at the owner's request. Eight tools remain selectable through native buttons with `aria-pressed`; the five original learning topics remain visible underneath. The selected tool appears on a square cream field card with its original logo silhouette, a plain description, and a relevant project or original-site link where available. CSS masks recolor the original local SVG logos to deep teal; Tailwind CSS and MySQL use text abbreviations.
+“My kit. Still growing.” shows the eight tools riding surfboards above a stationary set of buttons with `aria-pressed`. The five original learning topics remain visible underneath. The selected tool appears on a square cream card with its logo, a plain description, a relevant link where available and a moving wave along the bottom. CSS masks recolor the original local SVG logos. Tailwind CSS and MySQL use text abbreviations.
 
 The field card rests at a 2-degree tilt on desktop/tablet and 1 degree on phone. It lands once on entering view (0.75s); the tool list arrives as a short sibling stagger capped at 175ms. Selection replaces the card's contents with a (0.35s) transition and a (0.5s) logo press. Hover and focus reveal a directional arrow and coral type. No motion loops are introduced. The selected card announces updates politely, focus stays on the chosen button, and reduced motion leaves all selection behavior intact without movement. Default tool names and the initial field card are server rendered.
 

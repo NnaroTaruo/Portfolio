@@ -7,7 +7,7 @@
 
 :root{--ground:#102f32;--cream:#f4e3bc;--coral:#ef927e;--muted:#bed0c8;--surface:#1c4143;--foliage:#6f8c83;--preview:#284e4e;color-scheme:dark}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scrollbar-color:var(--foliage) var(--ground)}
+html{scroll-behavior:smooth;scroll-padding-bottom:90px;scrollbar-color:var(--foliage) var(--ground)}
 body{margin:0;background:var(--ground);color:var(--cream);font-family:Manrope,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
 ::selection{background:var(--coral);color:var(--ground)}
 a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
@@ -27,7 +27,7 @@ h3{font-size:36px;font-weight:600;line-height:1.15;letter-spacing:-.025em}
 section[id]{scroll-margin-top:32px}
 .wrap{width:100%;max-width:1200px;margin-inline:auto;padding-inline:40px}
 .muted{color:var(--muted)}
-.site-header{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:32px;padding-block:18px}
+.site-header{display:grid;grid-template-columns:1fr auto;align-items:center;gap:32px;padding-block:18px}
 .site-header .wordmark{justify-self:start}
 .wordmark{font-size:25px;line-height:1.1;font-weight:700;text-decoration:none}
 nav{display:flex;align-items:center;gap:28px}

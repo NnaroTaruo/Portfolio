@@ -2,7 +2,6 @@ import Image from "next/image";
 import { profile } from "@/lib/profile";
 import { projects } from "@/lib/projects";
 import { ContactForm } from "./ContactForm";
-import { PortfolioChat } from "./PortfolioChat";
 import { Icon } from "./Icon";
 import { Notes, Rhythm, Tides } from "./Island";
 import { MusicControl } from "./MusicControl";
@@ -14,7 +13,6 @@ export function Header() {
   return <header id="top" className="site-header wrap">
     <a className="wordmark" href="#top">Ronan Antoque</a>
     <nav aria-label="Main navigation">{["Work", "About", "Toolkit", "Contact"].map(label => <a key={label} href={`#${label.toLowerCase()}`}>{label}</a>)}</nav>
-    <PortfolioChat />
   </header>;
 }
 

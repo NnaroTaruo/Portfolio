@@ -2,7 +2,7 @@ import { About, Contact, Curiosity, Footer, Header, Hero, Work } from "@/compone
 import { PortfolioMotion } from "@/components/PortfolioMotion";
 import { Toolkit } from "@/components/Toolkit";
 import { Rhythm, Shoreline, Tides, Vinyl } from "@/components/Island";
-import { WaveMotion } from "@/components/WaveControl";
+import { PortfolioChat } from "@/components/PortfolioChat";
 
 export default function Home() {
   return (
@@ -14,18 +14,17 @@ export default function Home() {
       <div className="scroll-progress" aria-hidden="true" />
       <a className="skip-link" href="#main">Skip to content</a>
       <Header />
-      <WaveMotion>
-        <main id="main">
-          <Hero />
-          <Shoreline />
-          <Curiosity />
-          <Work />
-          <About />
-          <Toolkit />
-          <Contact />
-        </main>
-        <Footer />
-      </WaveMotion>
+      <PortfolioChat />
+      <main id="main">
+        <Hero />
+        <Shoreline />
+        <Curiosity />
+        <Work />
+        <About />
+        <Toolkit />
+        <Contact />
+      </main>
+      <Footer />
       <PortfolioMotion />
     </>
   );

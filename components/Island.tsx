@@ -1,5 +1,3 @@
-import { WaveControl } from "./WaveControl";
-
 // Join two identical periods in one path to avoid hairlines between SVG fills.
 // Each crest and trough has a horizontal tangent, including the loop point.
 function Swell({ layer, start, points }: { layer: string; start: number; points: [number, number][] }) {
@@ -22,9 +20,9 @@ function Swell({ layer, start, points }: { layer: string; start: number; points:
   );
 }
 
-export function Tides() {
+export function Tides({ accent = false }: { accent?: boolean }) {
   return (
-    <div className="tides" aria-hidden="true">
+    <div className={accent ? "tides accent-tides" : "tides"} aria-hidden="true">
       <Swell layer="far" start={23} points={[[210,7],[448,34],[702,10],[1000,23]]} />
       <Swell layer="mid" start={42} points={[[274,61],[525,28],[785,51],[1000,42]]} />
       <Swell layer="near" start={78} points={[[293,41],[605,89],[817,54],[1000,78]]} />
@@ -93,7 +91,6 @@ export function Shoreline() {
         <path strokeWidth="3" d="M12 5h27m6 0h79m12 0h13M57 18h83m7 0h17M41 33h42m6 0h20" />
         <path strokeWidth="2" d="M22 12h52m25 0h27M22 25h15m13 0h49M80 41h43m-77 9h39m4 0h10M78 62h25" />
       </svg>
-      <WaveControl />
     </div>
   );
 }

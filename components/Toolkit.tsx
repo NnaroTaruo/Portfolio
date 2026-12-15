@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Tides } from "./Island";
 
 const tools = [
   { name: "PHP", icon: "php", description: "Server-side code for SecureVault, from account actions to the web application behind the interface.", href: "#project-0-title", link: "See SecureVault" },
@@ -13,6 +14,36 @@ const tools = [
   { name: "GitHub", icon: "github", description: "Keeping project code in one place and sharing what I build.", href: "https://github.com/NnaroTaruo", link: "Browse my code" },
 ];
 
+function ToolMark({ tool }: { tool: typeof tools[number] }) {
+  return tool.icon
+    ? <span className="tool-stamp" aria-hidden="true" style={{ maskImage: `url('/images/icons/${tool.icon}.svg')` }} />
+    : <span className="tool-lettermark" aria-hidden="true">{tool.mark}</span>;
+}
+
+// Two identical sets keep the surf continuous. All selection stays on the
+// stationary buttons so nobody needs to catch a moving target.
+function ToolSurf() {
+  return (
+    <div className="tool-surf" aria-hidden="true" data-ambient="">
+      <Tides />
+      {[0, 1].map(copy => (
+        <div key={copy} className="tool-lineup">
+          {tools.map((tool, index) => (
+            <div key={tool.name} className="tool-rider" style={{ animationDelay: `${-.8 * index}s` }}>
+              <ToolMark tool={tool} />
+              <svg viewBox="0 0 106 30" width="106" height="30" fill="none">
+                <path d="M2 6Q14 12 40 12L87 10L81 19Q30 26 8 13Q4 11 2 6" fill="currentColor" />
+                <path d="M10 12Q28 20 82 15" stroke="var(--ground)" strokeWidth="2" />
+                <path d="M88 14q5-6 10-6m-6 10 11-1m-21-9 3-5" stroke="var(--cream)" strokeLinecap="round" strokeWidth="2.5" />
+              </svg>
+            </div>
+          ))}
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export function Toolkit() {
   const [selected, setSelected] = useState("JavaScript");
   const tool = tools.find(item => item.name === selected)!;
@@ -23,7 +54,8 @@ export function Toolkit() {
         <h2 id="toolkit-title">My kit.<br />Still growing.</h2>
         <p className="muted">A mix of code, design, and curiosity.<br />Pick a tool to see how I use it.</p>
       </div>
-      <div className="toolkit-workbench" data-scroll-reveal="toolkit">
+      <ToolSurf />
+      <div className="toolkit-workbench" data-scroll-reveal="toolkit" data-ambient="">
         <div className="tool-rack">
           <h3 id="tool-rack-title">Tools I’ve used</h3>
           <ul className="tool-picks" aria-labelledby="tool-rack-title">
@@ -41,11 +73,12 @@ export function Toolkit() {
           <div className="tool-note-sheet" key={tool.name}>
             <div className="tool-note-top">
               <h3 id="tool-note-title">{tool.name}</h3>
-              {tool.icon ? <span className="tool-stamp" aria-hidden="true" style={{ maskImage: `url('/images/icons/${tool.icon}.svg')` }} /> : <span className="tool-lettermark" aria-hidden="true">{tool.mark}</span>}
+              <span className="tool-mark"><ToolMark tool={tool} /></span>
             </div>
             <p>{tool.description}</p>
             {tool.href && <a href={tool.href} {...(tool.href.startsWith("https:") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{tool.link}<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7"><path d="M4 12h15m-6-6 6 6-6 6" /></svg></a>}
           </div>
+          <Tides accent />
         </article>
       </div>
       <div className="toolkit-learning">

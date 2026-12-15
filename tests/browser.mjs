@@ -55,6 +55,25 @@ try {
     const field = chat.getByRole("textbox");
     await trigger.focus();
     await page.keyboard.press("Enter");
+    const minimize = page.getByRole("button", { name: "Minimize chat" });
+    await minimize.waitFor();
+    check(`${width}px: chat opens with waves and a toggle`, await minimize.getAttribute("aria-expanded") === "true" && await chat.locator(".swell").count() === 4);
+    await field.fill("Tell me about Ronan");
+    await minimize.click();
+    await trigger.click();
+    check(`${width}px: minimizing preserves the draft`, await field.inputValue() === "Tell me about Ronan");
+    if (width <= 390) {
+      await page.setViewportSize({ width, height: 365 });
+      await page.waitForFunction(() => document.querySelector("[data-compact]"));
+      await page.waitForTimeout(350);
+      check(`${width}px: composer and close button fit a short phone viewport`,
+        await chat.evaluate(el => el.getBoundingClientRect().top >= 0 && el.getBoundingClientRect().bottom <= innerHeight) &&
+        await field.isVisible() && await chat.getByRole("button", { name: "Close chat" }).isVisible());
+      await chat.getByRole("button", { name: "Close chat" }).click();
+      await page.setViewportSize({ width, height: 900 });
+      await trigger.click();
+    }
+    await field.fill("");
     await chat.getByRole("button", { name: "Where did he study?" }).click();
     await history.getByText(/Consolatrix College of Toledo City/).waitFor({ timeout: 13000 });
     check(`${width}px: chat gives education details${width === 320 ? " without the model" : ""}`, (await history.textContent()).includes("Top 3 honors"));
@@ -66,6 +85,7 @@ try {
     await page.waitForFunction(() => location.hash === "#education");
     check(`${width}px: answer links close chat and navigate`, !await chat.isVisible());
     await trigger.click();
+    check(`${width}px: previous messages survive reopening`, (await history.textContent()).includes("Top 3 honors"));
     const ask = async (question, expected) => {
       await field.fill(question);
       await field.press("Enter");
@@ -100,11 +120,30 @@ try {
     await chat.getByRole("button", { name: "Clear chat" }).click();
     check(`${width}px: clear chat empties history and worker and model load once`, !(await history.textContent()) && modelLoads === 1 && chatWorkers === 1);
     await page.keyboard.press("Escape");
+    await trigger.waitFor();
     check(`${width}px: Escape restores focus`, await trigger.evaluate(el => el === document.activeElement));
     check(`${width}px: three real projects`, await page.locator(".project h3").allTextContents().then(names => names.join(",") === "SecureVault,GarantiyAid,CampusMart"));
     check(`${width}px: GarantiyAid includes mobile developer role`, await page.locator(".project").filter({ has: page.getByRole("heading", { name: "GarantiyAid", exact: true }) }).locator(".project-role").textContent().then(role => role.includes("mobile developer")));
     const toolkit = page.locator("#toolkit");
     check(`${width}px: all eight tools and five learning topics remain visible`, await toolkit.locator(".tool-picks button").count() === 8 && await toolkit.locator(".toolkit-learning li").count() === 5);
+    await toolkit.evaluate(el => el.scrollIntoView({ behavior: "instant", block: "start" }));
+    await page.waitForTimeout(750);
+    const boards = toolkit.locator(".tool-lineup").first();
+    const position = () => boards.evaluate(el => getComputedStyle(el).transform);
+    const firstFrame = await position();
+    await page.waitForTimeout(250);
+    check(`${width}px: all eight logos surf automatically`, await boards.locator(".tool-rider").count() === 8 && firstFrame !== await position());
+    check(`${width}px: floating chat stays reachable at the toolkit`, await trigger.evaluate(el => {
+      const rect = el.getBoundingClientRect();
+      return rect.bottom <= innerHeight && rect.top > innerHeight / 2;
+    }));
+    await page.screenshot({ path: `${screenshotDirectory}/tools-${width}.png` });
+    await trigger.click();
+    await minimize.waitFor();
+    await page.mouse.click(3, 3);
+    await trigger.waitFor();
+    check(`${width}px: outside click dismisses Alon without leaving the toolkit`, !await chat.isVisible() &&
+      await toolkit.evaluate(el => el.getBoundingClientRect().top < innerHeight && el.getBoundingClientRect().bottom > 0));
     await toolkit.getByRole("button", { name: "PHP", exact: true }).click();
     check(`${width}px: selecting a tool updates its field card`, await toolkit.locator("#tool-note-title").textContent() === "PHP" && await toolkit.locator('button[aria-pressed="true"]').count() === 1 && await toolkit.getByRole("link", { name: "See SecureVault", exact: true }).getAttribute("href") === "#project-0-title");
     await toolkit.getByRole("button", { name: "JavaScript", exact: true }).click();
@@ -135,24 +174,13 @@ try {
   await page.waitForTimeout(250);
   check("Shoreline moves with independent wave speeds", initialTide !== await tide() &&
     await waves.evaluateAll(layers => new Set(layers.map(el => getComputedStyle(el).animationDuration)).size === 4));
-  const pause = page.getByRole("button", { name: "Pause wave animations" });
-  await pause.focus();
-  await page.keyboard.press("Enter");
-  await page.getByRole("button", { name: "Resume wave animations" }).waitFor();
-  await page.waitForTimeout(100);
-  const frozen = await tide();
-  await page.waitForTimeout(250);
-  check("Keyboard pause freezes all wave layers", frozen === await tide());
+  check("Wave animations have no playback controls", await page.locator(".wave-control, .coast button, .tool-surf button").count() === 0);
   const surfer = page.locator(".surf-scene canvas");
   await surfer.scrollIntoViewIfNeeded();
   const surfFrame = () => surfer.evaluate(canvas => canvas.toDataURL());
-  const pausedSurf = await surfFrame();
-  await page.waitForTimeout(200);
-  check("Pause also freezes the surf illustration and music decorations", pausedSurf === await surfFrame() &&
-    await page.locator(".music-toggle .vinyl, .offbeat i").evaluateAll(items => items.length > 1 && items.every(el => getComputedStyle(el).animationPlayState === "paused")));
-  await page.getByRole("button", { name: "Resume wave animations" }).click();
+  const initialSurf = await surfFrame();
   await page.waitForTimeout(250);
-  check("Waves resume without loading Spotify", frozen !== await tide() && !await page.locator("iframe").count());
+  check("Surf moves automatically without loading Spotify", initialSurf !== await surfFrame() && !await page.locator("iframe").count());
   const resume = await page.getByRole("link", { name: "Download résumé" }).getAttribute("href");
   const pdf = await page.request.get(new URL(resume, base).href);
   check("Résumé link serves original PDF", pdf.ok() && (await pdf.body()).subarray(0, 4).toString() === "%PDF");
@@ -291,6 +319,8 @@ try {
   await reduced.route("**/chat/worker.mjs", route => route.abort());
   await reduced.getByRole("button", { name: "Ask AI" }).click();
   check("Reduced motion disables chat animation", await reduced.getByRole("dialog").evaluate(el => getComputedStyle(el).animationName === "none"));
+  check("Reduced motion disables Alon and toolkit surf motion", await reduced.locator(".tool-surf").isHidden() &&
+    await reduced.locator("#ronan-chat svg, .tool-mark, .tool-lineup").evaluateAll(items => items.every(el => getComputedStyle(el).animationName === "none")));
   await reduced.getByRole("button", { name: "Show me his Oracle badge" }).click();
   await reduced.getByText(/Basic mode/).waitFor({ timeout: 13000 });
   check("Badge suggestion works if the Python worker is blocked",

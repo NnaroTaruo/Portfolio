@@ -6,17 +6,8 @@ import { createAssistant, type Assistant, type Reply } from "@/lib/ask-ronan";
 import { badgeQuestion, starters, tourQuestion } from "@/lib/chat-answers";
 import { profile } from "@/lib/profile";
 import { projects } from "@/lib/projects";
+import { Tides } from "./Island";
 import styles from "./PortfolioChat.module.css";
-
-function Sprout() {
-  return (
-    <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round">
-      <path d="M3 4h26v20H14l-7 5v-5H3z" />
-      <path d="M16 20v-5" />
-      <path fill="currentColor" d="M16 16c0-4-2.5-6-7-6 0 4 3 6 7 6Zm0-2c0-4 3-7 8-7 0 4-3 7-8 7Z" />
-    </svg>
-  );
-}
 
 function Alon() {
   return (
@@ -44,7 +35,9 @@ function Alon() {
 type Turn = { question: string; reply?: Reply };
 
 export function PortfolioChat() {
-  const dialog = useRef<HTMLDialogElement>(null);
+  const dock = useRef<HTMLDivElement>(null);
+  const dialog = useRef<HTMLDivElement>(null);
+  const [expanded, setExpanded] = useState(false);
   const input = useRef<HTMLInputElement>(null);
   const scrollArea = useRef<HTMLDivElement>(null);
   const assistant = useRef<Assistant | null>(null);
@@ -57,22 +50,39 @@ export function PortfolioChat() {
 
   useEffect(() => () => assistant.current?.dispose(), []);
 
+  // Keep the composer above the on-screen keyboard, including when iOS pans.
+  useEffect(() => {
+    const viewport = window.visualViewport;
+    const container = dock.current;
+    if (!expanded || !viewport || !container) return;
+    const fit = () => {
+      const inset = Math.max(0, window.innerHeight - viewport.height - viewport.offsetTop);
+      container.style.setProperty("--visible-height", viewport.height + "px");
+      container.style.setProperty("--keyboard", inset + "px");
+      container.toggleAttribute("data-compact", viewport.height < 510);
+    };
+    fit();
+    viewport.addEventListener("resize", fit);
+    viewport.addEventListener("scroll", fit);
+    return () => {
+      viewport.removeEventListener("resize", fit);
+      viewport.removeEventListener("scroll", fit);
+      container.style.removeProperty("--visible-height");
+      container.style.removeProperty("--keyboard");
+      container.removeAttribute("data-compact");
+    };
+  }, [expanded]);
+
   useEffect(() => {
     const area = scrollArea.current;
-    if (!area) return;
+    if (!expanded || !area) return;
     const lastTurn = area.querySelector('[role="log"]')?.lastElementChild;
     // Let the browser clamp short turns to the bottom. Keep the start of long
     // replies visible on small screens even when all suggestions won't fit.
     area.scrollTop = lastTurn
       ? area.scrollTop + lastTurn.getBoundingClientRect().top - area.getBoundingClientRect().top - 12
       : 0;
-  }, [turns]);
-
-  function openChat() {
-    assistant.current ??= createAssistant();
-    dialog.current?.showModal();
-    if (window.matchMedia("(pointer: fine)").matches) input.current?.focus();
-  }
+  }, [turns, expanded]);
 
   async function ask(text: string) {
     const question = text.trim();
@@ -85,23 +95,34 @@ export function PortfolioChat() {
   }
 
   return (
-    <>
-      <button type="button" className={styles.trigger} aria-haspopup="dialog" aria-controls="ronan-chat" onClick={openChat}>
-        <Sprout /> Ask AI
+    <div className={styles.dock} ref={dock}>
+      <button type="button" className={styles.trigger} popoverTarget="ronan-chat" aria-haspopup="dialog"
+        aria-expanded={expanded} aria-controls="ronan-chat" aria-label={expanded ? "Minimize chat" : "Ask AI"}>
+        <Alon />
+        <span>Ask AI</span>
+        <svg className={styles.collapse} aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="m5 9 7 7 7-7"/></svg>
       </button>
-      <dialog
+      <div
         id="ronan-chat"
+        role="dialog"
+        popover="auto"
         ref={dialog}
         className={styles.dialog}
         aria-labelledby="chat-title"
         aria-describedby="chat-intro"
-        onClick={event => { if (event.target === event.currentTarget) dialog.current?.close(); }}
+        onToggle={event => {
+          const open = event.newState === "open";
+          setExpanded(open);
+          if (!open) return;
+          assistant.current ??= createAssistant();
+          if (window.matchMedia("(pointer: fine)").matches) input.current?.focus({ preventScroll: true });
+        }}
       >
         <div className={styles.panel}>
           <div className={styles.heading}>
-            <Sprout />
+            <Tides accent />
             <h2 id="chat-title">Ask about Ronan</h2>
-            <button type="button" aria-label="Close chat" onClick={() => dialog.current?.close()}>
+            <button type="button" aria-label="Close chat" popoverTarget="ronan-chat" popoverTargetAction="hide">
               <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2"><path d="m5 5 14 14M19 5 5 19" /></svg>
             </button>
           </div>
@@ -141,7 +162,7 @@ export function PortfolioChat() {
                           href={link.href}
                           {...(link.href.startsWith("https:") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                           download={link.href.endsWith(".pdf") ? "Ronan_Antoque_Resume.pdf" : undefined}
-                          onClick={() => { if (link.href.startsWith("#")) dialog.current?.close(); }}
+                          onClick={() => { if (link.href.startsWith("#")) dialog.current?.hidePopover(); }}
                         >
                           {visual === "badge" && <span className={styles.badge}><Image src={profile.credential.image} width={552} height={276} unoptimized alt="" /></span>}
                           {preview && <Image src={preview.image} width={100} height={56} sizes="100px" alt="" />}
@@ -181,7 +202,7 @@ export function PortfolioChat() {
             </div>
           </form>
         </div>
-      </dialog>
-    </>
+      </div>
+    </div>
   );
 }
