@@ -2,6 +2,7 @@ import Image from "next/image";
 import { profile } from "@/lib/profile";
 import { projects } from "@/lib/projects";
 import { ContactForm } from "./ContactForm";
+import { AboutRecord, SoundWave } from "./AboutRecord";
 import { Icon } from "./Icon";
 import { Notes, Rhythm, Tides } from "./Island";
 import { MusicControl } from "./MusicControl";
@@ -43,21 +44,20 @@ export function About() {
     <section id="about" className="about" aria-labelledby="about-title">
       <div className="beach beach-top" data-ambient=""><Tides /></div>
       <div className="wrap about-grid">
-        <div>
-          <h2 id="about-title" data-scroll-reveal="copy">A curious mind. A<br className="desktop-break" /> human approach.</h2>
-          <p className="about-tagline">Vintage soul. Ocean heart. Curious mind.</p>
-        </div>
+        <AboutRecord />
         <div className="about-copy" data-scroll-reveal="copy">
+          <h2 id="about-title" data-scroll-reveal="copy">A curious mind.<br />A human approach.</h2>
           <p>I started with web development, then took on design and mobile development for my team’s capstone. Now I’m exploring how AI can automate repetitive tasks in everyday apps.</p>
           <p>I learn by building. When I’m away from the screen, I’m drawn to nature, the sea, Afrobeats, and reggae.</p>
-          <a href="#contact">Let’s make something useful</a>
+          <a className="text-action" href="#contact">Let’s make something useful <span aria-hidden="true">↗</span></a>
         </div>
-        <div className="education" id="education" role="group" aria-label="Education">
+        <div className="education" id="education" role="group" aria-label="Education" data-ambient="" data-scroll-reveal="schools">
+          <SoundWave />
           <div className="school">
             <UcLogo3D />
             <div><h3>{profile.university}</h3><p>{profile.degree}</p><small>In progress</small></div>
           </div>
-          <div className="school" data-scroll-reveal="copy">
+          <div className="school">
             <svg className="honors-medal" aria-hidden="true" viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round">
               <path fill="var(--coral)" d="m34 54-13 35 15-5 8 11 8-35m14-6 13 35-15-5-8 11-8-35" />
               <circle cx="50" cy="40" r="34" fill="currentColor" />
@@ -68,7 +68,7 @@ export function About() {
             <div><h3>{profile.seniorHigh}</h3><p>Senior High School</p><p>{profile.strand} · {profile.major}</p><small>{profile.honors}</small></div>
           </div>
         </div>
-        <article id="certification" className="credential" aria-labelledby="credential-title" data-scroll-reveal="copy">
+        <article id="certification" className="credential" aria-labelledby="credential-title" data-scroll-reveal="ticket" data-ambient="">
           <div className="credential-art">
             <Image src={badge.image} alt="" width={552} height={276} unoptimized />
           </div>
@@ -80,7 +80,9 @@ export function About() {
               <span>Valid through <time dateTime="2028-11-18">{badge.expires}</time></span>
             </p>
           </div>
-          <a href={badge.href} target="_blank" rel="noopener noreferrer">Verify on Oracle <span aria-hidden="true">↗</span></a>
+          <div className="credential-stub">
+            <a href={badge.href} target="_blank" rel="noopener noreferrer">Verify on Oracle <span aria-hidden="true">↗</span></a>
+          </div>
         </article>
       </div>
       <div className="beach beach-bottom" data-ambient=""><Tides /></div>

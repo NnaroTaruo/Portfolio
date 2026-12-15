@@ -4,8 +4,6 @@
 }
 
 /* A short offbeat accent for the opening, headline and record player. */
-.intro-mark { display: grid; justify-items: center; gap: 12px; }
-.intro-mark .vinyl { width: 84px; height: 84px; animation: spin-record 2s linear infinite; }
 .rhythm { display: block; pointer-events: none; }
 .rhythm path { stroke-dasharray: 1; animation: trace-rhythm .48s ease-out backwards; }
 .rhythm path:nth-child(2) { animation-delay: .08s; }
@@ -88,8 +86,6 @@ nav a::after, .text-action::after, .tool-picks button[aria-pressed=true] span::a
 .swell.near { z-index: 4; color: #1c5053; --crest: #44928b; animation-duration: 16s; animation-delay: -4s; }
 .swell.shore { z-index: 5; color: var(--ground); animation-duration: 12.8s; animation-direction: reverse; }
 @keyframes tide { to { transform: translateX(-50%); } }
-.portfolio-intro .tides { top: auto; height: min(26vh, 256px); }
-.portfolio-intro .swell { animation-duration: 5s; }
 @supports (animation-timeline: view()) {
   .coast { view-timeline-name: --coast; }
   .sky {

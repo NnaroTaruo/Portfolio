@@ -142,8 +142,8 @@ Bricolage supplies the compact, expressive heading shapes. Manrope keeps body co
 
 The centered container has a maximum width (1200px), with horizontal padding (40px) above phone size and (24px) on phones. Repeated gaps and margins come from the spacing values in frontmatter; they are observed values, not a utility framework.
 
-- **Desktop (1200px and wider):** hero columns use a (1.75:1) ratio and a (48px) gap. Garden and project rows use equal columns; the second project places its image on the right. About uses a (1:1.2) ratio with an (80px) gap; Toolkit pairs a two-column tool rack with a cream field card in a (1.15:1) grid with an (80px) gap; Contact uses equal columns with a (72px) gap.
-- **Tablet (768–1199px):** hero, garden, section intro, About, and Contact stack. Project rows retain two columns. Toolkit keeps the rack and field card beside each other, with a single column of tool choices and a (40px) gap. Contact form has a maximum width (560px). The developer card loses its tilt.
+- **Desktop (1200px and wider)** uses a 1.75:1 hero with a 48px gap. Garden and project rows use equal columns, with the second project image on the right. About pairs the illustrated record and biography in a 1:1.12 grid. Toolkit pairs the tool rack with a cream field card in a 1.15:1 grid with an 80px gap. Contact uses equal columns with a 72px gap.
+- **Tablet (768–1199px)** stacks the hero, garden, section intro and Contact. The About section stacks below 861px. Project rows retain two columns. Toolkit keeps the rack and field card beside each other, with a single column of tool choices and a 40px gap. The contact form has a maximum width of 560px. The developer card loses its tilt.
 - **Phone (767px and narrower):** navigation wraps below the wordmark. All project rows stack with image before copy; major section padding becomes (64px), and project image padding becomes (12px). The developer card is (320px) wide, bounded by its container. Footer details stack.
 - **Narrow phone (359px and narrower):** hero action gaps, primary-action right margin, résumé type, caption type, and navigation gaps tighten to fit the existing composition.
 
@@ -153,7 +153,7 @@ Garden heights are desktop/tablet (380px) and phone (330px). The surfing scene u
 
 There are no box shadows. Depth comes from contrasting flat surfaces, illustration, wave assets, the developer card's resting tilt (−2 degrees), and small hover translations. Buttons rise (3px), project image frames rise (4px), and the developer card straightens on hover.
 
-The opening screen displays the cream wordmark, a vinyl record and moving waves, and lifts away in 0.95s. It runs in CSS without waiting for assets or JavaScript. Keyboard focus, direct section links, and reduced motion bypass the screen. The hero text arrives over 0.65s with small staggered delays. The illustrated card settles with a 6-degree rotation and 24px translation over 0.8s.
+Wavv surfs across a sunrise under Ronan’s name, where a spinning record stands in for the first “o”. The opening lifts on a wave after 2.6 seconds. Visitors can use Skip intro, Escape, Tab or scrolling to dismiss it. Direct section links and reduced motion skip the opening. The portfolio underneath renders independently.
 
 The green, gold and coral line at the top tracks page scroll where CSS scroll timelines are available. Section introductions arrive once over 0.55s and project screenshots unfold in their frames over 0.7s, using IntersectionObserver to start the animation without hiding default content. Navigation underlines ripple on hover and keyboard focus. Reduced motion disables the progress line, CSS animations, transitions, smooth scrolling, and button and project hover movement. The garden, UC emblem, and surfing scene also honor that preference.
 
@@ -189,7 +189,7 @@ The coral Ask Wavv button floats at the bottom right. It opens a keyboard-access
 
 Wavv is a small surfing chicken with green and gold headphones. The mascot rides a coral board, waves a wing and nods to the beat. The assistant greets visitors with “Kumusta!” and offers a tour, the Oracle badge, projects and education. Project comparisons have selectable previews. Badge answers link directly to Oracle.
 
-The cream About section places the two schools beneath a fine divider. The University of Cebu keeps its interactive emblem. An illustrated ICT medal marks the senior high school honors. The Oracle certificate follows the schools with the official badge, issue and expiration dates and verification link. The entries stack on phones.
+The cream About section pairs the biography with an illustrated Cebu record sleeve. The disc slides out as the sleeve comes into view. A three-color wave leads to the two schools, the interactive University of Cebu emblem and a gently swinging ICT medal. The Oracle credential appears on a dark concert ticket with the official badge, issue and expiration dates and verification link. The ticket stub moves below the credential on narrow screens.
 
 ### Garden, surf, and music
 

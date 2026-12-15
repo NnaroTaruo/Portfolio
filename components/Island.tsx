@@ -31,7 +31,7 @@ export function Tides({ accent = false }: { accent?: boolean }) {
   );
 }
 
-function PalmCrown() {
+export function PalmCrown() {
   return (
     <g className="palm-crown">
       <path d="M0 1C-32-9-61 4-85 37Q-63 22-49 21L-39 13L-42 20L-26 15L-23 10L-22 14Q-11 8 0 1Z" />
@@ -47,7 +47,7 @@ function PalmCrown() {
   );
 }
 
-function Island() {
+export function Island() {
   return (
     <svg className="island" viewBox="0 0 460 200" fill="currentColor" aria-hidden="true">
       <g fill="#37746b">
@@ -63,7 +63,7 @@ function Island() {
   );
 }
 
-function Sunset() {
+export function Sunset() {
   return (
     <svg className="sunset" viewBox="0 0 520 240" fill="none" aria-hidden="true">
       <g className="sun">

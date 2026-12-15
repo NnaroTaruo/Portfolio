@@ -1,0 +1,199 @@
+.about {
+  background: var(--cream);
+  color: var(--ground);
+  color-scheme: light;
+  padding-block: clamp(68px, 7.2vw, 108px);
+}
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.12fr;
+  align-items: center;
+  gap: 54px clamp(48px, 6vw, 92px);
+}
+.about h2 { font-size: clamp(36px, 3.9vw, 54px); margin-bottom: 24px; }
+.about-copy p { font-size: clamp(18px, 1.45vw, 20px); }
+.about-copy p + p { margin-top: 18px; }
+.about-copy .text-action { display: inline-flex; gap: 12px; margin-top: 24px; border-bottom: 1px solid; }
+.about-copy .text-action:is(:hover, :focus-visible) { color: #166654; border-color: transparent; }
+.about :focus-visible { outline-color: var(--ground); }
+
+/* The record slides out of the sleeve once. Its grooves keep turning. */
+.about-record {
+  width: 96%;
+  max-width: 494px;
+  margin: 16px auto;
+  position: relative;
+  transform: rotate(-5deg);
+}
+.record-sleeve {
+  container-type: inline-size;
+  position: relative;
+  width: 66%;
+  border: 3px solid var(--ground);
+  background: var(--ground);
+}
+.record-sleeve svg, .record-disc { display: block; width: 100%; }
+.about-tagline {
+  position: absolute;
+  left: 5%;
+  top: 6%;
+  font: 700 9.6cqw/1 'Bricolage Grotesque', sans-serif;
+  letter-spacing: -.045em;
+}
+.record-pocket {
+  width: 64%;
+  position: absolute;
+  top: 2%;
+  right: 0;
+  transition: translate .8s cubic-bezier(.2,.75,.2,1);
+}
+.record-disc { animation: spin-record 12.8s linear infinite; }
+.record-glints { animation: glint 3.2s ease-in-out infinite alternate; }
+.record-boat { transform-origin: 120px 245px; animation: sailing 9.6s ease-in-out infinite; }
+.record-gulls { animation: fly-over 6.4s ease-in-out infinite alternate; }
+.about-record.scroll-arrival .record-pocket { animation: slide-out 1.1s cubic-bezier(.2,.75,.2,1) backwards; }
+@media (hover: hover) { .about-record:hover .record-pocket { translate: 7% 0; } }
+@keyframes slide-out { from { transform: translateX(-52%); } }
+@keyframes sailing {
+  0%, 100% { transform: translate(-6px, 0) rotate(-4deg); }
+  50% { transform: translate(24px, -3px) rotate(5deg); }
+}
+@keyframes fly-over { to { transform: translate(-20px, -12px); } }
+
+/* A continuous three-colour wave connects the two schools. */
+.education {
+  grid-column: 1/-1;
+  scroll-margin-top: 40px;
+  display: grid;
+  grid-template-columns: 1fr 1.12fr;
+  gap: 38px clamp(48px, 6vw, 92px);
+}
+.sound-wave { grid-column: 1/-1; overflow: hidden; }
+.sound-wave svg { display: block; width: 120%; min-width: 920px; height: 29px; animation: drift-wave 4.8s linear infinite; }
+.school { display: flex; align-items: center; gap: 20px; }
+.school h3 { font-size: 24px; line-height: 1.15; margin-bottom: 6px; }
+.school p { font-size: 16px; line-height: 1.55; }
+.school small { display: inline-block; margin-top: 4px; font-size: 15px; font-weight: 700; color: #186350; }
+.education.scroll-arrival .school { animation: track-in .62s ease-out backwards; }
+.education.scroll-arrival .school:last-child { animation-delay: .14s; }
+.honors-medal, .uc-logo-3d { width: var(--seal, 116px); height: var(--seal, 116px); flex: none; }
+.honors-medal { padding: 5px; transform: rotate(6deg); transform-origin: 50% 30%; animation: swing 4.8s ease-in-out infinite; }
+.honors-medal text { font: 700 24px 'Bricolage Grotesque', sans-serif; }
+.uc-logo-3d { position: relative; border-radius: 50%; touch-action: pan-y; cursor: grab; }
+.uc-logo-3d:active { cursor: grabbing; }
+.uc-logo-canvas { position: absolute; inset: 0; }
+.uc-logo-canvas canvas { display: block; width: 100%; height: 100%; pointer-events: none; }
+.education img { width: 84%; height: 84%; margin: 8%; object-fit: cover; border-radius: 50%; }
+@keyframes drift-wave { to { transform: translateX(calc(-100% / 12)); } }
+@keyframes track-in { from { opacity: .5; transform: translateY(20px); } }
+@keyframes swing { 50% { transform: rotate(-5deg) translateY(-3px); } }
+
+/* Ticket notches are made out of the paper colour, outside the link. */
+.credential {
+  scroll-margin-top: 40px;
+  grid-column: 1/-1;
+  display: grid;
+  position: relative;
+  overflow: hidden;
+  grid-template-columns: 116px 1fr auto;
+  align-items: center;
+  gap: 28px;
+  padding-left: 36px;
+  background: var(--ground);
+  color: var(--cream);
+}
+.credential::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 9px;
+  background: linear-gradient(var(--leaf) 33.33%, var(--gold) 33.33% 66.66%, var(--coral) 66.66%);
+}
+.credential-art { overflow: hidden; }
+.credential-art img { width: 200%; max-width: none; margin-inline: -50%; }
+.credential > div:nth-child(2) { padding-block: 32px; }
+.credential-issuer { font-size: 15px; font-weight: 700; color: var(--gold); }
+.credential h3 { font-size: clamp(24px, 2.3vw, 32px); margin-block: 6px 14px; text-wrap: balance; }
+.credential-dates { display: flex; flex-wrap: wrap; gap: 2px 22px; font-size: 15px; }
+.credential-stub {
+  position: relative;
+  align-self: stretch;
+  display: grid;
+  place-items: center;
+  border-left: 2px dashed #f4e3bc66;
+  padding: 32px;
+}
+.credential-stub::before, .credential-stub::after {
+  content: "";
+  width: 26px;
+  height: 26px;
+  position: absolute;
+  left: -14px;
+  top: -13px;
+  background: var(--cream);
+  border-radius: 50%;
+}
+.credential-stub::after { top: auto; bottom: -13px; }
+.credential a {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 50px;
+  background: var(--coral);
+  color: var(--ground);
+  padding-inline: 18px;
+  white-space: nowrap;
+  text-decoration: none;
+  font-weight: 700;
+  transition: background .22s;
+}
+.credential a:is(:hover, :focus-visible) { background: var(--gold); outline-color: var(--cream); }
+.credential a span { font-size: 20px; transition: translate .25s; }
+.credential a:is(:hover, :focus-visible) span { translate: 2px -2px; }
+.credential.scroll-arrival { animation: track-in .55s ease-out backwards; }
+.credential.scroll-arrival .credential-art { animation: stamp .65s .16s ease-out backwards; }
+@keyframes stamp {
+  from { transform: scale(1.4) rotate(-12deg); opacity: 0; }
+  52% { transform: scale(.93) rotate(2deg); opacity: 1; }
+}
+.about [data-outside] * { animation-play-state: paused; }
+
+@media (max-width: 1080px) {
+  .about-grid, .education { gap: 40px 32px; }
+  .school { --seal: 90px; gap: 14px; }
+  .school h3 { font-size: 21px; }
+  .credential { grid-template-columns: 94px 1fr auto; gap: 20px; padding-left: 24px; }
+  .credential-stub { padding: 22px; }
+  .credential > div:nth-child(2) { padding-block: 24px; }
+}
+@media (max-width: 860px) {
+  .about-grid { grid-template-columns: 1fr; }
+  .about-record { width: 88%; max-width: 420px; }
+  .about-copy { max-width: 640px; margin-inline: auto; }
+  .about h2 { font-size: clamp(29px, 7.8vw, 46px); }
+  .education { grid-template-columns: 1fr; gap: 28px; }
+  .school { --seal: clamp(78px, 24vw, 108px); }
+  .credential { grid-template-columns: 96px 1fr; padding: 24px 24px 0; gap: 20px; }
+  .credential > div:nth-child(2) { padding: 0; }
+  .credential-stub { grid-column: 1/-1; border-left: 0; border-top: 2px dashed #f4e3bc66; margin-inline: -24px; }
+  .credential-stub::before, .credential-stub::after { top: -14px; left: -13px; }
+  .credential-stub::after { right: -13px; left: auto; }
+}
+@media (max-width: 520px) {
+  .school { gap: 12px; }
+  .school h3 { font-size: 20px; }
+  .school p { font-size: 15px; }
+  .credential { grid-template-columns: 1fr; text-align: center; gap: 14px; padding-top: 20px; }
+  .credential-art { width: 92px; margin-inline: auto; }
+  .credential-dates { display: grid; }
+  .credential-stub { margin-top: 6px; }
+}
+@media (max-width: 359px) {
+  .credential { padding-inline: 14px; }
+  .credential h3 { font-size: 22px; }
+  .credential-dates { font-size: 14px; }
+  .credential-stub { margin-inline: -14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .about-record:hover .record-pocket { translate: none; }
+}

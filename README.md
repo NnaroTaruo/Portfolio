@@ -56,7 +56,9 @@ Assets, links, garden geometry, and chicken canvas paths come from the owner’s
 
 The coastal illustrations live in `components/Island.tsx` and `app/island.css`. Four independently paced waves frame the sunset, About section and footer. The vinyl, floating notes and bars follow a reggae-inspired rhythm. These are decorative animations and do not measure Spotify audio. The player loads only after a visitor presses Play.
 
-The shoreline, surfing scene, toolkit and musical decorations animate automatically while visible. Reduced motion skips the intro, scrolling effects and decorative motion. Content remains visible without JavaScript.
+The 2.6-second opening in `components/Opening.tsx` and `app/opening.css` introduces Ronan and Wavv as the portfolio renders underneath. Skip intro, Escape, Tab or scrolling dismisses it. Direct section links, reduced motion and browsers without scripting bypass it.
+
+The About artwork in `components/AboutRecord.tsx` and `app/about.css` pairs a spinning record with an illustrated Cebu sleeve. The original education details and Oracle verification link follow the wave divider. Motion stops outside the viewport and honors reduced motion.
 
 In “My kit. Still growing.” the eight tool logos ride surfboards above the tool picker. The buttons stay still for easy selection by keyboard, mouse or touch. Choosing one updates the cream card, description and relevant link. Screen readers announce the updated card. All eight tools and five learning topics remain available with reduced motion.
 

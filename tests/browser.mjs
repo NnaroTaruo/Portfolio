@@ -18,16 +18,31 @@ const check = (name, value = true) => { assert.ok(value, name); checks.push(name
 
 try {
   for (const width of [1440, 768, 390, 320]) {
-    const page = await browser.newPage({ viewport: { width, height: 900 } });
+    const page = await browser.newPage({ viewport: { width, height: width === 320 ? 568 : width === 390 ? 844 : 900 } });
     const failures = [];
     let chatWorkers = 0;
     page.on("worker", worker => { if (worker.url().endsWith("/chat/worker.mjs")) chatWorkers++; });
     page.on("pageerror", error => failures.push(error.message));
-    await page.goto(base, { waitUntil: "networkidle" });
+    await page.goto(base, { waitUntil: "domcontentloaded" });
+    const intro = page.locator(".portfolio-intro");
+    await intro.waitFor({ state: "visible", timeout: 3000 });
+    check(`${width}px: Wavv, vinyl and sunset open the portfolio`, await intro.locator(".opening-ride, .vinyl, .sunset").count() === 3);
+    await intro.evaluate(scene => {
+      for (const animation of scene.getAnimations({ subtree: true })) {
+        animation.pause();
+        animation.currentTime = 1250;
+      }
+    });
     await page.evaluate(() => document.fonts.ready);
-    await page.waitForTimeout(900);
+    await page.screenshot({ path: `${screenshotDirectory}/opening-${width}.png` });
+    await intro.evaluate(scene => scene.getAnimations({ subtree: true }).forEach(animation => animation.play()));
+    if (width === 390) await page.getByRole("button", { name: "Skip intro" }).click();
+    if (width === 768) await page.keyboard.press("Escape");
+    await intro.waitFor({ state: "hidden", timeout: width === 390 || width === 768 ? 700 : 3300 });
+    await page.setViewportSize({ width, height: 900 });
+    await page.waitForLoadState("networkidle");
     check(`${width}px: no horizontal overflow`, await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-    check(`${width}px: opening screen clears automatically`, await page.locator(".portfolio-intro").isHidden());
+    check(`${width}px: opening screen clears ${width === 390 ? "on skip" : width === 768 ? "on Escape" : "automatically"}`, await intro.isHidden());
     check(`${width}px: shoreline, both About edges and footer have four wave layers each`,
       await page.locator(".coast, .beach, .footer").evaluateAll(areas => areas.length === 4 && areas.every(area => area.querySelectorAll(".swell").length === 4)));
     check(`${width}px: music control fits its container`, await page.locator(".music-toggle").evaluate(el => el.scrollWidth <= el.clientWidth));
@@ -128,6 +143,18 @@ try {
     await page.keyboard.press("Escape");
     await trigger.waitFor();
     check(`${width}px: Escape restores focus`, await trigger.evaluate(el => el === document.activeElement));
+    const about = page.locator("#about");
+    await about.evaluate(el => el.scrollIntoView({ block: "start", behavior: "instant" }));
+    await page.waitForTimeout(1220);
+    const disc = about.locator(".record-disc");
+    const before = await disc.evaluate(el => getComputedStyle(el).transform);
+    await page.waitForTimeout(200);
+    check(`${width}px: the record spins in view`, before !== await disc.evaluate(el => getComputedStyle(el).transform));
+    await about.screenshot({ path: `${screenshotDirectory}/about-${width}.png`, animations: "disabled" });
+    check(`${width}px: the full record title and verification link fit`, await about.locator(".about-tagline, .credential-stub a").evaluateAll(nodes =>
+      nodes.length === 2 && nodes.every(el => el.scrollWidth <= el.clientWidth + 1 && el.getBoundingClientRect().right <= innerWidth + 1)));
+    check(`${width}px: credential dates are readable on separate or shared lines`, await credential.locator(".credential-dates span").evaluateAll(dates =>
+      dates.every(el => el.getBoundingClientRect().height < parseFloat(getComputedStyle(el).lineHeight) * 1.5)));
     check(`${width}px: three real projects`, await page.locator(".project h3").allTextContents().then(names => names.join(",") === "SecureVault,GarantiyAid,CampusMart"));
     check(`${width}px: GarantiyAid includes mobile developer role`, await page.locator(".project").filter({ has: page.getByRole("heading", { name: "GarantiyAid", exact: true }) }).locator(".project-role").textContent().then(role => role.includes("mobile developer")));
     const toolkit = page.locator("#toolkit");
@@ -173,6 +200,7 @@ try {
   await page.goto(base, { waitUntil: "networkidle" });
   await page.keyboard.press("Tab");
   check("Skip link receives first keyboard focus", await page.getByRole("link", { name: "Skip to content" }).evaluate(element => element === document.activeElement));
+  check("Tab skips the opening", await page.locator(".portfolio-intro").isHidden());
   const waves = page.locator(".coast .swell");
   const tide = () => waves.evaluateAll(layers => layers.map(el => getComputedStyle(el).transform).join("|"));
   await page.locator(".coast").scrollIntoViewIfNeeded();
@@ -345,6 +373,8 @@ try {
   const reduced = await browser.newPage({ reducedMotion: "reduce", viewport: { width: 390, height: 844 } });
   await reduced.goto(base, { waitUntil: "networkidle" });
   check("Reduced motion skips the intro and scroll progress", await reduced.locator(".portfolio-intro").isHidden() && await reduced.locator(".scroll-progress").isHidden());
+  check("Reduced motion keeps the album, wave divider and credentials still", await reduced.locator(".about .record-disc, .about .record-boat, .sound-wave svg, .honors-medal, .credential-art").evaluateAll(nodes =>
+    nodes.length === 5 && nodes.every(el => getComputedStyle(el).animationName === "none")));
   check("Reduced motion keeps the island, waves, notes, vinyl and meters still", await reduced.locator(".wave-control").isHidden() &&
     await reduced.locator(".swell, .sky, .sun, .palm-crown, .gulls, .sun-path path, .notes path, .vinyl, .offbeat i").evaluateAll(items => items.every(el => getComputedStyle(el).animationName === "none")));
   await reduced.route("**/chat/worker.mjs", route => route.abort());
@@ -377,6 +407,20 @@ try {
   await reduced.locator(".developer-card").scrollIntoViewIfNeeded();
   await reduced.locator(".developer-card").hover();
   check("Reduced motion mobile keeps developer card flat on hover", await reduced.locator(".developer-card").evaluate(element => getComputedStyle(element).transform === "none"));
+  const direct = await browser.newPage({ viewport: { width: 390, height: 800 } });
+  await direct.goto(new URL("#certification", base).href, { waitUntil: "load" });
+  check("Direct Oracle link bypasses opening", await direct.locator(".portfolio-intro").isHidden());
+  await direct.goto(new URL("?test=opening", base).href, { waitUntil: "load" });
+  await direct.locator(".portfolio-intro").waitFor({ state: "visible" });
+  await direct.mouse.wheel(0, 200);
+  await direct.locator(".portfolio-intro").waitFor({ state: "hidden", timeout: 800 });
+  check("Scrolling dismisses the intro");
+  await direct.close();
+  const noScript = await browser.newPage({ javaScriptEnabled: false });
+  await noScript.goto(base, { waitUntil: "load" });
+  check("Portfolio and credentials are accessible without JavaScript", await noScript.locator(".portfolio-intro").isHidden() &&
+    await noScript.locator("#certification a").getAttribute("href") === oracleUrl);
+  await noScript.close();
   console.log(`\n${checks.length} checks passed. Formspree requests were intercepted; no email was sent.`);
   writeFileSync(`.qa/${configured ? "configured" : "production"}-checks.json`, JSON.stringify({ base, configured, checks }, null, 2));
 } finally { await browser.close(); }

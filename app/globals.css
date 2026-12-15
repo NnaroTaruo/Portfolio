@@ -91,45 +91,6 @@ nav a:hover::after,nav a:focus-visible::after,.text-action:hover::after,.text-ac
 .project-detail{margin-top:16px}
 .project-tools{margin-top:16px}
 .project-links{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:16px;font-weight:600}
-.about{background:var(--cream);color:var(--ground);padding-block:104px;color-scheme:light}
-.about-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:48px 80px}
-.about-tagline{font-size:20px;margin-top:32px}
-.education{grid-column:1/-1;display:grid;grid-template-columns:1fr 1.2fr;gap:80px;padding-top:40px;border-top:1px solid #102f3240;scroll-margin-top:32px}
-.school{display:flex;align-items:center;gap:16px}
-.school h3{font-size:23px;line-height:1.2;margin-bottom:6px}
-.honors-medal{width:120px;height:120px;padding:10px;flex:none;transform:rotate(6deg)}
-.honors-medal text{font:700 24px 'Bricolage Grotesque',sans-serif}
-.uc-logo-3d{position:relative;width:120px;height:120px;border-radius:50%;flex:none;touch-action:pan-y;cursor:grab}
-.uc-logo-3d:active{cursor:grabbing}
-.uc-logo-canvas{position:absolute;inset:0}
-.uc-logo-canvas canvas{display:block;width:100%;height:100%;pointer-events:none}
-.education img{width:100px;height:100px;margin:10px;object-fit:cover;border-radius:50%;flex:none}
-.education p{font-size:16px;line-height:1.55}
-.education small{display:block;margin-top:4px;font-size:15px;font-weight:700}
-.credential{display:flex;align-items:center;gap:24px;grid-column:1/-1;border-top:1px solid #102f3240;padding-top:40px;scroll-margin-top:36px}
-.credential-art{width:120px;flex:none}
-.credential-art img{width:200%;max-width:none;margin-inline:-50%}
-.credential-issuer{font-size:15px;font-weight:700}
-.credential h3{font-size:30px;margin-block:6px 10px;text-wrap:balance}
-.credential-dates{display:flex;flex-wrap:wrap;gap:2px 20px;font-size:15px}
-.credential a{display:inline-flex;align-items:center;gap:10px;min-height:44px;white-space:nowrap;font-weight:700;margin-left:auto}
-.credential a span{font-size:20px;transition:translate .25s}
-.credential a:hover span{translate:2px -2px}
-.credential a:focus-visible{outline-color:var(--ground)}
-@media(max-width:1199px){
-  .credential{margin-top:36px;padding-top:32px;gap:20px}
-  .credential-art{width:94px}
-  .credential h3{font-size:25px}
-}
-@media(max-width:767px){
-  .credential{display:grid;justify-items:start;gap:12px;margin-top:28px;padding-top:28px}
-  .credential-art{width:110px;overflow:hidden}
-  .credential a{margin-left:0}
-  .credential-dates{display:grid}
-}
-.about-copy p{font-size:20px;line-height:1.6}
-.about-copy p+p{margin-top:24px}
-.about-copy a{display:inline-block;margin-top:24px;font-weight:600}
 .toolkit{padding-top:104px;padding-bottom:104px}
 .toolkit-heading{display:flex;align-items:end;justify-content:space-between;gap:48px}
 .toolkit-heading p{font-size:18px;line-height:1.6;max-width:360px}
@@ -192,26 +153,8 @@ form :is(input,textarea):focus{border-color:var(--gold);background-color:#13373a
 .skip-link:focus{transform:translateY(0)}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
 
-.portfolio-intro,.scroll-progress{display:none}
+.scroll-progress{display:none}
 @media(prefers-reduced-motion:no-preference){
-  .portfolio-intro{
-    position:fixed;
-    inset:0;
-    z-index:20;
-    display:grid;
-    place-items:center;
-    padding:24px;
-    pointer-events:none;
-    text-align:center;
-    background:var(--ground) url('/images/footer-waves.png') center bottom / calc(100% + 72px) clamp(110px,20vh,220px) no-repeat;
-    animation:intro-lift .95s cubic-bezier(.76,0,.24,1) both;
-  }
-  .portfolio-intro p{
-    font:700 clamp(2rem,7vw,4rem)/1.1 'Bricolage Grotesque',sans-serif;
-    letter-spacing:-.035em;
-    animation:intro-name .45s cubic-bezier(.16,1,.3,1) both;
-  }
-  body:has(:focus-within,:target) .portfolio-intro{opacity:0}
   @supports(animation-timeline:scroll()){
     .scroll-progress{
       display:block;
@@ -227,11 +170,6 @@ form :is(input,textarea):focus{border-color:var(--gold);background-color:#13373a
     }
   }
 }
-@keyframes intro-lift{
-  0%,48%{transform:translateY(0);visibility:visible}
-  to{transform:translateY(-100%);visibility:hidden}
-}
-@keyframes intro-name{from{opacity:.5;clip-path:inset(0 0 100%);translate:0 12px}to{opacity:1;clip-path:inset(0);translate:0 0}}
 @keyframes scroll-progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes scroll-copy{from{opacity:.68;translate:0 14px}to{opacity:1;translate:0 0}}
 [data-scroll-reveal="copy"].scroll-arrival{animation:scroll-copy .55s cubic-bezier(.16,1,.3,1)}
@@ -264,13 +202,6 @@ form :is(input,textarea):focus{border-color:var(--gold);background-color:#13373a
   .project{gap:48px}
   .project-image{padding:12px}
   .project-0 h3,.project-1 h3{font-size:32px}
-  .about-grid{display:block}
-  .about h2{font-size:48px}
-  .about-copy{margin-top:40px}
-  .education{margin-top:40px;gap:24px}
-  .school{gap:10px}
-  .honors-medal,.uc-logo-3d{width:94px;height:94px}
-  .education img{width:78px;height:78px;margin:8px}
   .section-intro{display:block}
   .section-intro p{margin-top:32px;max-width:440px}
   .contact-grid{display:block}
@@ -324,19 +255,6 @@ form :is(input,textarea):focus{border-color:var(--gold);background-color:#13373a
   .project-role,.project-detail,.project-tools{margin-top:16px}
   .project-detail,.project-tools{font-size:18px;line-height:1.6}
   .project-links{font-size:16px;gap:8px 20px}
-  .about{padding-block:64px}
-  .about-grid{display:block}
-  .about-tagline{font-size:20px;margin-top:32px}
-  .education{margin-top:32px;grid-template-columns:1fr;padding-top:28px;gap:28px}
-  .school{gap:12px}
-  .school h3{font-size:21px}
-  .uc-logo-3d,.honors-medal{width:98px;height:98px}
-  .honors-medal{padding:8px}
-  .education img{width:82px;height:82px;margin:8px}
-  .about-copy{margin-top:32px}
-  .about-copy p{font-size:20px;line-height:1.6}
-  .about-copy p+p{margin-top:24px}
-  .about-copy a{margin-top:24px}
   .toolkit{padding-block:64px}
   .toolkit-heading{display:block}
   .toolkit-heading p{margin-top:24px}
@@ -366,9 +284,6 @@ form :is(input,textarea):focus{border-color:var(--gold);background-color:#13373a
 @media(max-width:359px){.hero-actions .primary{margin-right:40px}.developer-card figcaption{font-size:14px}.hero-actions{gap:16px}.resume{font-size:14px}nav{gap:20px}.toolkit .tool-picks{column-gap:16px}.tool-picks button{font-size:20px}.tool-note-sheet{padding:20px}.tool-stamp{width:40px;height:40px}.tool-note h3{font-size:28px}}
 @media(max-width:380px){
   .wordmark{font-size:22px}
-  .uc-logo-3d,.honors-medal{width:72px;height:72px}
-  .education img{width:60px;height:60px;margin:6px}
-  .honors-medal{padding:5px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.button:hover,.button:active,.project-image:hover{transform:none}}
 @media(prefers-reduced-motion:reduce) and (min-width:1200px){.developer-card:hover{transform:rotate(-2deg)}}
