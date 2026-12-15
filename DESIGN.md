@@ -177,7 +177,7 @@ The illustrated developer card is a cream frame with a caption, square corners, 
 
 ### Inputs / Fields
 
-Labels sit above dark, square fields. Textareas resize vertically and have a minimum height (132px). Invalid fields use coral borders and the dedicated error-text literal. The disabled sending fieldset has opacity (0.7). Live status and email fallback remain outside that busy fieldset so feedback can be announced while a send is pending.
+Labels sit above dark, square fields. Textareas resize vertically and have a minimum height of 132px. Invalid fields use coral borders. While sending, the fields dim and a paper plane glides over the waves inside the send button. Only an accepted submission turns the button green and puts an envelope in Wavv’s hands. The live status and email fallback remain outside the busy fieldset. All states have a text equivalent with reduced motion.
 
 ### Navigation
 
@@ -185,9 +185,9 @@ The wordmark uses Bricolage; section links use semibold Manrope. Links gain cora
 
 ### Portfolio assistant and education
 
-The coral Ask AI button floats at the bottom right and features Alon. It opens a keyboard-accessible chat above the button, leaving the portfolio visible. A moving wave separates the dark teal header from the cream transcript. Suggested questions are full-width buttons. Answers can link to sections and projects. Visitors can minimize the chat and return to their draft.
+The coral Ask Wavv button floats at the bottom right. It opens a keyboard-accessible chat above the button, leaving the portfolio visible. A moving wave separates the dark teal header from the cream transcript. Suggested questions are full-width buttons. Answers can link to sections and projects. Visitors can minimize the chat and return to their draft.
 
-Alon wears coral headphones and floats above a wave. The assistant greets visitors with “Kumusta!” and offers a tour, the Oracle badge, projects and education. Project comparisons have selectable previews. Badge answers link directly to Oracle.
+Wavv is a small surfing chicken with green and gold headphones. The mascot rides a coral board, waves a wing and nods to the beat. The assistant greets visitors with “Kumusta!” and offers a tour, the Oracle badge, projects and education. Project comparisons have selectable previews. Badge answers link directly to Oracle.
 
 The cream About section places the two schools beneath a fine divider. The University of Cebu keeps its interactive emblem. An illustrated ICT medal marks the senior high school honors. The Oracle certificate follows the schools with the official badge, issue and expiration dates and verification link. The entries stack on phones.
 

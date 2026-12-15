@@ -2,7 +2,7 @@
 
 Personal portfolio for a security-minded developer and aspiring AI and automation engineer in Cebu, open to internships and collaboration. The experience lets visitors review real work, download the résumé, learn about Ronan, and send a message.
 
-Ask AI opens Alon, a Python assistant that answers questions from Ronan’s portfolio in the visitor’s browser. Visitors can compare projects, ask follow-up questions and verify his Agentic AI Certified Foundations Associate badge on Oracle’s site. The About section pairs his current University of Cebu studies with his senior high school education at Consolatrix College of Toledo City, where he took the TVL strand with an ICT major and earned Top 3 honors. The Oracle credential follows his education.
+Wavv, Ronan’s surfing chicken mascot and Python assistant, answers questions from his portfolio in the visitor’s browser. Visitors can compare projects, ask follow-up questions and verify his Agentic AI Certified Foundations Associate badge on Oracle’s site. The About section pairs his current University of Cebu studies with his senior high school education at Consolatrix College of Toledo City, where he took the TVL strand with an ICT major and earned Top 3 honors. The Oracle credential follows his education.
 
 The owner’s Framer portfolio is the authority for copy, assets, layout, colors, typography, section order, and destinations. This project preserves that identity in Next.js App Router, TypeScript, editable React components, and plain CSS.
 

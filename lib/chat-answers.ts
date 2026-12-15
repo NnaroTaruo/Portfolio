@@ -55,7 +55,7 @@ export const topics = {
     text: `Ronan earned Oracle’s ${badge.title} certification on ${badge.issued}. It’s valid through ${badge.expires}.`,
     link: verification,
     visual: "badge",
-    suggestions: ["What did he learn?", "When does it expire?", "How does Alon work?"],
+    suggestions: ["What did he learn?", "When does it expire?", "How does Wavv work?"],
   },
   badgeSkills: {
     examples: ["what does the certification cover", "agent skills", "LangChain", "OpenAI Agents SDK", "Model Context Protocol", "MCP"],
@@ -69,11 +69,17 @@ export const topics = {
     link: verification,
     suggestions: ["What did he learn?", badgeQuestion],
   },
+  mascot: {
+    examples: ["Why the name Wavv?", "why a chicken", "who is the mascot", "why the headphones"],
+    text: "I’m Wavv, the surfing chicken in Ronan’s portfolio. My board is a nod to his love of the sea, and my headphones are for the reggae and Afrobeats he listens to.",
+    link: { label: "See the surfing chicken", href: "#surf" },
+    suggestions: ["What music does he like?", "How does Wavv work?", tourQuestion],
+  },
   assistant: {
-    examples: ["How does Alon work?", "chatbot", "who are you", "who is Alon", "what can you do", "how does the bot work", "how do you use Python"],
-    text: "I’m Alon, Ronan’s portfolio assistant. I use Python and a small AI model in your browser to match your questions to his portfolio. I can compare projects, explain his Oracle badge or point you to his résumé.",
-    link: { label: "Explore the code", href: "https://github.com/NnaroTaruo/Portfolio/blob/main/public/chat/alon.py" },
-    suggestions: [tourQuestion, "Compare his projects", badgeQuestion],
+    examples: ["How does Wavv work?", "chatbot", "who are you", "who is Wavv", "what can you do", "how does the bot work", "how do you use Python"],
+    text: "I’m Wavv, Ronan’s portfolio assistant. I use Python and a small AI model in your browser to match your questions to his portfolio. I can compare projects, explain his Oracle badge or point you to his résumé.",
+    link: { label: "Explore the code", href: "https://github.com/NnaroTaruo/Portfolio/blob/main/public/chat/wavv.py" },
+    suggestions: ["Why the name Wavv?", "Compare his projects", badgeQuestion],
   },
   intro: {
     examples: ["Who is Ronan?", "tell me about yourself", "introduce yourself", "what does he do", "bio", "background", "who are you", "his story", "developer", "about him", "name", "job", "profession", "full name"],

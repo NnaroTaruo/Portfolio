@@ -7,30 +7,8 @@ import { badgeQuestion, starters, tourQuestion } from "@/lib/chat-answers";
 import { profile } from "@/lib/profile";
 import { projects } from "@/lib/projects";
 import { Tides } from "./Island";
+import { Wavv } from "./Wavv";
 import styles from "./PortfolioChat.module.css";
-
-function Alon() {
-  return (
-    <svg className={styles.alon} viewBox="0 0 104 96" fill="none" stroke="var(--ground)" strokeWidth="3" strokeLinejoin="round" aria-hidden="true">
-      <path d="M52 24V11" />
-      <circle cx="52" cy="8" r="5" fill="var(--gold)" />
-      <path d="M13 55C13 3 91 3 91 55" strokeWidth="9" />
-      <path d="M13 55C13 3 91 3 91 55" stroke="var(--leaf)" strokeWidth="3" />
-      <rect x="15" y="28" width="74" height="51" rx="24" fill="#f9efce" />
-      <rect x="23" y="36" width="58" height="35" rx="17" fill="var(--ground)" />
-      <g fill="var(--coral)">
-        <rect x="6" y="43" width="14" height="26" rx="6" />
-        <rect x="84" y="43" width="14" height="26" rx="6" />
-      </g>
-      <g stroke="var(--gold)" strokeLinecap="round" strokeWidth="5" className={styles.eyes}>
-        <path d="M39 48v7m26-7v7" />
-      </g>
-      <path d="M47 59q5 6 10 0" stroke="var(--cream)" strokeLinecap="round" />
-      <path d="M8 79q11-8 22 0t22 0t22 0t22 0v6q-11-8-22 0t-22 0t-22 0t-22 0Z" fill="var(--leaf)" strokeWidth="2" />
-      <path d="M24 91q6-3 14 0t15 0t16 0" strokeLinecap="round" />
-    </svg>
-  );
-}
 
 type Turn = { question: string; reply?: Reply };
 
@@ -97,9 +75,9 @@ export function PortfolioChat() {
   return (
     <div className={styles.dock} ref={dock}>
       <button type="button" className={styles.trigger} popoverTarget="ronan-chat" aria-haspopup="dialog"
-        aria-expanded={expanded} aria-controls="ronan-chat" aria-label={expanded ? "Minimize chat" : "Ask AI"}>
-        <Alon />
-        <span>Ask AI</span>
+        aria-expanded={expanded} aria-controls="ronan-chat" aria-label={expanded ? "Minimize chat" : "Ask Wavv"}>
+        <Wavv className={styles.wavv} />
+        <span><b>Ask </b>Wavv</span>
         <svg className={styles.collapse} aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="m5 9 7 7 7-7"/></svg>
       </button>
       <div
@@ -121,15 +99,15 @@ export function PortfolioChat() {
         <div className={styles.panel}>
           <div className={styles.heading}>
             <Tides accent />
-            <h2 id="chat-title">Ask about Ronan</h2>
+            <h2 id="chat-title">Wavv <span>Ronan’s AI guide</span></h2>
             <button type="button" aria-label="Close chat" popoverTarget="ronan-chat" popoverTargetAction="hide">
               <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2"><path d="m5 5 14 14M19 5 5 19" /></svg>
             </button>
           </div>
           <div className={styles.conversation} ref={scrollArea}>
             <div className={styles.welcome}>
-              <Alon />
-              <p id="chat-intro"><strong>Kumusta! I’m Alon.</strong>I’m Ronan’s AI guide. I answer questions using only his portfolio.</p>
+              <Wavv surfing className={styles.wavv} />
+              <p id="chat-intro"><strong>Kumusta! I’m Wavv.</strong>Ask me about Ronan’s work, skills, or studies. I use only his portfolio.</p>
             </div>
             <div role="log" aria-label="Chat history" aria-live="polite" aria-relevant="additions text">
               {turns.map(({ question, reply }, index) => {
@@ -141,7 +119,7 @@ export function PortfolioChat() {
                     <p className={styles.question}><span className="sr-only">You asked </span>{question}</p>
                     {reply ? (
                       <div className={styles.answer}>
-                        <div className={styles.speaker}><Alon /> Alon</div>
+                        <div className={styles.speaker}><Wavv className={styles.wavv} /> Wavv</div>
                         <p>{reply.answer.text}</p>
                         {reply.answer.comparison?.map(id => {
                           const project = projects[id];
@@ -169,7 +147,7 @@ export function PortfolioChat() {
                           <span>{link.label}<span aria-hidden="true"> ↗</span></span>
                         </a>}
                       </div>
-                    ) : <p className={styles.thinking}><span aria-hidden="true"><i /><i /><i /></span>Alon is checking the portfolio…</p>}
+                    ) : <p className={styles.thinking}><span aria-hidden="true"><i /><i /><i /></span>Wavv is checking the portfolio…</p>}
                   </div>
                 );
               })}
@@ -191,7 +169,7 @@ export function PortfolioChat() {
             }
           }}>
             <div>
-              <input ref={input} type="text" maxLength={280} aria-label="Question about Ronan" autoComplete="off" placeholder="Ask Alon about Ronan…" enterKeyHint="send" />
+              <input ref={input} type="text" maxLength={280} aria-label="Question about Ronan" autoComplete="off" placeholder="Ask Wavv about Ronan…" enterKeyHint="send" />
               <button type="submit" disabled={pending} aria-label="Send question">
                 <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 21V4m-8 8 8-8 8 8" /></svg>
               </button>

@@ -5,7 +5,7 @@ let ask;
 async function start({ catalog, model }) {
   const [python, source] = await Promise.all([
     loadMicroPython({ heapsize: 10 * 1024 * 1024 }),
-    fetch("./alon.py").then(response => {
+    fetch("./wavv.py").then(response => {
       if (!response.ok) throw Error("Python source unavailable");
       return response.text();
     }),

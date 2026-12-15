@@ -1,9 +1,45 @@
 "use client";
 
 import { useRef, useState, type FormEvent } from "react";
+import { Tides } from "./Island";
+import { Wavv } from "./Wavv";
+import styles from "./ContactForm.module.css";
+
+type Status = "idle" | "sending" | "success" | "error";
+
+function SendButton({ status }: { status: Status }) {
+  const active = status === "sending" || status === "success";
+  return (
+    <button type="submit" disabled={active} className={styles.send} data-state={status}>
+      <span className={styles.label}>
+        {status === "success" && <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+          <path d="m3 12 6 6L21 5" pathLength="1" />
+        </svg>}
+        {status === "success" ? "Message sent" : status === "sending" ? "Sending…" : "Send Message"}
+      </span>
+      <span className={styles.sky} aria-hidden="true">
+        <span className={styles.flight}>
+          <svg className={styles.plane} width="38" height="26" viewBox="0 0 42 30" fill="var(--cream)" stroke="currentColor" strokeWidth="2.4" strokeLinejoin="round">
+            <path d="M2 7 40 2 19 28 15 17Z" />
+            <path d="M2 7 40 2 15 17Z" fill="white" />
+            <path d="m15 17 25-15-20 17-1 9Z" fill="var(--gold)" />
+          </svg>
+        </span>
+      </span>
+      {active && <span className={styles.receiver} aria-hidden="true">
+        <Wavv />
+        {status === "success" && <svg className={styles.letter} viewBox="0 0 38 28" fill="var(--cream)" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round">
+          <rect x="2" y="2" width="34" height="24" rx="2" />
+          <path d="m3 4 16 12L35 4" />
+        </svg>}
+      </span>}
+      <Tides />
+    </button>
+  );
+}
 
 export function ContactForm({ formId }: { formId?: string }) {
-  const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
+  const [status, setStatus] = useState<Status>("idle");
   const [message, setMessage] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
   const sending = useRef(false);
@@ -54,7 +90,19 @@ export function ContactForm({ formId }: { formId?: string }) {
     }
   }
 
-  return <form aria-label="Contact Ronan" method="post" onSubmit={submit} noValidate>
+  return <form aria-label="Contact Ronan" method="post" onSubmit={submit} noValidate data-ambient=""
+    onInput={event => {
+      const field = event.target;
+      if (!(field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement)) return;
+      if (errors[field.name] && field.validity.valid && field.value.trim()) {
+        const remaining = { ...errors };
+        delete remaining[field.name];
+        setErrors(remaining);
+        if (Object.keys(remaining).length) return;
+      } else if (status !== "success") return;
+      setStatus("idle");
+      setMessage("");
+    }}>
     <fieldset disabled={status === "sending"} aria-busy={status === "sending"}>
       <label htmlFor="contact-name">Your name</label>
       <input id="contact-name" name="name" placeholder="Your name" autoComplete="name" required maxLength={150} aria-invalid={!!errors.name} aria-describedby={errors.name ? "name-error" : undefined} />
@@ -67,7 +115,7 @@ export function ContactForm({ formId }: { formId?: string }) {
       <label htmlFor="contact-message">Message</label>
       <textarea id="contact-message" name="message" placeholder="Tell me about the opportunity or idea…" rows={5} required maxLength={10000} aria-invalid={!!errors.message} aria-describedby={errors.message ? "message-error" : undefined} />
       {errors.message && <p className="field-error" id="message-error">{errors.message}</p>}
-      <button className="button primary send" type="submit">{status === "sending" ? "Sending…" : "Send Message"}</button>
+      <SendButton status={status} />
     </fieldset>
     <div className={`form-feedback ${status}`} role="status" aria-live="polite" aria-atomic="true">
       {message && <p>{message}</p>}

@@ -1,4 +1,4 @@
-"""Alon's on-device question matching and follow-up logic."""
+"""Wavv's on-device question matching and follow-up logic."""
 import json
 import math
 import re
@@ -108,13 +108,18 @@ def project_answer(index, facet):
 
 def respond(question, context):
     q = clean(question)
+    # Visitors often address the mascot before asking a portfolio question.
+    for greeting in ("hey wavv ", "hi wavv ", "hello wavv ", "kumusta wavv ", "wavv "):
+        if q.startswith(greeting):
+            q = q[len(greeting):]
+            break
     words = set(q.split())
     previous, facet = context.split("/") if "/" in context else (context, "")
 
     if (not q or words & UNRELATED or "home address" in q or "write a" in q
             or "write me" in q or "favorite color" in q):
         return TOPICS["unknown"], ""
-    if q in ("hi", "hey", "hello", "hi there", "kamusta", "kumusta", "alon", "help",
+    if q in ("hi", "hey", "hello", "hi there", "kamusta", "kumusta", "wavv", "help",
              "are you human", "what is your name", "what s your name"):
         return TOPICS["assistant"], ""
     if q in ("thanks", "thank you", "salamat", "thank you so much"):
@@ -146,7 +151,9 @@ def respond(question, context):
         if cert or words & {"verify", "proof", "link", "issuer"}:
             return TOPICS["badge"], "badge"
 
-    if words & {"alon", "chatbot", "bot"} or q in ("who are you", "what can you do"):
+    if words & {"mascot", "chicken", "headphones", "surfboard"} or q in ("why wavv", "why the name wavv"):
+        return TOPICS["mascot"], ""
+    if words & {"wavv", "chatbot", "bot"} or q in ("who are you", "what can you do"):
         return TOPICS["assistant"], ""
     if words & {"portfolio", "site", "website"} and words & {"built", "made", "stack", "tools", "tech", "powers", "build", "works"}:
         return TOPICS["portfolio"], "portfolio"

@@ -1,0 +1,68 @@
+.send {
+  width: 100%;
+  height: 82px;
+  margin-top: 20px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 0 12px 8px;
+  background: var(--coral);
+  color: var(--ground);
+  border: none;
+  font-weight: 700;
+  transition: background-color .35s;
+}
+.send:enabled:is(:hover, :focus-visible) { background: var(--gold); }
+.label { display: flex; align-items: center; gap: 6px; line-height: 1.3; }
+.sky, .flight, .plane { display: block; }
+.plane { width: 30px; transition: transform .32s ease-out; }
+.send:enabled:is(:hover, :focus-visible) .plane { transform: translate(4px, -4px) rotate(-12deg); }
+.send :global(.tides) { top: auto; height: 12px; transition: height .35s; }
+.send :global(.swell) { width: 200%; animation-duration: 9.6s; }
+.send :global(.mid) { animation-duration: 8s; }
+.send :global(.near) { animation-duration: 6.4s; }
+.send :global(.shore) { animation-duration: 4.8s; }
+.send:disabled { align-items: start; padding-top: 9px; background: #ffd18a; }
+.send:disabled :global(.tides) { height: 22px; }
+.send:disabled .sky { position: absolute; inset: auto 80px 20px 16px; z-index: 2; }
+.send:disabled .flight { transform: translateX(52%); transition: transform .8s cubic-bezier(.25,.64,.36,1); }
+.send:disabled .plane { width: 36px; animation: glide 1.6s ease-in-out infinite; }
+.receiver {
+  position: absolute;
+  width: 56px;
+  right: 12px;
+  bottom: 6px;
+  z-index: 2;
+  transform: rotate(-12deg);
+  animation: peek .44s cubic-bezier(.16,1,.3,1);
+}
+.receiver svg { display: block; }
+.send[data-state="success"] { background: #94dbad; cursor: default; }
+.send[data-state="success"] .flight { transform: translateX(100%); opacity: 0; transition: transform .68s ease-out, opacity .12s .54s; }
+.send[data-state="success"] .receiver { animation: celebrate .78s .56s ease-out both; }
+.letter { width: 34px; position: absolute; left: -22px; bottom: 5px; animation: catchMail .32s .54s ease-out backwards; }
+.label path { stroke-dasharray: 1; animation: check .36s .68s ease-out backwards; }
+.send[data-state="error"] .flight { animation: returnHome .52s ease-out; }
+@keyframes glide {
+  0%, 100% { transform: translate(-6px, 1px) rotate(8deg); }
+  50% { transform: translate(3px, -4px) rotate(-7deg); }
+}
+@keyframes peek { from { transform: translateY(100%) rotate(-24deg); } }
+@keyframes celebrate {
+  0% { transform: rotate(-12deg); }
+  36% { transform: translateY(-9px) rotate(8deg); }
+  100% { transform: rotate(-5deg); }
+}
+@keyframes catchMail { from { transform: translateX(-12px) scale(.45); opacity: 0; } }
+@keyframes check { from { stroke-dashoffset: 1; } }
+@keyframes returnHome {
+  from { transform: translateX(32px) rotate(-30deg); }
+  65% { transform: translateX(-3px) rotate(8deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .send:enabled:is(:hover, :focus-visible) .plane, .send:disabled .flight { transform: none; }
+}

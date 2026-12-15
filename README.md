@@ -12,11 +12,11 @@ npm run dev
 
 Production: `npm run build` then `npm start`. Edit sections in `components/Portfolio.tsx`, the interactive toolkit and its tool descriptions in `components/Toolkit.tsx`, projects in `lib/projects.ts`, and styles in `app/globals.css`. Original images, fonts, and résumé are in `public/`; no Framer runtime is required.
 
-## Ask AI with Alon
+## Ask Wavv
 
-Select **Ask AI** at the bottom right of any section to meet Alon. Use the down arrow, Escape or a click outside the chat to minimize it. Reopening restores the conversation and any unsent draft. Try “Show me his Oracle badge” followed by “What did he learn?” or “Compare SecureVault and CampusMart”. Edit the intro, education and Oracle credential in `lib/profile.ts`, project information in `lib/projects.ts`, and written answers, examples and suggestions in `lib/chat-answers.ts`.
+Select **Ask Wavv** at the bottom right of any section to meet Wavv. Use the down arrow, Escape or a click outside the chat to minimize it. Reopening restores the conversation and any unsent draft. Try “Show me his Oracle badge” followed by “What did he learn?” or “Compare SecureVault and CampusMart”. Edit the intro, education and Oracle credential in `lib/profile.ts`, project information in `lib/projects.ts`, and written answers, examples and suggestions in `lib/chat-answers.ts`.
 
-Opening the chat starts `public/chat/worker.mjs`, which runs `public/chat/alon.py` with MicroPython compiled to WebAssembly. The `predev` and `prebuild` scripts copy the pinned runtime into `public/chat/runtime/`. No separate Python installation or API key is needed.
+Opening the chat starts `public/chat/worker.mjs`, which runs `public/chat/wavv.py` with MicroPython compiled to WebAssembly. The `predev` and `prebuild` scripts copy the pinned runtime into `public/chat/runtime/`. No separate Python installation or API key is needed.
 
 Python uses a local 1.56 MB copy of [MinishLab’s Potion Base 2M](https://huggingface.co/minishlab/potion-base-2M) to match English questions to portfolio answers by meaning and word overlap. It tracks follow-ups, assembles comparisons and redirects uncertain matches. Unusual phrasing can still give a wrong match. If the model is unavailable, Python uses word matching. If the browser blocks the worker or WebAssembly, the starter questions still work.
 
@@ -36,7 +36,7 @@ Production uses the [Ronan portfolio form](https://formspree.io/forms/xyejyyrr/w
 
 The field named `email` supplies Formspree’s [Reply-To address](https://help.formspree.io/articles/building-your-form/email-reply-to-address), so Gmail Reply targets the visitor. The recipient must be configured in Formspree; the ID alone does not set it.
 
-The form stays on this page, validates required fields, prevents duplicate sends, and announces progress/results. It clears only after an accepted response. Missing configuration, rejection, timeouts, and network errors preserve fields and show the direct Gmail link.
+The form stays on this page, validates required fields, prevents duplicate sends, and announces progress and results. While Formspree processes a submission, a paper plane flies over the waves. Wavv catches the envelope and the form clears only after acceptance. Missing configuration, rejection, timeouts, and network errors preserve fields and show the direct Gmail link. Edit the mascot in `components/Wavv.tsx` and the send animation in `components/ContactForm.module.css`.
 
 ## Deploy and test
 
@@ -60,6 +60,6 @@ The shoreline, surfing scene, toolkit and musical decorations animate automatica
 
 In “My kit. Still growing.” the eight tool logos ride surfboards above the tool picker. The buttons stay still for easy selection by keyboard, mouse or touch. Choosing one updates the cream card, description and relevant link. Screen readers announce the updated card. All eight tools and five learning topics remain available with reduced motion.
 
-The portfolio uses Next.js App Router, React, TypeScript, plain CSS, MicroPython and WebAssembly (Alon), Three.js/WebGL (garden and UC emblem), Canvas 2D (surfing chicken), Formspree (contact), Spotify embed (music), and Vercel (hosting). Playwright checks responsive layouts, chat follow-ups and fallback behavior, keyboard interactions, motion preferences, links, and intercepted contact form states.
+The portfolio uses Next.js App Router, React, TypeScript, plain CSS, MicroPython and WebAssembly (Wavv), Three.js/WebGL (garden and UC emblem), Canvas 2D (surfing chicken), Formspree (contact), Spotify embed (music), and Vercel (hosting). Playwright checks responsive layouts, chat follow-ups and fallback behavior, keyboard interactions, motion preferences, links, and intercepted contact form states.
 
 The garden supports drag, arrow keys, and Home to reset. Reduced motion stops automatic illustration motion. “Counterfeit Love” by Rebelution uses Spotify’s official player, loaded after **Play**; no audio file is copied or hosted. Playback depends on Spotify availability. Closing the panel removes the player. Font licenses are in `public/fonts/licenses/`.

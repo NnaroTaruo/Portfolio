@@ -177,8 +177,9 @@ form input::placeholder,form textarea::placeholder{color:var(--muted);opacity:1}
 form input+label,form textarea+label,form .field-error+label{margin-top:20px}
 form [aria-invalid=true]{border-color:var(--coral)}
 .field-error{font-size:14px;margin-top:6px}
-.send{width:100%;margin-top:20px;min-height:56px}
-fieldset:disabled{opacity:.7}
+fieldset:disabled :is(input,textarea){opacity:.7}
+form :is(input,textarea){transition:border-color .2s,background-color .2s}
+form :is(input,textarea):focus{border-color:var(--gold);background-color:#13373a}
 .form-feedback{font-size:14px;line-height:1.6}
 .form-feedback p{margin-top:12px}
 .form-feedback.error,.field-error{color:#ffd2bc}

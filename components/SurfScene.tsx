@@ -40,5 +40,5 @@ export function SurfScene() {
       reduced.removeEventListener("change", sync); document.removeEventListener("visibilitychange", sync);
     };
   }, []);
-  return <div className="surf-scene"><canvas ref={canvas} role="img" aria-label="An illustrated chicken surfer riding a turquoise wave at sunset">An illustrated chicken surfer riding a turquoise wave at sunset.</canvas></div>;
+  return <div id="surf" className="surf-scene"><canvas ref={canvas} role="img" aria-label="An illustrated chicken surfer riding a turquoise wave at sunset">An illustrated chicken surfer riding a turquoise wave at sunset.</canvas></div>;
 }
