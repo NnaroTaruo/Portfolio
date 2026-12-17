@@ -138,6 +138,8 @@ try {
     await ask("What's the capital of France?", /only answer questions/);
     await ask("What's Ronan's phone number?", /only answer questions/);
     await ask("What are his career goals?", /AI and automation engineer/);
+    await ask("What tech stack powers this portfolio?", /Next.js, React, TypeScript/);
+    check(`${width}px: Wavv links to the portfolio stack`, await history.getByRole("link", { name: "Explore the tech stack" }).getAttribute("href") === "#tech-stack");
     await chat.getByRole("button", { name: "Clear chat" }).click();
     check(`${width}px: clear chat empties history and worker and model load once`, !(await history.textContent()) && modelLoads === 1 && chatWorkers === 1);
     await page.keyboard.press("Escape");
@@ -180,6 +182,30 @@ try {
     await toolkit.getByRole("button", { name: "PHP", exact: true }).click();
     check(`${width}px: selecting a tool updates its field card`, await toolkit.locator("#tool-note-title").textContent() === "PHP" && await toolkit.locator('button[aria-pressed="true"]').count() === 1 && await toolkit.getByRole("link", { name: "See SecureVault", exact: true }).getAttribute("href") === "#project-0-title");
     await toolkit.getByRole("button", { name: "JavaScript", exact: true }).click();
+    const stack = page.locator("#tech-stack");
+    await toolkit.locator('a[href="#tech-stack"]').click();
+    await page.waitForFunction(() => location.hash === "#tech-stack");
+    await stack.evaluate(el => el.scrollIntoView({ behavior: "instant", block: "start" }));
+    await page.waitForTimeout(950);
+    const visibleTools = await stack.innerText();
+    check(`${width}px: six tracks show the stack without opening any details`,
+      await stack.locator("details:not([open])").count() === 6 &&
+      ["Next.js 16", "React 19", "TypeScript", "HTML5", "CSS Modules", "MicroPython", "WebAssembly", "Model2Vec", "Three.js", "Canvas API", "Formspree", "Spotify Embed", "Playwright", "GitHub", "Vercel"].every(tool => visibleTools.includes(tool)));
+    check(`${width}px: stack fits the viewport and links to the repository`,
+      await stack.evaluate(el => el.scrollWidth <= innerWidth) &&
+      await stack.getByRole("link", { name: "View source on GitHub" }).getAttribute("href") === "https://github.com/NnaroTaruo/Portfolio");
+    const motion = () => stack.locator("[data-reel], summary i").evaluateAll(items => items.map(el => getComputedStyle(el).transform));
+    const start = await motion();
+    await page.waitForTimeout(220);
+    const end = await motion();
+    check(`${width}px: both tape reels turn and track meters move`, start[0] !== end[0] && start[1] !== end[1] && start.slice(2).some((value, i) => value !== end[i + 2]));
+    await stack.screenshot({ path: `${screenshotDirectory}/stack-${width}.png`, animations: "disabled" });
+    const wavvTrack = stack.locator("details").filter({ hasText: "MicroPython" });
+    await wavvTrack.locator("summary").focus();
+    await page.keyboard.press("Enter");
+    check(`${width}px: keyboard opens a tech stack explanation`, await wavvTrack.locator("p").isVisible());
+    await page.keyboard.press("Space");
+    check(`${width}px: keyboard closes a tech stack explanation`, await wavvTrack.locator("p").isHidden());
     for (const label of ["Work", "About", "Toolkit", "Contact"]) {
       const href = `#${label.toLowerCase()}`;
       await page.getByRole("navigation").getByRole("link", { name: label, exact: true }).click();
@@ -394,6 +420,11 @@ try {
   await reduced.locator("#toolkit").getByRole("button", { name: "MySQL", exact: true }).click();
   check("Reduced motion keeps toolkit selection functional without movement", await reduced.locator("#tool-note-title").textContent() === "MySQL" && await reduced.locator(".tool-note-sheet").evaluate(element => getComputedStyle(element).animationName === "none") && await reduced.locator(".tool-note").evaluate(element => getComputedStyle(element).animationName === "none"));
   const surf = reduced.locator(".surf-scene canvas");
+  const stillStack = reduced.locator("#tech-stack");
+  await stillStack.locator("summary").first().click();
+  check("Reduced motion keeps stack details usable and stops tape and meter motion",
+    await stillStack.locator("details p").first().isVisible() &&
+    await stillStack.evaluate(el => el.getAnimations({ subtree: true }).length === 0));
   const still = await surf.evaluate(canvas => canvas.toDataURL());
   await reduced.waitForTimeout(150);
   check("Reduced motion keeps surfing scene still", still === await surf.evaluate(canvas => canvas.toDataURL()));
@@ -418,6 +449,8 @@ try {
   await direct.close();
   const noScript = await browser.newPage({ javaScriptEnabled: false });
   await noScript.goto(base, { waitUntil: "load" });
+  await noScript.locator("#tech-stack summary").last().click();
+  check("Tech stack descriptions work without JavaScript", await noScript.locator("#tech-stack details p").last().isVisible());
   check("Portfolio and credentials are accessible without JavaScript", await noScript.locator(".portfolio-intro").isHidden() &&
     await noScript.locator("#certification a").getAttribute("href") === oracleUrl);
   await noScript.close();

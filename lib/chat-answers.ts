@@ -160,7 +160,7 @@ export const topics = {
   },
   portfolio: {
     examples: ["portfolio website", "how was this site built", "what powers this website", "portfolio stack", "Next.js", "Vercel", "this site", "neural garden", "Three.js"],
-    text: "Ronan’s portfolio uses Next.js, React, TypeScript and plain CSS on Vercel. Three.js powers the neural garden, and Python runs this assistant in a browser worker.",
-    link: { label: "View portfolio code", href: "https://github.com/NnaroTaruo/Portfolio" },
+    text: "Ronan built this site with Next.js, React, TypeScript and CSS. Three.js powers the neural garden. I run in your browser using Python and WebAssembly. Vercel hosts the site.",
+    link: { label: "Explore the tech stack", href: "#tech-stack" },
   },
 } satisfies Record<string, Topic>;

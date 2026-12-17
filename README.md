@@ -38,6 +38,10 @@ The field named `email` supplies Formspree’s [Reply-To address](https://help.f
 
 The form stays on this page, validates required fields, prevents duplicate sends, and announces progress and results. While Formspree processes a submission, a paper plane flies over the waves. Wavv catches the envelope and the form clears only after acceptance. Missing configuration, rejection, timeouts, and network errors preserve fields and show the direct Gmail link. Edit the mascot in `components/Wavv.tsx` and the send animation in `components/ContactForm.module.css`.
 
+## Portfolio tech stack
+
+Edit the six tracks in `components/PortfolioStack.tsx`. The Toolkit and Wavv both link to `#tech-stack`. Native disclosures keep the tool names visible and let visitors open explanations without JavaScript. The cassette and meters in `components/PortfolioStack.module.css` are decorative, use no audio and respect reduced motion.
+
 ## Deploy and test
 
 Import this repository/folder into Vercel, select **Next.js**, set the Production variable above, and deploy using defaults. Or use a signed-in CLI: `npx vercel --prod`.

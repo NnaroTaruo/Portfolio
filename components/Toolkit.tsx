@@ -52,7 +52,7 @@ export function Toolkit() {
     <section id="toolkit" className="toolkit wrap" aria-labelledby="toolkit-title">
       <div className="toolkit-heading" data-scroll-reveal="copy">
         <h2 id="toolkit-title">My kit.<br />Still growing.</h2>
-        <p className="muted">A mix of code, design, and curiosity.<br />Pick a tool to see how I use it.</p>
+        <p className="muted">Pick a tool to see how I use it.<br /><a href="#tech-stack">Explore this site’s tech stack <span aria-hidden="true">↓</span></a></p>
       </div>
       <ToolSurf />
       <div className="toolkit-workbench" data-scroll-reveal="toolkit" data-ambient="">
@@ -82,7 +82,7 @@ export function Toolkit() {
         </article>
       </div>
       <div className="toolkit-learning">
-        <h3 id="learning-title">Learning next</h3>
+        <h3 id="learning-title">Still learning</h3>
         <ul aria-labelledby="learning-title">{["C# and .NET", "MongoDB", "React", "TypeScript", "AI application development"].map(item => <li key={item}>{item}</li>)}</ul>
       </div>
     </section>

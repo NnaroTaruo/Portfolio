@@ -201,6 +201,10 @@ Preserve the authored low-poly neural garden and original chicken surfing scene.
 
 The field card rests at a 2-degree tilt on desktop/tablet and 1 degree on phone. It lands once on entering view (0.75s); the tool list arrives as a short sibling stagger capped at 175ms. Selection replaces the card's contents with a (0.35s) transition and a (0.5s) logo press. Hover and focus reveal a directional arrow and coral type. No motion loops are introduced. The selected card announces updates politely, focus stays on the chosen button, and reduced motion leaves all selection behavior intact without movement. Default tool names and the initial field card are server rendered.
 
+### Portfolio tech stack
+
+Below the personal toolkit, an illustrated cassette accompanies six numbered tracks describing the site itself. Each track keeps the tools visible and opens a short explanation with a native disclosure. The cassette reels turn and the meters pulse in leaf, gold and coral. These loops stop offscreen and are disabled for reduced motion. Opening a track briefly highlights each technology in sequence without shifting the text.
+
 ### Accessibility
 
 The skip link becomes visible on focus. Interactive elements use a coral focus outline (3px) with an offset (5px). Keep native links and buttons, labeled form fields, associated field errors, and polite atomic live status. Validation focuses the first invalid field; failures retain entries and accepted sends clear them.

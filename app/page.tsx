@@ -1,6 +1,7 @@
 import { About, Contact, Curiosity, Footer, Header, Hero, Work } from "@/components/Portfolio";
 import { PortfolioMotion } from "@/components/PortfolioMotion";
 import { Toolkit } from "@/components/Toolkit";
+import { PortfolioStack } from "@/components/PortfolioStack";
 import { Shoreline } from "@/components/Island";
 import { Opening } from "@/components/Opening";
 import { PortfolioChat } from "@/components/PortfolioChat";
@@ -20,6 +21,7 @@ export default function Home() {
         <Work />
         <About />
         <Toolkit />
+        <PortfolioStack />
         <Contact />
       </main>
       <Footer />
