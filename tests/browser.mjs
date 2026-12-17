@@ -176,6 +176,29 @@ try {
     await page.keyboard.press("Escape");
     await trigger.waitFor();
     check(`${width}px: Escape restores focus`, await trigger.evaluate(el => el === document.activeElement));
+    const github = page.locator("#github");
+    await github.evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }));
+    await page.waitForTimeout(1160);
+    const days = github.locator("[data-day]");
+    const count = await days.count();
+    const total = await days.evaluateAll(items => items.reduce((sum, el) =>
+      sum + Number(el.getAttribute("aria-label").split(" · ")[1].split(" ")[0].replaceAll(",", "")), 0));
+    check(`${width}px: GitHub calendar contains a year of daily counts matching the total`,
+      count >= 365 && count <= 371 && total > 0 && (await github.locator("strong").innerText()).startsWith(total.toLocaleString("en-US")) &&
+      await github.locator("a").getAttribute("href") === "https://github.com/NnaroTaruo");
+    check(`${width}px: newest day is visible without horizontal page overflow`, await days.last().evaluate(el =>
+      el.getBoundingClientRect().right <= innerWidth && el.getBoundingClientRect().left > 0 && document.documentElement.scrollWidth <= innerWidth));
+    await github.screenshot({ path: `${screenshotDirectory}/github-${width}.png`, animations: "disabled" });
+    const picked = days.nth(count - 9);
+    await picked.click();
+    const readout = github.locator("output");
+    check(`${width}px: selecting a date reveals GitHub activity`, await readout.textContent() === await picked.getAttribute("aria-label"));
+    await page.keyboard.press("ArrowRight");
+    check(`${width}px: arrows move focus by one week`, await days.nth(count - 2).evaluate(el => document.activeElement === el && el.tabIndex === 0));
+    await page.keyboard.press("Home");
+    check(`${width}px: Home reaches the oldest contribution date`, await days.first().evaluate(el => el.getBoundingClientRect().left >= 0 && document.activeElement === el));
+    await page.keyboard.press("End");
+    check(`${width}px: End returns to the newest contribution date`, await readout.innerText() === await days.last().getAttribute("aria-label"));
     const about = page.locator("#about");
     await about.evaluate(el => el.scrollIntoView({ block: "start", behavior: "instant" }));
     await page.waitForTimeout(1220);
@@ -270,6 +293,8 @@ try {
   await page.keyboard.press("Space");
   const mutedCount = await voices();
   await page.locator(".wordmark").click();
+  await page.locator(".coast .wave-touch").click();
+  check("Waves stay silent when muted and still give visual feedback", await voices() === mutedCount && await page.locator(".coast .wave-touch ellipse").count() === 2);
   check("Keyboard mute silences future cues", await effects.getAttribute("aria-pressed") === "false" && await voices() === mutedCount);
   await page.reload({ waitUntil: "networkidle" });
   await page.locator(".wordmark").click();
@@ -289,7 +314,17 @@ try {
   await page.waitForTimeout(250);
   check("Shoreline moves with independent wave speeds", initialTide !== await tide() &&
     await waves.evaluateAll(layers => new Set(layers.map(el => getComputedStyle(el).animationDuration)).size === 4));
-  check("Wave animations have no playback controls", await page.locator(".wave-control, .coast button, .tool-surf button").count() === 0);
+  check("Wave animations have no playback controls", await page.locator(".wave-control, .coast button:not(.wave-touch), .tool-surf button:not(.wave-touch)").count() === 0);
+  const water = page.locator(".coast .wave-touch");
+  const beforeWave = await voices();
+  await water.click({ position: { x: 132, y: 45 } });
+  check("A wave tap produces a wash and a ripple at the touch point", await voices() > beforeWave &&
+    await water.locator("svg").evaluate(el => Math.abs(parseFloat(el.style.left) - 132) < 2 && Math.abs(parseFloat(el.style.top) - 45) < 2));
+  await page.waitForTimeout(350);
+  await water.press("Enter");
+  check("Waves can also be played with the keyboard", await voices() > beforeWave + 1);
+  check("The garden, calendar, About, toolkit and footer waves all respond to taps",
+    await page.locator("#surf, #github, .beach, .tool-surf, .footer").locator(".wave-touch").count() === 6);
   const surfer = page.locator(".surf-scene canvas");
   await surfer.scrollIntoViewIfNeeded();
   const surfFrame = () => surfer.evaluate(canvas => canvas.toDataURL());
@@ -400,7 +435,7 @@ try {
 
   if (!configured) {
     await form.getByRole("button", { name: "Send Message", exact: true }).click();
-    await page.getByRole("status").getByText("The contact form isn’t connected yet. Please email me directly.").waitFor();
+    await form.getByRole("status").getByText("The contact form isn’t connected yet. Please email me directly.").waitFor();
     check("Missing form ID makes no network request", requests === 0);
     check("Missing ID preserves fields", await page.getByLabel("Your name", { exact: true }).inputValue() === "Portfolio QA");
     check("Missing ID provides direct Gmail fallback", await form.getByRole("link", { name: "ronanantoque0@gmail.com" }).count() === 1);
@@ -415,7 +450,7 @@ try {
       !await send.locator('svg[viewBox="0 0 38 28"]').count());
     await page.waitForTimeout(920);
     await form.screenshot({path: `${screenshotDirectory}/sending.png`});
-    check("Loading feedback is outside the busy subtree", await page.getByRole("status").evaluate(element => !element.closest('[aria-busy="true"]')));
+    check("Loading feedback is outside the busy subtree", await form.getByRole("status").evaluate(element => !element.closest('[aria-busy="true"]')));
     await form.evaluate(form => { form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true })); form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true })); });
     await page.waitForTimeout(100);
     check("Double submissions are blocked", requests === 1);
@@ -423,7 +458,7 @@ try {
     check("Validated submission plays the send cue", sendVoices > 0);
     check("Fields are retained while pending", await page.getByLabel("Your name", { exact: true }).inputValue() === "Portfolio QA");
     release();
-    await page.getByRole("status").getByText("Thanks! Your message was sent. I’ll get back to you soon.").waitFor();
+    await form.getByRole("status").getByText("Thanks! Your message was sent. I’ll get back to you soon.").waitFor();
     await page.waitForTimeout(1450);
     check("Wavv catches an envelope only after acceptance", await send.getAttribute("data-state") === "success" &&
       await send.locator('svg[viewBox="0 0 38 28"]').isVisible() && await send.innerText() === "Message sent");
@@ -440,7 +475,7 @@ try {
       behavior = failure;
       const beforeFailure = await voices();
       await form.getByRole("button", { name: "Send Message", exact: true }).click();
-      await page.getByRole("status").getByText(/Your message couldn’t be sent/).waitFor();
+      await form.getByRole("status").getByText(/Your message couldn’t be sent/).waitFor();
       check(`${failure}: no confirmation chime`, await voices() === beforeFailure + sendVoices);
       check(`${failure}: no delivered envelope on failure`, await send.getAttribute("data-state") === "error" && !await send.locator('svg[viewBox="0 0 38 28"]').count());
       check(`${failure}: fields retained`, await page.getByLabel("Message", { exact: true }).inputValue() === "Preserve this message");
@@ -475,6 +510,8 @@ try {
     await reduced.getByRole("log").getByRole("link", { name: "Verify on Oracle" }).getAttribute("href") === oracleUrl);
   await reduced.keyboard.press("Escape");
   check("Reduced motion disables CSS animation", await reduced.locator("h1").evaluate(element => getComputedStyle(element).animationName === "none"));
+  await reduced.locator("#github .wave-touch").click();
+  check("Reduced motion keeps the contribution calendar and ripples still", await reduced.locator("#github").evaluate(el => el.getAnimations({ subtree: true }).length === 0));
   check("Reduced motion disables developer card movement", await reduced.locator(".developer-card").evaluate(element => getComputedStyle(element).animationName === "none"));
   await reduced.locator(".project-image").first().scrollIntoViewIfNeeded();
   check("Reduced motion keeps project previews visible", await reduced.locator(".project-image img").first().evaluate(element => getComputedStyle(element).animationName === "none" && getComputedStyle(element).clipPath === "none"));

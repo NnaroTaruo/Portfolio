@@ -1,0 +1,134 @@
+.activity {
+  margin-top: 104px;
+  --cell: 20px;
+  --empty: #23484a;
+}
+
+.heading, .caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+.heading h2, .heading p, .caption output { text-wrap: balance; }
+.heading p { font-size: 18px; margin-top: 10px; color: var(--muted); }
+.heading strong { color: var(--gold); }
+.heading a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.heading a span:first-child {
+  width: 28px;
+  height: 28px;
+  background: currentColor;
+  mask: url("/images/icons/github.svg") center / contain no-repeat;
+}
+.heading a:is(:hover, :focus-visible) { color: var(--coral); }
+
+.chart {
+  display: grid;
+  grid-template-columns: 40px minmax(0,1fr);
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.weekdays {
+  margin-top: calc(148px + var(--cell));
+  display: grid;
+  grid-auto-rows: var(--cell);
+  row-gap: var(--cell);
+  align-items: center;
+}
+.viewport {
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-color: var(--foliage) var(--ground);
+  scrollbar-width: thin;
+}
+.board { min-width: calc(53 * var(--cell)); padding: 32px 0 6px; }
+.sea { position: relative; height: 84px; }
+.swell { width: 100%; height: 100%; display: block; }
+.marker {
+  position: absolute;
+  width: 56px;
+  height: 56px;
+  transform: translate(-50%, -91%);
+  pointer-events: none;
+  transition: left .38s cubic-bezier(.22, .8, .3, 1), top .3s ease;
+}
+.boat { display: block; width: 100%; transform-origin: 50% 90%; }
+.weeks { display: flex; }
+.week { flex: 1 1 0; min-width: 0; }
+.week > span { display: block; height: 32px; line-height: 32px; padding-left: 2px; }
+.week button {
+  display: grid;
+  padding: 2px;
+  border: none;
+  background: transparent;
+  width: 100%;
+  height: var(--cell);
+  outline-offset: -1px;
+}
+.activity [data-level="1"] { --tile: #3a907f; }
+.activity [data-level="2"] { --tile: var(--leaf); }
+.activity [data-level="3"] { --tile: var(--gold); }
+.activity [data-level="4"] { --tile: var(--coral); }
+.week button::before, .legend i {
+  content: "";
+  background: var(--tile, var(--empty));
+  border-radius: 3px;
+  transition: transform .18s;
+}
+.week button[tabindex="0"]::before { outline: 2px solid var(--cream); outline-offset: -1px; }
+.week button:is(:hover,:focus-visible)::before { transform: scale(1.14); }
+.week button:focus-visible { outline-color: var(--gold); }
+.caption { margin-top: 14px; }
+.caption output { font-weight: 600; font-variant-numeric: tabular-nums; }
+.legend { display: flex; align-items: center; gap: 4px; font-size: 14px; color: var(--muted); }
+.legend i { width: 15px; height: 15px; }
+.legend i:first-child { margin-left: 5px; }
+.legend i:last-child { margin-right: 5px; }
+.dates { margin-top: 4px; font-size: 14px; color: var(--muted); }
+.paging { display: none; }
+.paging button {
+  background: none;
+  border: none;
+  color: var(--cream);
+  font-size: 24px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+}
+.paging button:is(:hover, :focus-visible) { color: var(--coral); }
+@media (max-width: 1179px) {
+  .activity { --cell: 24px; }
+  .paging { display: flex; }
+  .caption { display: grid; grid-template-columns: 1fr auto; gap: 6px; margin-top: 6px; }
+  .legend { grid-column: 1 / -1; grid-row: 2; }
+  .dates { margin-top: 12px; }
+}
+@media (max-width: 767px) {
+  .activity { margin-top: 72px; }
+  .heading { flex-direction: column; align-items: start; gap: 6px; }
+  .heading p { font-size: clamp(15px, 4.5vw, 16px); }
+  .chart { grid-template-columns: 36px minmax(0,1fr); margin-top: 0; }
+  .caption output { font-size: 14px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .viewport { scroll-behavior: smooth; }
+  .activity:global(.scroll-arrival) .week { animation: lift .44s ease-out backwards; }
+  .activity:focus-within .week { animation: none; }
+  .boat { animation: float 3.8s ease-in-out infinite; }
+  .foam { animation: drift 7s linear infinite; }
+  .activity[data-outside] :is(.boat, .foam) { animation-play-state: paused; }
+}
+@keyframes lift { from { transform: translateY(9px); opacity: .5; } }
+@keyframes float {
+  0%, 100% { transform: rotate(-4deg) translateY(1px); }
+  50% { transform: rotate(5deg) translateY(-2px); }
+}
+@keyframes drift { to { stroke-dashoffset: -104; } }

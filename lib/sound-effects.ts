@@ -15,6 +15,7 @@ export function enableEffects(on: boolean) {
   if (!on && context) {
     void context.close().catch(() => {});
     context = undefined;
+    lastWave = -1;
   }
 }
 
@@ -34,11 +35,44 @@ function pluck(audio: AudioContext, frequency: number, time: number) {
   }
 }
 
-export function playEffect(cue: keyof typeof cues | number) {
+// Filter a short rush of white noise. The low wash arrives first, then the
+// higher hiss of the foam rises and recedes. Reuse the samples between taps.
+let water: AudioBuffer | undefined;
+let lastWave = -1;
+function surf(audio: AudioContext) {
+  const start = audio.currentTime;
+  if (start >= lastWave && start - lastWave < .25) return;
+  lastWave = start;
+  if (!water || water.sampleRate !== audio.sampleRate) {
+    water = audio.createBuffer(1, Math.ceil(audio.sampleRate * 2), audio.sampleRate);
+    const samples = water.getChannelData(0);
+    for (let i = 0; i < samples.length; i++) samples[i] = Math.random() * 2 - 1;
+  }
+  const source = audio.createBufferSource();
+  source.buffer = water;
+  source.playbackRate.value = .94 + Math.random() * .12;
+  const filter = audio.createBiquadFilter();
+  filter.type = "lowpass";
+  filter.frequency.setValueAtTime(350, start);
+  filter.frequency.exponentialRampToValueAtTime(4300, start + .28);
+  filter.frequency.exponentialRampToValueAtTime(620, start + 1.65);
+  const envelope = audio.createGain();
+  envelope.gain.setValueAtTime(0, start);
+  envelope.gain.linearRampToValueAtTime(.18, start + .16);
+  envelope.gain.exponentialRampToValueAtTime(.065, start + .58);
+  envelope.gain.linearRampToValueAtTime(.083, start + .75);
+  envelope.gain.exponentialRampToValueAtTime(.0001, start + 1.7);
+  source.connect(filter).connect(envelope).connect(audio.destination);
+  source.start(start);
+  source.stop(start + 1.72);
+}
+
+export function playEffect(cue: keyof typeof cues | "surf" | number) {
   if (!enabled || document.hidden) return;
   try {
     const audio = context ??= new AudioContext();
     if (audio.state !== "running") void audio.resume().catch(() => {});
+    if (cue === "surf") return surf(audio);
     const sequence = typeof cue === "number" ? [cue % notes.length] : cues[cue];
     const start = audio.currentTime;
     sequence.forEach((index, i) => pluck(audio, notes[index], start + i * .085));

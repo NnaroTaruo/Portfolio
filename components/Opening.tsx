@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Island, Sunset, Tides, Vinyl } from "./Island";
 import { Wavv } from "./Wavv";
+import { WaveTouch } from "./WaveTouch";
 
 export function Opening() {
   const [dismissed, setDismissed] = useState(false);
@@ -49,6 +50,7 @@ export function Opening() {
         </div>
       </div>
       <div className="opening-edge" aria-hidden="true"><Tides accent /></div>
+      <WaveTouch />
       <button type="button" data-sound="hello" className="skip-intro" onClick={() => setDismissed(true)}>
         Skip intro <span aria-hidden="true">→</span>
       </button>

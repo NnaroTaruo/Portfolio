@@ -11,6 +11,7 @@ import { SurfScene } from "./SurfScene";
 import { UcLogo3D } from "./UcLogo3D";
 import { Wavv } from "./Wavv";
 import { SoundEffects } from "./SoundEffects";
+import { GitHubActivity } from "./GitHubActivity";
 
 export function Header() {
   return <header id="top" className="site-header wrap">
@@ -38,14 +39,14 @@ export function Work() {
   return <section id="work" className="work wrap" aria-labelledby="work-title"><div className="section-intro" data-scroll-reveal="copy"><h2 id="work-title">Selected work</h2><p className="muted">Useful tools, thoughtful interfaces, and ideas worth exploring.</p></div><div className="projects">{projects.map((project, index) => <article className={`project project-${index}`} key={project.name} aria-labelledby={`project-${index}-title`}>
     <a className="project-image" href={project.image} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.name} screenshot`}><Image src={project.image} width={project.width} height={project.height} alt={project.alt} loading="lazy" data-scroll-reveal="preview" sizes="(max-width: 767px) calc(100vw - 72px), 516px" /></a>
     <div className="project-copy"><h3 id={`project-${index}-title`}>{project.name}</h3><p className="project-description">{project.description}</p>{project.role && <p className="project-role">{project.role}</p>}<p className="muted project-detail">{project.detail}</p><p className="project-tools muted">{project.tools}</p>{project.links.length > 0 && <div className="project-links">{project.links.map(link => <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer">{link.label}</a>)}</div>}</div>
-  </article>)}</div></section>;
+  </article>)}</div><GitHubActivity /></section>;
 }
 
 export function About() {
   const badge = profile.credential;
   return (
     <section id="about" className="about" aria-labelledby="about-title">
-      <div className="beach beach-top" data-ambient=""><Tides /></div>
+      <div className="beach beach-top" data-ambient=""><Tides interactive /></div>
       <div className="wrap about-grid">
         <AboutRecord />
         <div className="about-copy" data-scroll-reveal="copy">
@@ -88,7 +89,7 @@ export function About() {
           </div>
         </article>
       </div>
-      <div className="beach beach-bottom" data-ambient=""><Tides /></div>
+      <div className="beach beach-bottom" data-ambient=""><Tides interactive /></div>
     </section>
   );
 }
@@ -98,5 +99,5 @@ export function Contact() {
 }
 
 export function Footer() {
-  return <footer className="footer" data-ambient=""><Tides /><div className="wrap"><p className="footer-name" data-scroll-reveal="copy">Ronan Antoque</p><div className="footer-bottom"><p className="muted">Made with curiosity, purpose, and a little island rhythm.<br />Design and Developed by Ronan Antoque<br />© 2024 - 2026 Ronan Antoque. All rights reserved.</p><a href="#top">Back to top</a></div></div></footer>;
+  return <footer className="footer" data-ambient=""><Tides interactive /><div className="wrap"><p className="footer-name" data-scroll-reveal="copy">Ronan Antoque</p><div className="footer-bottom"><p className="muted">Made with curiosity, purpose, and a little island rhythm.<br />Design and Developed by Ronan Antoque<br />© 2024 - 2026 Ronan Antoque. All rights reserved.</p><a href="#top">Back to top</a></div></div></footer>;
 }

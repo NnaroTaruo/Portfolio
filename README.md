@@ -46,6 +46,14 @@ Short effects are on by default. A visitor’s first interaction with a link, Wa
 
 Edit the original synthesized notes in `lib/sound-effects.ts` and the controls in `components/SoundEffects.tsx`. The form plays a second cue only after Formspree accepts a message.
 
+Click or tap the water, or focus it and press Enter or Space, to hear a short wave. The wash uses filtered noise generated in the browser. The speaker setting mutes it. Reduced motion disables the ripple. `components/WaveTouch.tsx` handles the interaction.
+
+## GitHub contributions
+
+The calendar below Selected Work links to [@NnaroTaruo](https://github.com/NnaroTaruo). `components/GitHubActivity.tsx` reads the public GitHub calendar on the server. Next.js revalidates it on demand after one hour. It needs no access token. If GitHub is unavailable or the markup changes, the site labels and dates the saved calendar in `lib/github-snapshot.json`. The snapshot contains only the first date, daily counts and GitHub’s intensity levels. The parser lives in `lib/github-calendar.ts`.
+
+The curve plots weekly totals. Hover or tap a square for a daily count, swipe horizontally on smaller screens, or use the arrow keys within the calendar. Home and End jump to the first and last dates.
+
 ## Portfolio tech stack
 
 Edit the six tracks in `components/PortfolioStack.tsx`. The Toolkit and Wavv both link to `#tech-stack`. Native disclosures keep the tool names visible and let visitors open explanations without JavaScript. The cassette and meters in `components/PortfolioStack.module.css` respect reduced motion. Each track plays its own short note when selected with effects enabled.

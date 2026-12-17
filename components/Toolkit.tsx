@@ -24,10 +24,10 @@ function ToolMark({ tool }: { tool: typeof tools[number] }) {
 // stationary buttons so nobody needs to catch a moving target.
 function ToolSurf() {
   return (
-    <div className="tool-surf" aria-hidden="true" data-ambient="">
-      <Tides />
+    <div className="tool-surf" data-ambient="">
+      <Tides interactive />
       {[0, 1].map(copy => (
-        <div key={copy} className="tool-lineup">
+        <div key={copy} className="tool-lineup" aria-hidden="true">
           {tools.map((tool, index) => (
             <div key={tool.name} className="tool-rider" style={{ animationDelay: `${-.8 * index}s` }}>
               <ToolMark tool={tool} />

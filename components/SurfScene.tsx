@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { drawSurf } from "./surf-drawing";
+import { WaveTouch } from "./WaveTouch";
 
 export function SurfScene() {
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -40,5 +41,5 @@ export function SurfScene() {
       reduced.removeEventListener("change", sync); document.removeEventListener("visibilitychange", sync);
     };
   }, []);
-  return <div id="surf" className="surf-scene"><canvas ref={canvas} role="img" aria-label="An illustrated chicken surfer riding a turquoise wave at sunset">An illustrated chicken surfer riding a turquoise wave at sunset.</canvas></div>;
+  return <div id="surf" className="surf-scene"><canvas ref={canvas} role="img" aria-label="An illustrated chicken surfer riding a turquoise wave at sunset">An illustrated chicken surfer riding a turquoise wave at sunset.</canvas><WaveTouch /></div>;
 }

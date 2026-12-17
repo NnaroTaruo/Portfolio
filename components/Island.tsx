@@ -1,3 +1,5 @@
+import { WaveTouch } from "./WaveTouch";
+
 // Join two identical periods in one path to avoid hairlines between SVG fills.
 // Each crest and trough has a horizontal tangent, including the loop point.
 function Swell({ layer, start, points }: { layer: string; start: number; points: [number, number][] }) {
@@ -20,13 +22,14 @@ function Swell({ layer, start, points }: { layer: string; start: number; points:
   );
 }
 
-export function Tides({ accent = false }: { accent?: boolean }) {
+export function Tides({ accent = false, interactive = false }: { accent?: boolean; interactive?: boolean }) {
   return (
-    <div className={accent ? "tides accent-tides" : "tides"} aria-hidden="true">
+    <div className={accent ? "tides accent-tides" : "tides"} aria-hidden={interactive ? undefined : true}>
       <Swell layer="far" start={23} points={[[210,7],[448,34],[702,10],[1000,23]]} />
       <Swell layer="mid" start={42} points={[[274,61],[525,28],[785,51],[1000,42]]} />
       <Swell layer="near" start={78} points={[[293,41],[605,89],[817,54],[1000,78]]} />
       <Swell layer="shore" start={99} points={[[244,78],[476,108],[776,69],[1000,99]]} />
+      {interactive && <WaveTouch />}
     </div>
   );
 }
@@ -85,7 +88,7 @@ export function Shoreline() {
   return (
     <div className="coast" id="coast" data-ambient="">
       <div className="sky" aria-hidden="true"><Sunset /></div>
-      <Tides />
+      <Tides interactive />
       <Island />
       <svg className="sun-path" viewBox="0 0 180 72" stroke="#ffd28c" strokeLinecap="round" fill="none" aria-hidden="true">
         <path strokeWidth="3" d="M12 5h27m6 0h79m12 0h13M57 18h83m7 0h17M41 33h42m6 0h20" />

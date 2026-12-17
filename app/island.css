@@ -81,6 +81,44 @@ nav a::after, .text-action::after, .tool-picks button[aria-pressed=true] span::a
   animation: tide 25.6s linear infinite;
 }
 .coast .tides { top: 46%; }
+.wave-touch {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  border: none;
+  padding: 0;
+  overflow: hidden;
+  color: var(--cream);
+  pointer-events: auto;
+  outline-offset: -5px;
+}
+.beach-bottom .wave-touch { transform: rotate(180deg); }
+.surf-scene { position: relative; }
+.surf-scene .wave-touch { top: 35%; height: 65%; }
+.portfolio-intro .wave-touch { top: 58%; height: 42%; }
+.portfolio-intro .skip-intro { z-index: 8; }
+.wave-touch svg {
+  position: absolute;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  width: 160px;
+  height: 100px;
+  opacity: 0;
+  animation: splash-fade 1s ease-out;
+}
+.wave-touch ellipse { animation: ring-out 1s ease-out both; }
+.wave-touch ellipse + ellipse { animation-delay: .11s; }
+.wave-touch path { animation: spray-up .55s ease-out both; }
+@keyframes splash-fade { 0%, 33% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ring-out { from { transform: scale(.14); } }
+@keyframes spray-up {
+  from { transform: translateY(8px) scale(.35); }
+  to { transform: translateY(-7px); opacity: 0; }
+}
+@media (scripting: none) { .wave-touch { display: none; } }
 .swell.far { z-index: 1; color: #43958c; --crest: #76be9d; }
 .swell.mid { z-index: 3; color: #2a7574; --crest: #81c6ad; animation-duration: 19.2s; animation-delay: -6s; animation-direction: reverse; }
 .swell.near { z-index: 4; color: #1c5053; --crest: #44928b; animation-duration: 16s; animation-delay: -4s; }

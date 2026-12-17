@@ -197,6 +197,12 @@ The cream About section pairs the biography with an illustrated Cebu record slee
 
 Preserve the authored low-poly neural garden and original chicken surfing scene. The garden supports drag, arrow keys, and Home reset, with an accessible label and instructions. Its illustration fallback remains available before the interactive scene is ready. Music uses the official Spotify embed only after the visitor opens the control and presses Play.
 
+### GitHub activity
+
+The last part of Selected Work shows the public contribution calendar. The waterline follows weekly totals, with a square root scale to keep small peaks visible. The sailboat follows the selected week. The calendar opens at the newest end on phones and supports swipes, paging and the keyboard.
+
+The shoreline, surfing scene, calendar, About edges, toolkit and footer respond to taps with an expanding ripple and a short surf sound. The ripple follows the tap position or appears in the center for keyboard activation. Sound and motion respect separate preferences.
+
 ### Interactive toolkit
 
 “My kit. Still growing.” shows the eight tools riding surfboards above a stationary set of buttons with `aria-pressed`. The five original learning topics remain visible underneath. The selected tool appears on a square cream card with its logo, a plain description, a relevant link where available and a moving wave along the bottom. CSS masks recolor the original local SVG logos. Tailwind CSS and MySQL use text abbreviations.
