@@ -22,9 +22,9 @@ const tracks = [
     detail: "Three.js and WebGL draw the neural garden. Canvas animates the surfing chicken, and CSS turns the reels on this SVG cassette.",
   },
   {
-    title: "Contact & music",
-    tools: ["Formspree API", "Spotify Embed"],
-    detail: "Formspree delivers contact messages to my inbox. The Spotify player loads only when you press Play.",
+    title: "Contact & audio",
+    tools: ["Formspree API", "Web Audio API", "Spotify Embed"],
+    detail: "Formspree delivers messages to my inbox. I use Web Audio to give each track its own note. The Spotify player loads only when you press Play.",
   },
   {
     title: "Testing & deployment",
@@ -108,7 +108,7 @@ export function PortfolioStack() {
         <div className={styles.tracks} data-scroll-reveal="tracks">
           {tracks.map(({ title, tools, detail }, index) => (
             <details key={title} className={styles.track} style={{ animationDelay: `${index * 70}ms` }}>
-              <summary>
+              <summary data-note={index}>
                 <span className={styles.number} aria-hidden="true">
                   0{index + 1}
                   <span className={styles.beat}><i /><i /><i /><i /><i /></span>

@@ -14,6 +14,30 @@ mkdirSync(".qa", { recursive: true });
 const screenshotDirectory = configured ? ".qa/configured" : ".qa";
 mkdirSync(screenshotDirectory, { recursive: true });
 const checks = [];
+// Observe real Web Audio rendering in the test browser without changing system volume.
+function observeEffects() {
+  const probe = window.effects = { contexts: 0, voices: 0, peak: 0 };
+  window.AudioContext = class extends AudioContext {
+    constructor(...args) {
+      super(...args);
+      probe.contexts++;
+      this.meter = this.createAnalyser();
+      const samples = new Float32Array(this.meter.fftSize);
+      const measure = () => {
+        this.meter.getFloatTimeDomainData(samples);
+        for (const n of samples) probe.peak = Math.max(probe.peak, Math.abs(n));
+        if (!probe.peak && this.state !== "closed") requestAnimationFrame(measure);
+      };
+      requestAnimationFrame(measure);
+    }
+    createGain() {
+      const gain = super.createGain();
+      gain.connect(this.meter);
+      probe.voices++;
+      return gain;
+    }
+  };
+}
 const check = (name, value = true) => { assert.ok(value, name); checks.push(name); console.log(`PASS ${name}`); };
 
 try {
@@ -42,6 +66,13 @@ try {
     await page.setViewportSize({ width, height: 900 });
     await page.waitForLoadState("networkidle");
     check(`${width}px: no horizontal overflow`, await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    const header = page.getByRole("banner");
+    const brand = header.getByRole("link", { name: "Ronan Antoque", exact: true });
+    check(`${width}px: Wavv home link and sound toggle fit the header`,
+      await brand.getAttribute("href") === "#top" && await brand.locator('svg[viewBox="0 0 110 102"]').isVisible() &&
+      await header.getByRole("button", { name: "Sound effects", pressed: true }).isVisible() &&
+      await header.evaluate(el => el.querySelector(".wordmark").getBoundingClientRect().right < el.querySelector("button").getBoundingClientRect().left));
+    await header.screenshot({ path: `${screenshotDirectory}/header-${width}.png`, animations: "disabled" });
     check(`${width}px: opening screen clears ${width === 390 ? "on skip" : width === 768 ? "on Escape" : "automatically"}`, await intro.isHidden());
     check(`${width}px: shoreline, both About edges and footer have four wave layers each`,
       await page.locator(".coast, .beach, .footer").evaluateAll(areas => areas.length === 4 && areas.every(area => area.querySelectorAll(".swell").length === 4)));
@@ -223,10 +254,34 @@ try {
   }
 
   const page = await browser.newPage();
+  await page.addInitScript(observeEffects);
   await page.goto(base, { waitUntil: "networkidle" });
   await page.keyboard.press("Tab");
   check("Skip link receives first keyboard focus", await page.getByRole("link", { name: "Skip to content" }).evaluate(element => element === document.activeElement));
   check("Tab skips the opening", await page.locator(".portfolio-intro").isHidden());
+  const effects = page.getByRole("button", { name: "Sound effects" });
+  const voices = () => page.evaluate(() => window.effects.voices);
+  check("Effects default on without making sound on page load or focus",
+    await effects.getAttribute("aria-pressed") === "true" && await page.evaluate(() => window.effects.contexts === 0));
+  await page.locator(".wordmark").click();
+  await page.waitForFunction(() => window.effects.peak > .001, null, { timeout: 3000 });
+  check("First mascot click produces real audio without loading Spotify", !await page.locator("iframe").count());
+  await effects.focus();
+  await page.keyboard.press("Space");
+  const mutedCount = await voices();
+  await page.locator(".wordmark").click();
+  check("Keyboard mute silences future cues", await effects.getAttribute("aria-pressed") === "false" && await voices() === mutedCount);
+  await page.reload({ waitUntil: "networkidle" });
+  await page.locator(".wordmark").click();
+  check("Mute persists after reload", await effects.getAttribute("aria-pressed") === "false" && await voices() === 0);
+  await effects.click();
+  await page.waitForFunction(() => window.effects.peak > .001, null, { timeout: 3000 });
+  check("Sound toggle restores cues", await effects.getAttribute("aria-pressed") === "true");
+  const beforeTrack = await voices();
+  await page.locator("#tech-stack summary").first().click();
+  check("Opening a stack track plays its note", await voices() > beforeTrack);
+  await page.locator("#tech-stack summary").first().click();
+  await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
   const waves = page.locator(".coast .swell");
   const tide = () => waves.evaluateAll(layers => layers.map(el => getComputedStyle(el).transform).join("|"));
   await page.locator(".coast").scrollIntoViewIfNeeded();
@@ -250,7 +305,7 @@ try {
   }
   const icon = await page.locator('link[rel="icon"]').first().getAttribute("href");
   const iconResponse = icon ? await page.request.get(new URL(icon, base).href) : null;
-  check("Favicon link serves valid SVG", !!iconResponse && iconResponse.ok() && (await iconResponse.text()).includes("<svg"));
+  check("Favicon link serves Wavv", !!iconResponse && iconResponse.ok() && (await iconResponse.text()).includes("<title>Wavv</title>"));
   const preview = page.locator(".project-image img").first();
   await preview.scrollIntoViewIfNeeded();
   await page.waitForFunction(() => document.querySelector(".project-image img")?.classList.contains("scroll-arrival"));
@@ -351,6 +406,7 @@ try {
     check("Missing ID provides direct Gmail fallback", await form.getByRole("link", { name: "ronanantoque0@gmail.com" }).count() === 1);
   } else {
     behavior = "pending";
+    const beforeSend = await voices();
     await form.getByRole("button", { name: "Send Message", exact: true }).click();
     await page.waitForFunction(() => document.querySelector("form fieldset").getAttribute("aria-busy") === "true");
     check("Loading feedback and disabled submit", await page.getByRole("button", { name: "Sending…", exact: true }).isDisabled());
@@ -363,6 +419,8 @@ try {
     await form.evaluate(form => { form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true })); form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true })); });
     await page.waitForTimeout(100);
     check("Double submissions are blocked", requests === 1);
+    const sendVoices = await voices() - beforeSend;
+    check("Validated submission plays the send cue", sendVoices > 0);
     check("Fields are retained while pending", await page.getByLabel("Your name", { exact: true }).inputValue() === "Portfolio QA");
     release();
     await page.getByRole("status").getByText("Thanks! Your message was sent. I’ll get back to you soon.").waitFor();
@@ -371,6 +429,7 @@ try {
       await send.locator('svg[viewBox="0 0 38 28"]').isVisible() && await send.innerText() === "Message sent");
     await form.screenshot({path: `${screenshotDirectory}/sent.png`});
     check("Successful response clears fields", await page.getByLabel("Your name", { exact: true }).inputValue() === "" && await page.getByLabel("Message", { exact: true }).inputValue() === "");
+    check("Accepted message plays a confirmation", await voices() > beforeSend + sendVoices);
     check("Submitted visitor field is named email", submitted.includes('name="email"') && submitted.includes("portfolio-qa@example.com"));
     check("Successful submission stays on portfolio", page.url().startsWith(base));
     for (const failure of ["error", "offline"]) {
@@ -379,8 +438,10 @@ try {
       await page.getByLabel("Email address", { exact: true }).fill("portfolio-qa@example.com");
       await page.getByLabel("Message", { exact: true }).fill("Preserve this message");
       behavior = failure;
+      const beforeFailure = await voices();
       await form.getByRole("button", { name: "Send Message", exact: true }).click();
       await page.getByRole("status").getByText(/Your message couldn’t be sent/).waitFor();
+      check(`${failure}: no confirmation chime`, await voices() === beforeFailure + sendVoices);
       check(`${failure}: no delivered envelope on failure`, await send.getAttribute("data-state") === "error" && !await send.locator('svg[viewBox="0 0 38 28"]').count());
       check(`${failure}: fields retained`, await page.getByLabel("Message", { exact: true }).inputValue() === "Preserve this message");
       check(`${failure}: email fallback and submit re-enabled`, await form.getByRole("link", { name: "ronanantoque0@gmail.com" }).count() === 1 && await form.getByRole("button", { name: "Send Message", exact: true }).isEnabled());

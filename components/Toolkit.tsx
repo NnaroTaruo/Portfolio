@@ -61,7 +61,7 @@ export function Toolkit() {
           <ul className="tool-picks" aria-labelledby="tool-rack-title">
             {tools.map((item, index) => (
               <li key={item.name} style={{ animationDelay: `${index * 25}ms` }}>
-                <button type="button" aria-pressed={selected === item.name} aria-controls="tool-note" onClick={() => setSelected(item.name)}>
+                <button type="button" data-note={index} aria-pressed={selected === item.name} aria-controls="tool-note" onClick={() => setSelected(item.name)}>
                   <span>{item.name}</span>
                   <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7"><path d="M4 12h15m-6-6 6 6-6 6" /></svg>
                 </button>

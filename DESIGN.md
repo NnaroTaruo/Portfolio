@@ -181,7 +181,9 @@ Labels sit above dark, square fields. Textareas resize vertically and have a min
 
 ### Navigation
 
-The wordmark uses Bricolage; section links use semibold Manrope. Links gain coral on hover. The desktop header places navigation opposite the wordmark; phones place it underneath and allow wrapping.
+Wavv sits beside Ronan’s name in Bricolage. The browser tab uses a simplified face with bold headphones and eyes for legibility at small sizes. The desktop header places navigation opposite the wordmark. Phones keep the speaker beside the name and wrap the navigation underneath. Semibold Manrope links turn coral on hover.
+
+The speaker toggles short Web Audio effects. Plucked notes share a pentatonic scale across Wavv, the toolkit and the cassette. The toggle remembers mute when storage is available and leaves the Spotify player independent.
 
 ### Portfolio assistant and education
 

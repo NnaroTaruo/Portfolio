@@ -49,7 +49,7 @@ export function Opening() {
         </div>
       </div>
       <div className="opening-edge" aria-hidden="true"><Tides accent /></div>
-      <button type="button" className="skip-intro" onClick={() => setDismissed(true)}>
+      <button type="button" data-sound="hello" className="skip-intro" onClick={() => setDismissed(true)}>
         Skip intro <span aria-hidden="true">→</span>
       </button>
     </div>

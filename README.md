@@ -38,9 +38,17 @@ The field named `email` supplies Formspree’s [Reply-To address](https://help.f
 
 The form stays on this page, validates required fields, prevents duplicate sends, and announces progress and results. While Formspree processes a submission, a paper plane flies over the waves. Wavv catches the envelope and the form clears only after acceptance. Missing configuration, rejection, timeouts, and network errors preserve fields and show the direct Gmail link. Edit the mascot in `components/Wavv.tsx` and the send animation in `components/ContactForm.module.css`.
 
+## Mascot and sound
+
+The home link pairs Ronan’s name with the animated Wavv in `components/Wavv.tsx`. The tab uses a simplified version of the same face in `app/icon.svg`.
+
+Short effects are on by default. A visitor’s first interaction with a link, Wavv, a tool, a track or the send button starts Web Audio. Loading, scrolling and typing stay silent. The header speaker toggles the effects and saves the choice in local storage when available. Spotify has its own Play button.
+
+Edit the original synthesized notes in `lib/sound-effects.ts` and the controls in `components/SoundEffects.tsx`. The form plays a second cue only after Formspree accepts a message.
+
 ## Portfolio tech stack
 
-Edit the six tracks in `components/PortfolioStack.tsx`. The Toolkit and Wavv both link to `#tech-stack`. Native disclosures keep the tool names visible and let visitors open explanations without JavaScript. The cassette and meters in `components/PortfolioStack.module.css` are decorative, use no audio and respect reduced motion.
+Edit the six tracks in `components/PortfolioStack.tsx`. The Toolkit and Wavv both link to `#tech-stack`. Native disclosures keep the tool names visible and let visitors open explanations without JavaScript. The cassette and meters in `components/PortfolioStack.module.css` respect reduced motion. Each track plays its own short note when selected with effects enabled.
 
 ## Deploy and test
 

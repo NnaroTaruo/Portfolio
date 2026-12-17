@@ -74,7 +74,7 @@ export function PortfolioChat() {
 
   return (
     <div className={styles.dock} ref={dock}>
-      <button type="button" className={styles.trigger} popoverTarget="ronan-chat" aria-haspopup="dialog"
+      <button type="button" className={styles.trigger} popoverTarget="ronan-chat" aria-haspopup="dialog" data-sound={expanded ? "tap" : "hello"}
         aria-expanded={expanded} aria-controls="ronan-chat" aria-label={expanded ? "Minimize chat" : "Ask Wavv"}>
         <Wavv className={styles.wavv} />
         <span><b>Ask </b>Wavv</span>
@@ -100,7 +100,7 @@ export function PortfolioChat() {
           <div className={styles.heading}>
             <Tides accent />
             <h2 id="chat-title">Wavv <span>Ronan’s AI guide</span></h2>
-            <button type="button" aria-label="Close chat" popoverTarget="ronan-chat" popoverTargetAction="hide">
+            <button type="button" aria-label="Close chat" data-sound="tap" popoverTarget="ronan-chat" popoverTargetAction="hide">
               <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2"><path d="m5 5 14 14M19 5 5 19" /></svg>
             </button>
           </div>

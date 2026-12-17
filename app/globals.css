@@ -27,8 +27,20 @@ h3{font-size:36px;font-weight:600;line-height:1.15;letter-spacing:-.025em}
 section[id]{scroll-margin-top:32px}
 .wrap{width:100%;max-width:1200px;margin-inline:auto;padding-inline:40px}
 .muted{color:var(--muted)}
-.site-header{display:grid;grid-template-columns:1fr auto;align-items:center;gap:32px;padding-block:18px}
-.site-header .wordmark{justify-self:start}
+.site-header{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:28px;padding-block:18px}
+.site-header .wordmark{justify-self:start;display:inline-flex;align-items:center;gap:10px}
+.wordmark svg{width:50px;height:auto;flex:none;transform:rotate(-7deg)}
+@media(prefers-reduced-motion:no-preference){
+  .wordmark svg{transition:transform .35s cubic-bezier(.22,1.7,.42,1)}
+  .wordmark:is(:hover,:focus-visible) svg{transform:translateY(-2px) rotate(8deg)}
+}
+.sound-toggle{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;padding:0;background:none;border:0;color:var(--cream);font-size:15px;font-weight:600}
+.sound-toggle svg{width:26px;height:26px;transition:transform .22s}
+.sound-toggle[aria-pressed=false]{color:var(--muted)}
+.sound-toggle:is(:hover,:focus-visible){color:var(--gold)}
+.sound-toggle:is(:hover,:focus-visible) svg{transform:scale(1.08)}
+.sound-toggle:disabled{visibility:hidden}
+@media(max-width:900px){.sound-toggle span{display:none}}
 .wordmark{font-size:25px;line-height:1.1;font-weight:700;text-decoration:none}
 nav{display:flex;align-items:center;gap:28px}
 nav a{font-weight:600;text-decoration:none}
@@ -218,6 +230,7 @@ form :is(input,textarea):focus{border-color:var(--gold);background-color:#13373a
 @media(max-width:767px){
   .wrap{padding-inline:24px}
   .site-header{grid-template-columns:1fr auto;gap:16px 8px;padding-block:18px}
+  .wordmark svg{width:44px}
   .wordmark{font-size:25px}
   nav{grid-column:1/-1;grid-row:2;gap:24px;flex-wrap:wrap}
   nav a{font-size:16px}
@@ -284,6 +297,7 @@ form :is(input,textarea):focus{border-color:var(--gold);background-color:#13373a
 @media(max-width:359px){.hero-actions .primary{margin-right:40px}.developer-card figcaption{font-size:14px}.hero-actions{gap:16px}.resume{font-size:14px}nav{gap:20px}.toolkit .tool-picks{column-gap:16px}.tool-picks button{font-size:20px}.tool-note-sheet{padding:20px}.tool-stamp{width:40px;height:40px}.tool-note h3{font-size:28px}}
 @media(max-width:380px){
   .wordmark{font-size:22px}
+  .wordmark svg{width:39px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.button:hover,.button:active,.project-image:hover{transform:none}}
 @media(prefers-reduced-motion:reduce) and (min-width:1200px){.developer-card:hover{transform:rotate(-2deg)}}

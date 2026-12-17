@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, type FormEvent } from "react";
+import { playEffect } from "@/lib/sound-effects";
 import { Tides } from "./Island";
 import { Wavv } from "./Wavv";
 import styles from "./ContactForm.module.css";
@@ -69,6 +70,7 @@ export function ContactForm({ formId }: { formId?: string }) {
       return;
     }
     sending.current = true;
+    playEffect("sending");
     setStatus("sending");
     setMessage("Sending your message…");
     try {
@@ -81,6 +83,7 @@ export function ContactForm({ formId }: { formId?: string }) {
       if (!response.ok) throw new Error("Formspree did not accept the submission.");
       form.reset();
       setStatus("success");
+      playEffect("sent");
       setMessage("Thanks! Your message was sent. I’ll get back to you soon.");
     } catch {
       setStatus("error");

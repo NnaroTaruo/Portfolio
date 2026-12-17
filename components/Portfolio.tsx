@@ -9,11 +9,14 @@ import { MusicControl } from "./MusicControl";
 import { NeuralGarden } from "./NeuralGarden";
 import { SurfScene } from "./SurfScene";
 import { UcLogo3D } from "./UcLogo3D";
+import { Wavv } from "./Wavv";
+import { SoundEffects } from "./SoundEffects";
 
 export function Header() {
   return <header id="top" className="site-header wrap">
-    <a className="wordmark" href="#top">Ronan Antoque</a>
+    <a className="wordmark" href="#top" data-sound="hello"><Wavv />Ronan Antoque</a>
     <nav aria-label="Main navigation">{["Work", "About", "Toolkit", "Contact"].map(label => <a key={label} href={`#${label.toLowerCase()}`}>{label}</a>)}</nav>
+    <SoundEffects />
   </header>;
 }
 
